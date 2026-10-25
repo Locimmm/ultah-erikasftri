@@ -1,468 +1,387 @@
 /* ==========================================================================
-   Spotify-Style Music Player & Calendar Widget Styles
-   Aesthetic, Modern, Smooth & Syahdu
+   Bespoke Audio Sleeve Player & Minimalist Calendar
+   Harmonious Editorial Design - Anti-Slop Compliant
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
-   Calendar Widget
+   Minimalist Desk Calendar (Desember 2026)
    -------------------------------------------------------------------------- */
-.calendar-section {
+.calendar-card {
   width: 100%;
 }
 
-.calendar-header {
+.calendar-top {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: baseline;
   margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-subtle);
 }
 
-.calendar-title {
-  font-size: 1.15rem;
-  font-weight: 800;
-  color: var(--color-primary-dark);
-  display: flex;
-  align-items: center;
-  gap: 8px;
+.calendar-month-name {
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--text-main);
 }
 
-.calendar-year-badge {
-  background: var(--color-primary);
-  color: #ffffff;
-  font-size: 0.75rem;
-  padding: 3px 10px;
-  border-radius: var(--radius-full);
-  font-weight: 700;
-  letter-spacing: 0.5px;
+.calendar-year-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-primary);
+  letter-spacing: 1px;
 }
 
 .calendar-weekdays {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
   text-align: center;
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: var(--color-text-muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
   margin-bottom: 8px;
 }
 
-.calendar-weekdays span {
-  padding: 4px 0;
-}
-
-.calendar-weekdays span.weekend {
+.calendar-weekdays span.sun {
   color: var(--color-primary);
 }
 
-.calendar-days {
+.calendar-days-grid {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
-  gap: 6px;
+  gap: 5px;
   text-align: center;
 }
 
-.cal-day {
+.cal-slot {
   aspect-ratio: 1;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 0.82rem;
-  font-weight: 600;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.45);
-  color: var(--color-text-main);
+  font-weight: 500;
+  border-radius: var(--radius-sm);
+  color: var(--text-body);
   position: relative;
-  transition: all 0.2s ease;
 }
 
-.cal-day.empty {
-  background: transparent;
+.cal-slot.empty {
+  visibility: hidden;
 }
 
-/* Erika's Birthday Highlight: 6 December 2026 */
-.cal-day.birthday {
-  background: linear-gradient(135deg, #ff4785, #ff759f);
-  color: #ffffff;
-  font-weight: 800;
-  font-size: 0.95rem;
-  box-shadow: 0 0 16px rgba(255, 71, 133, 0.65), 0 4px 10px rgba(255, 71, 133, 0.4);
-  animation: birthday-pulse 2s infinite ease-in-out;
-  border: 2px solid #ffffff;
+/* Erika's Birthday Stamp: 6 December 2026 */
+.cal-slot.birthday-stamp {
+  background: var(--color-primary);
+  color: #FFFFFF;
+  font-weight: 700;
+  box-shadow: 0 4px 10px rgba(209, 77, 114, 0.3);
+  border-radius: 50%;
 }
 
-@keyframes birthday-pulse {
-  0%, 100% {
-    transform: scale(1);
-    box-shadow: 0 0 16px rgba(255, 71, 133, 0.65);
-  }
-  50% {
-    transform: scale(1.08);
-    box-shadow: 0 0 24px rgba(255, 71, 133, 0.85);
-  }
-}
-
-.cal-day.birthday::before {
+.cal-slot.birthday-stamp::after {
   content: '🎂';
   position: absolute;
-  top: -12px;
-  right: -8px;
-  font-size: 0.95rem;
-  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
-  animation: cake-wobble 1.8s infinite ease-in-out;
+  top: -10px;
+  right: -6px;
+  font-size: 0.85rem;
 }
 
-@keyframes cake-wobble {
-  0%, 100% { transform: rotate(-5deg); }
-  50% { transform: rotate(15deg); }
-}
-
-.birthday-caption-pill {
+.calendar-event-caption {
   margin-top: 14px;
-  background: linear-gradient(135deg, rgba(255, 240, 246, 0.9), rgba(255, 225, 235, 0.9));
-  border: 1px dashed var(--color-primary);
-  border-radius: var(--radius-md);
-  padding: 10px 14px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  font-size: 0.84rem;
-  font-weight: 700;
+  padding: 8px 12px;
+  background: var(--color-primary-light);
+  border-radius: var(--radius-sm);
+  text-align: center;
+  font-size: 0.82rem;
+  font-weight: 600;
   color: var(--color-primary-dark);
 }
 
-/* Countdown Clock */
-.countdown-grid {
+/* Countdown Grid */
+.countdown-container {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 8px;
   margin-top: 14px;
 }
 
-.countdown-item {
-  background: rgba(255, 255, 255, 0.7);
-  border: 1px solid rgba(255, 120, 165, 0.25);
+.countdown-box {
+  background: var(--bg-card-subtle);
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
   padding: 8px 4px;
   text-align: center;
 }
 
-.countdown-num {
-  font-size: 1.15rem;
-  font-weight: 800;
-  color: var(--color-primary-dark);
+.countdown-val {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--text-main);
   line-height: 1;
 }
 
-.countdown-lbl {
+.countdown-txt {
   font-size: 0.65rem;
   font-weight: 600;
-  color: var(--color-text-muted);
   text-transform: uppercase;
-  margin-top: 3px;
+  color: var(--text-muted);
   letter-spacing: 0.5px;
+  margin-top: 3px;
 }
 
 /* --------------------------------------------------------------------------
-   Spotify-Style Music Player Widget
+   Bespoke Music Sleeve Player
    -------------------------------------------------------------------------- */
-.spotify-card {
-  background: linear-gradient(160deg, #281420 0%, #1a0d16 100%);
-  border: 1.5px solid rgba(255, 130, 175, 0.3);
-  color: #ffffff;
+.music-sleeve-player {
+  background: #2B1822;
+  border: 1px solid #3E2431;
+  color: #FFFFFF;
   border-radius: var(--radius-lg);
-  padding: 20px;
-  box-shadow: 0 15px 35px rgba(40, 15, 30, 0.35), 0 0 20px rgba(255, 94, 151, 0.15);
-  position: relative;
-  overflow: hidden;
+  padding: 22px 20px;
+  box-shadow: 0 16px 36px rgba(43, 24, 34, 0.22);
 }
 
-/* Spotify Header Bar */
-.spotify-top-bar {
+.player-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
   margin-bottom: 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 8px;
 }
 
-.spotify-brand {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: #1ed760;
-  letter-spacing: 0.5px;
-}
-
-.spotify-brand svg {
-  width: 18px;
-  height: 18px;
-  fill: #1ed760;
-}
-
-.spotify-pill {
-  font-size: 0.7rem;
+.player-edition {
+  font-size: 0.72rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #F5A8BE;
   font-weight: 600;
-  background: rgba(255, 255, 255, 0.12);
-  color: #ffb8d2;
-  padding: 3px 10px;
-  border-radius: var(--radius-full);
 }
 
-/* Player Artwork & Vinyl */
-.spotify-body {
+.player-status-tag {
+  font-size: 0.7rem;
+  color: rgba(255, 255, 255, 0.6);
+  font-weight: 500;
+}
+
+/* Album & Vinyl Assembly */
+.player-main-info {
   display: flex;
   align-items: center;
   gap: 16px;
   margin-bottom: 16px;
 }
 
-.artwork-wrapper {
+.vinyl-stage {
   position: relative;
-  width: 82px;
-  height: 82px;
+  width: 76px;
+  height: 76px;
   flex-shrink: 0;
 }
 
-.vinyl-disk {
+.vinyl-disc {
   position: absolute;
-  top: 4px;
-  left: 20px;
-  width: 74px;
-  height: 74px;
+  top: 2px;
+  left: 18px;
+  width: 70px;
+  height: 70px;
   border-radius: 50%;
-  background: radial-gradient(circle, #333 15%, #111 16%, #222 30%, #111 45%, #222 65%, #0a0a0a 100%);
-  border: 2px solid rgba(255, 255, 255, 0.1);
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
-  transition: transform 0.5s ease;
+  background: radial-gradient(circle, #2a2a2a 15%, #111 16%, #1c1c1c 45%, #0a0a0a 100%);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  transition: transform 0.4s ease;
   z-index: 1;
 }
 
-.vinyl-disk.spinning {
-  animation: spin-vinyl 4s linear infinite;
+.vinyl-disc.spinning {
+  animation: disc-rotate 5s linear infinite;
 }
 
-@keyframes spin-vinyl {
+@keyframes disc-rotate {
   from { transform: rotate(0deg); }
   to { transform: rotate(360deg); }
 }
 
-.vinyl-center {
+.vinyl-core {
   position: absolute;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 22px;
-  height: 22px;
+  width: 20px;
+  height: 20px;
   background: var(--color-primary);
   border-radius: 50%;
-  border: 4px solid #111;
+  border: 3px solid #111;
 }
 
-.album-cover {
+.jacket-cover {
   position: relative;
-  width: 78px;
-  height: 78px;
-  border-radius: 12px;
-  background: linear-gradient(135deg, #ff759f, #ff4785);
-  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.4);
+  width: 72px;
+  height: 72px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #A52B50, #D14D72);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  color: #ffffff;
+  color: #FFFFFF;
   z-index: 2;
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
-.album-cover .cover-art-icon {
-  font-size: 2rem;
+.jacket-icon {
+  font-size: 1.7rem;
 }
 
-.album-cover .cover-art-sub {
-  font-size: 0.58rem;
-  font-weight: 700;
+.jacket-sub {
+  font-size: 0.55rem;
   letter-spacing: 0.5px;
   text-transform: uppercase;
-  margin-top: 2px;
+  font-weight: 700;
   opacity: 0.9;
+  margin-top: 2px;
 }
 
-/* Track Metadata */
-.track-info {
+/* Metadata */
+.track-meta {
   flex: 1;
   min-width: 0;
 }
 
-.track-title {
-  font-size: 0.96rem;
-  font-weight: 700;
-  color: #ffffff;
+.meta-title {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #FFFFFF;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
   margin-bottom: 2px;
 }
 
-.track-artist {
+.meta-artist {
   font-size: 0.8rem;
-  color: #ffb8d2;
+  color: #F5A8BE;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  margin-bottom: 6px;
+  margin-bottom: 8px;
 }
 
-/* Sound Waves */
-.sound-waves {
+/* Muted Soundwaves */
+.soundwave-visualizer {
   display: flex;
   align-items: flex-end;
   gap: 3px;
-  height: 16px;
+  height: 14px;
 }
 
-.wave-bar {
+.soundwave-visualizer span {
   width: 3px;
-  height: 4px;
-  background: #1ed760;
+  height: 3px;
+  background: #F5A8BE;
   border-radius: 2px;
-  transition: height 0.2s ease;
 }
 
-.sound-waves.active .wave-bar:nth-child(1) { animation: wave 0.8s ease-in-out infinite; }
-.sound-waves.active .wave-bar:nth-child(2) { animation: wave 1.1s ease-in-out infinite 0.2s; }
-.sound-waves.active .wave-bar:nth-child(3) { animation: wave 0.9s ease-in-out infinite 0.4s; }
-.sound-waves.active .wave-bar:nth-child(4) { animation: wave 1.2s ease-in-out infinite 0.1s; }
-.sound-waves.active .wave-bar:nth-child(5) { animation: wave 0.7s ease-in-out infinite 0.3s; }
+.soundwave-visualizer.playing span:nth-child(1) { animation: wave-step 0.9s infinite ease-in-out; }
+.soundwave-visualizer.playing span:nth-child(2) { animation: wave-step 1.2s infinite ease-in-out 0.2s; }
+.soundwave-visualizer.playing span:nth-child(3) { animation: wave-step 0.8s infinite ease-in-out 0.4s; }
+.soundwave-visualizer.playing span:nth-child(4) { animation: wave-step 1.1s infinite ease-in-out 0.1s; }
+.soundwave-visualizer.playing span:nth-child(5) { animation: wave-step 0.7s infinite ease-in-out 0.3s; }
 
-@keyframes wave {
-  0%, 100% { height: 4px; }
-  50% { height: 16px; }
+@keyframes wave-step {
+  0%, 100% { height: 3px; }
+  50% { height: 14px; }
 }
 
-/* Scrubber / Progress Bar */
-.progress-area {
+/* Scrubber */
+.timeline-scrubber {
   margin-bottom: 12px;
 }
 
-.progress-bar-bg {
+.scrubber-track {
   width: 100%;
-  height: 5px;
-  background: rgba(255, 255, 255, 0.18);
-  border-radius: 99px;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 4px;
   cursor: pointer;
   position: relative;
 }
 
-.progress-bar-fill {
+.scrubber-fill {
   height: 100%;
   width: 0%;
-  background: linear-gradient(90deg, #ff759f, #1ed760);
-  border-radius: 99px;
-  position: relative;
+  background: #F5A8BE;
+  border-radius: 4px;
 }
 
-.progress-bar-fill::after {
-  content: '';
-  position: absolute;
-  right: -5px;
-  top: -3.5px;
-  width: 12px;
-  height: 12px;
-  background: #ffffff;
-  border-radius: 50%;
-  box-shadow: 0 0 6px rgba(0, 0, 0, 0.4);
-  opacity: 0;
-  transition: opacity 0.2s ease;
-}
-
-.progress-bar-bg:hover .progress-bar-fill::after {
-  opacity: 1;
-}
-
-.time-stamps {
+.scrubber-times {
   display: flex;
   justify-content: space-between;
-  font-size: 0.68rem;
-  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.7rem;
+  color: rgba(255, 255, 255, 0.5);
   margin-top: 5px;
   font-variant-numeric: tabular-nums;
 }
 
-/* Player Controls */
-.player-controls {
+/* Controls */
+.player-buttons {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 8px;
+  padding: 0 4px;
 }
 
-.ctrl-btn {
+.btn-ctrl {
   background: transparent;
   border: none;
-  color: rgba(255, 255, 255, 0.8);
+  color: rgba(255, 255, 255, 0.75);
   cursor: pointer;
-  font-size: 1.1rem;
+  font-size: 1.05rem;
+  padding: 6px;
+  transition: all 0.2s ease;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.2s ease;
-  padding: 6px;
 }
 
-.ctrl-btn:hover {
-  color: #ffffff;
-  transform: scale(1.1);
+.btn-ctrl:hover {
+  color: #FFFFFF;
 }
 
-.ctrl-btn:active {
+.btn-ctrl:active {
   transform: scale(0.92);
 }
 
-.ctrl-btn.active-green {
-  color: #1ed760;
-}
-
-.ctrl-btn.play-btn {
-  width: 46px;
-  height: 46px;
-  background: #ffffff;
-  color: #121212;
+.btn-play-action {
+  width: 44px;
+  height: 44px;
+  background: #FFFFFF;
+  color: #2B1822;
   border-radius: 50%;
-  font-size: 1.25rem;
-  box-shadow: 0 4px 14px rgba(255, 255, 255, 0.35);
+  font-size: 1.15rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
 }
 
-.ctrl-btn.play-btn:hover {
-  background: #1ed760;
-  color: #000000;
-  transform: scale(1.08);
+.btn-play-action:hover {
+  background: #F5A8BE;
+  color: #2B1822;
 }
 
-/* Heart button animated reaction */
-.heart-btn.liked {
-  color: #ff3366 !important;
-  animation: heart-pop 0.4s ease-out;
+.btn-heart.favorited {
+  color: #FF477E !important;
 }
 
-@keyframes heart-pop {
-  0% { transform: scale(1); }
-  50% { transform: scale(1.4); }
-  100% { transform: scale(1); }
-}
-
-/* Song Selection Carousel / Switcher */
-.song-selector-pill {
+.playlist-note {
   margin-top: 14px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  font-size: 0.74rem;
-  color: rgba(255, 255, 255, 0.7);
-  background: rgba(255, 255, 255, 0.08);
-  border-radius: var(--radius-full);
-  padding: 5px 12px;
+  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.6);
+  text-align: center;
+  border-top: 1px dashed rgba(255, 255, 255, 0.12);
+  padding-top: 10px;
 }

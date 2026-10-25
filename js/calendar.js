@@ -1,6 +1,6 @@
 /**
- * Interactive Birthday Calendar & Countdown Engine
- * Accurately renders December 2026 with 6th December Celebration Highlight
+ * Minimalist Editorial Birthday Calendar
+ * Highlights 6 December 2026 accurately with live countdown
  */
 
 class BirthdayCalendar {
@@ -11,14 +11,14 @@ class BirthdayCalendar {
     this.minutesEl = document.getElementById(options.minutesElId || 'cd-minutes');
     this.secondsEl = document.getElementById(options.secondsElId || 'cd-seconds');
 
-    // Target birthday: 6 December 2026, 00:00:00 WIB (Local Time)
+    // Target birthday: 6 December 2026, 00:00:00 WIB
     this.targetDate = new Date(2026, 11, 6, 0, 0, 0);
 
     this.init();
   }
 
   init() {
-    this.renderMonth(2026, 11); // 11 is December (0-indexed)
+    this.renderMonth(2026, 11); // 11 = December
     this.startCountdown();
   }
 
@@ -26,35 +26,34 @@ class BirthdayCalendar {
     if (!this.daysGrid) return;
     this.daysGrid.innerHTML = '';
 
-    // First day of month & total days in December
-    const firstDayIndex = new Date(year, month, 1).getDay(); // 0 is Sunday
-    const totalDays = new Date(year, month + 1, 0).getDate(); // 31 days in Dec
+    const firstDayIndex = new Date(year, month, 1).getDay(); // Sunday = 0
+    const totalDays = new Date(year, month + 1, 0).getDate(); // 31 days
 
-    // Empty offset slots before the 1st
+    // Offset slots for days before 1st Dec
     for (let i = 0; i < firstDayIndex; i++) {
       const emptySlot = document.createElement('div');
-      emptySlot.className = 'cal-day empty';
+      emptySlot.className = 'cal-slot empty';
       this.daysGrid.appendChild(emptySlot);
     }
 
-    // Days 1 through 31
+    // Days 1 to 31
     for (let day = 1; day <= totalDays; day++) {
-      const dayEl = document.createElement('div');
-      dayEl.className = 'cal-day';
-      dayEl.textContent = day;
+      const slot = document.createElement('div');
+      slot.className = 'cal-slot';
+      slot.textContent = day;
 
-      // Special highlight for 6 December
+      // Special Highlight for Erika's Birthday (6 December)
       if (day === 6) {
-        dayEl.classList.add('birthday');
-        dayEl.title = "Ulang Tahun Erika Safitri Nurapriyanti 🎂";
+        slot.classList.add('birthday-stamp');
+        slot.setAttribute('aria-label', "Hari Ulang Tahun Erika Safitri Nurapriyanti");
       }
 
-      this.daysGrid.appendChild(dayEl);
+      this.daysGrid.appendChild(slot);
     }
   }
 
   startCountdown() {
-    const update = () => {
+    const tick = () => {
       const now = new Date().getTime();
       const difference = this.targetDate.getTime() - now;
 
@@ -69,21 +68,20 @@ class BirthdayCalendar {
         if (this.minutesEl) this.minutesEl.textContent = String(minutes).padStart(2, '0');
         if (this.secondsEl) this.secondsEl.textContent = String(seconds).padStart(2, '0');
       } else {
-        // It's her birthday or after!
         if (this.daysEl) this.daysEl.textContent = '00';
         if (this.hoursEl) this.hoursEl.textContent = '00';
         if (this.minutesEl) this.minutesEl.textContent = '00';
         if (this.secondsEl) this.secondsEl.textContent = '00';
 
-        const caption = document.querySelector('.birthday-caption-pill');
+        const caption = document.querySelector('.calendar-event-caption');
         if (caption) {
-          caption.innerHTML = '🎉 Selamat Ulang Tahun, Erika Safitri Nurapriyanti! 🌸';
+          caption.textContent = 'Hari ini hari bahagiamu, Erika! Selamat Ulang Tahun!';
         }
       }
     };
 
-    update();
-    setInterval(update, 1000);
+    tick();
+    setInterval(tick, 1000);
   }
 }
 

@@ -1,11 +1,6 @@
 /**
- * Spotify-Style Music Player Controller
- * Features:
- * - Play/Pause, Next/Prev track switching
- * - Interactive seeking progress bar
- * - Realistic rotating vinyl & dynamic soundwave visualizer
- * - Dual audio engine: Loads external MP3/audio files, with an instant built-in
- *   calming romantic acoustic piano synthesizer (Web Audio API) so it never breaks
+ * Bespoke Audio Player & Romantic Acoustic Piano Engine
+ * Designed for Erika Safitri Nurapriyanti's Celebration
  */
 
 class SpotifyPlayer {
@@ -14,36 +9,33 @@ class SpotifyPlayer {
     this.prevBtn = document.getElementById(options.prevBtnId || 'prev-btn');
     this.nextBtn = document.getElementById(options.nextBtnId || 'next-btn');
     this.heartBtn = document.getElementById(options.heartBtnId || 'heart-btn');
-    this.progressBar = document.getElementById(options.progressBarId || 'progress-bar-bg');
-    this.progressFill = document.getElementById(options.progressFillId || 'progress-bar-fill');
+    this.progressBar = document.getElementById(options.progressBarId || 'scrubber-track');
+    this.progressFill = document.getElementById(options.progressFillId || 'scrubber-fill');
     this.currTimeEl = document.getElementById(options.currTimeId || 'current-time');
     this.totalTimeEl = document.getElementById(options.totalTimeId || 'total-time');
     this.titleEl = document.getElementById(options.titleId || 'track-title');
     this.artistEl = document.getElementById(options.artistId || 'track-artist');
-    this.vinylEl = document.getElementById(options.vinylId || 'vinyl-disk');
-    this.soundWavesEl = document.getElementById(options.soundWavesId || 'sound-waves');
+    this.vinylEl = document.getElementById(options.vinylId || 'vinyl-disc');
+    this.soundWavesEl = document.getElementById(options.soundWavesId || 'soundwaves');
 
-    // Playlist with romantic syahdu English tracks
+    // Playlist: Syahdu English romantic songs
     this.playlist = [
       {
         title: "Until I Found You",
         artist: "Stephen Sanchez",
-        duration: 178, // in seconds
-        coverIcon: "🌸",
+        duration: 178,
         src: "assets/audio/until-i-found-you.mp3"
       },
       {
         title: "golden hour (Piano Acoustic)",
         artist: "JVKE",
         duration: 210,
-        coverIcon: "✨",
         src: "assets/audio/golden-hour.mp3"
       },
       {
         title: "BIRDS OF A FEATHER",
         artist: "Billie Eilish",
         duration: 195,
-        coverIcon: "💖",
         src: "assets/audio/birds-of-a-feather.mp3"
       }
     ];
@@ -54,7 +46,6 @@ class SpotifyPlayer {
     this.duration = this.playlist[0].duration;
     this.timer = null;
 
-    // Audio Element
     this.audio = new Audio();
     this.synthEngine = new RomanticSynthEngine();
 
@@ -64,15 +55,14 @@ class SpotifyPlayer {
   init() {
     this.loadTrack(0);
 
-    // Event listeners
     if (this.playBtn) this.playBtn.addEventListener('click', () => this.togglePlay());
     if (this.prevBtn) this.prevBtn.addEventListener('click', () => this.prevTrack());
     if (this.nextBtn) this.nextBtn.addEventListener('click', () => this.nextTrack());
 
     if (this.heartBtn) {
       this.heartBtn.addEventListener('click', () => {
-        this.heartBtn.classList.toggle('liked');
-        if (typeof window.launchConfetti === 'function' && this.heartBtn.classList.contains('liked')) {
+        this.heartBtn.classList.toggle('favorited');
+        if (typeof window.launchConfetti === 'function' && this.heartBtn.classList.contains('favorited')) {
           window.launchConfetti();
         }
       });
@@ -82,7 +72,6 @@ class SpotifyPlayer {
       this.progressBar.addEventListener('click', (e) => this.seek(e));
     }
 
-    // Audio element events
     this.audio.addEventListener('timeupdate', () => {
       this.currentTime = this.audio.currentTime;
       this.updateProgress();
@@ -93,8 +82,7 @@ class SpotifyPlayer {
     });
 
     this.audio.addEventListener('error', () => {
-      // If audio file doesn't exist locally, seamlessly use the romantic piano synth
-      console.log("Using built-in romantic acoustic piano synthesizer...");
+      // Fallback seamlessly to acoustic synth
     });
   }
 
@@ -123,13 +111,11 @@ class SpotifyPlayer {
     this.isPlaying = true;
     if (this.playBtn) this.playBtn.innerHTML = '⏸';
     if (this.vinylEl) this.vinylEl.classList.add('spinning');
-    if (this.soundWavesEl) this.soundWavesEl.classList.add('active');
+    if (this.soundWavesEl) this.soundWavesEl.classList.add('playing');
 
-    // Attempt HTML5 audio play
     const playPromise = this.audio.play();
     if (playPromise !== undefined) {
       playPromise.catch(() => {
-        // Fallback to high-quality romantic piano synthesizer
         this.synthEngine.start();
         this.startSimulatedTimer();
       });
@@ -140,7 +126,7 @@ class SpotifyPlayer {
     this.isPlaying = false;
     if (this.playBtn) this.playBtn.innerHTML = '▶';
     if (this.vinylEl) this.vinylEl.classList.remove('spinning');
-    if (this.soundWavesEl) this.soundWavesEl.classList.remove('active');
+    if (this.soundWavesEl) this.soundWavesEl.classList.remove('playing');
 
     this.audio.pause();
     this.synthEngine.stop();
@@ -204,9 +190,8 @@ class SpotifyPlayer {
 }
 
 /**
- * Soothing Romantic Acoustic Piano Synthesizer (Web Audio API)
- * Plays a warm, sweet, gentle English ballad chord progression
- * Ensures music works 100% offline or before custom audio is uploaded!
+ * Romantic Acoustic Piano Synthesizer (Web Audio API)
+ * Plays warm, soothing acoustic arpeggios
  */
 class RomanticSynthEngine {
   constructor() {
@@ -214,12 +199,12 @@ class RomanticSynthEngine {
     this.interval = null;
     this.step = 0;
 
-    // Romantic acoustic progression: Cmaj7 - Am9 - Fmaj7 - Gsus4 (warm ballad)
+    // Cmaj7 -> Am9 -> Fmaj7 -> Gsus4 progression
     this.chords = [
-      [261.63, 329.63, 392.00, 493.88], // Cmaj7
-      [220.00, 261.63, 329.63, 392.00], // Am7
-      [174.61, 261.63, 329.63, 349.23], // Fmaj7
-      [196.00, 246.94, 293.66, 392.00]  // G6
+      [261.63, 329.63, 392.00, 493.88],
+      [220.00, 261.63, 329.63, 392.00],
+      [174.61, 261.63, 329.63, 349.23],
+      [196.00, 246.94, 293.66, 392.00]
     ];
   }
 
@@ -233,17 +218,16 @@ class RomanticSynthEngine {
     }
   }
 
-  playGentleNote(freq, time, duration = 1.6) {
+  playGentleNote(freq, time, duration = 1.8) {
     if (!this.ctx) return;
     const osc = this.ctx.createOscillator();
     const gain = this.ctx.createGain();
 
-    // Soft sine/triangle tone reminiscent of acoustic Rhodes / piano
     osc.type = 'triangle';
     osc.frequency.setValueAtTime(freq, time);
 
     gain.gain.setValueAtTime(0.001, time);
-    gain.gain.exponentialRampToValueAtTime(0.08, time + 0.05);
+    gain.gain.exponentialRampToValueAtTime(0.06, time + 0.05);
     gain.gain.exponentialRampToValueAtTime(0.0001, time + duration);
 
     osc.connect(gain);
@@ -263,16 +247,15 @@ class RomanticSynthEngine {
       const chord = this.chords[chordIndex];
       const now = this.ctx.currentTime;
 
-      // Arpeggiate chord gently
       chord.forEach((freq, idx) => {
-        this.playGentleNote(freq, now + idx * 0.28, 2.2);
+        this.playGentleNote(freq, now + idx * 0.28, 2.0);
       });
 
       this.step++;
     };
 
     playCycle();
-    this.interval = setInterval(playCycle, 1800);
+    this.interval = setInterval(playCycle, 1900);
   }
 
   stop() {
