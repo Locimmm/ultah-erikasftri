@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Happy Birthday Erika Safitri Nurapriyanti 🌸✨</title>
+
+  <!-- OpenGraph Metadata for WhatsApp / Telegram Sharing Preview -->
+  <meta property="og:title" content="Happy Birthday, Erika Safitri Nurapriyanti! 🌸✨">
+  <meta property="og:description" content="Ada kejutan dan minigame spesial untukmu. Buka sekarang yuk! 💖">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#ffeef4">
+
+  <!-- Google Fonts: Plus Jakarta Sans & Sacramento -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sacramento&display=swap" rel="stylesheet">
+
+  <!-- Modular Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/minigame.css">
+  <link rel="stylesheet" href="css/player.css">
+</head>
+<body>
+
+  <!-- Floating Sakura Petals & Sparkle Canvas -->
+  <canvas id="particle-canvas"></canvas>
+
+  <main class="app-container">
+
+    <!-- ======================================================================
+         SCREEN 1: WELCOME & MINIGAME MEMORY MATCH (16 KOTAK / 8 PASANG EMOJI)
+         ====================================================================== -->
+    <section id="screen-game" class="screen active">
+      <div class="hero-header">
+        <div class="badge-pill">
+          <span>🎀</span>
+          <span>Mini Game Ulang Tahun</span>
+        </div>
+        <h2 class="hero-subtitle">Special for Erika</h2>
+        <h1 class="hero-title">Cocokkan Emojinya! ✨</h1>
+        <p class="hero-desc">
+          Buka 16 kotak di bawah ini dan temukan 8 pasang emoji yang sama untuk membuka kejutan spesial ulang tahunmu!
+        </p>
+      </div>
+
+      <div class="glass-card game-section">
+        <!-- Status Bar -->
+        <div class="game-status-bar">
+          <div class="status-counter">
+            <span>✨</span>
+            <span id="pairs-counter">0 / 8</span>
+          </div>
+          <div class="status-moves" id="moves-counter">0 Langkah</div>
+        </div>
+
+        <!-- 4x4 Grid with 16 Interactive Cards -->
+        <div class="memory-grid" id="game-grid">
+          <!-- Cards injected dynamically by minigame.js -->
+        </div>
+
+        <!-- Victory Box: Revealed after 16 cards are matched -->
+        <div id="victory-box" class="victory-box">
+          <div class="victory-card">
+            <div class="victory-icon">🎁</div>
+            <h3 class="victory-title">Yeay, Kamu Berhasil! 🎉</h3>
+            <p class="victory-desc">
+              Semua pasangan emoji berhasil kamu temukan. Sekarang, saatnya melihat kado & kejutan utamamu!
+            </p>
+            <button id="btn-unlock-hub" class="btn-primary">
+              <span>Buka Kado & Kejutan Spesial</span>
+              <span>💌</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        Dibuat spesial penuh cinta untuk <span>Erika Safitri Nurapriyanti</span> 🌸
+      </footer>
+    </section>
+
+    <!-- ======================================================================
+         SCREEN 2: MAIN BIRTHDAY HUB (KALENDER 6 DESEMBER 2026 + SPOTIFY PLAYER)
+         ====================================================================== -->
+    <section id="screen-celebration" class="screen">
+      <!-- Hero Header -->
+      <div class="hero-header">
+        <div class="badge-pill">
+          <span>🎂</span>
+          <span>Special Birthday Girl</span>
+        </div>
+        <h2 class="hero-subtitle">Happy Birthday to You</h2>
+        <h1 class="hero-title">ERIKA SAFITRI NURAPRIYANTI</h1>
+        <p class="hero-desc">
+          Semoga di usiamu yang baru ini, setiap langkahmu dipenuhi dengan kebahagiaan, kesehatan, dan impian yang tercapai! 🌸
+        </p>
+      </div>
+
+      <!-- Banner Ribbon -->
+      <div class="ribbon-banner">
+        <div class="banner-icon">🎀</div>
+        <div class="banner-text">
+          <h4>Selamat Hari Lahir, Erika!</h4>
+          <p>Terima kasih sudah menjadi sosok yang selalu ceria dan membawa kehangatan ✨</p>
+        </div>
+      </div>
+
+      <!-- Calendar Widget: December 2026 (Highlight 6th Dec) -->
+      <div class="glass-card calendar-section">
+        <div class="calendar-header">
+          <div class="calendar-title">
+            <span>📅</span>
+            <span>Desember</span>
+          </div>
+          <div class="calendar-year-badge">2026</div>
+        </div>
+
+        <!-- Weekdays Header -->
+        <div class="calendar-weekdays">
+          <span class="weekend">Min</span>
+          <span>Sen</span>
+          <span>Sel</span>
+          <span>Rab</span>
+          <span>Kam</span>
+          <span>Jum</span>
+          <span class="weekend">Sab</span>
+        </div>
+
+        <!-- 31 Days Grid -->
+        <div class="calendar-days" id="calendar-days">
+          <!-- Populated dynamically by calendar.js with Day 6 highlighted -->
+        </div>
+
+        <!-- Birthday Caption -->
+        <div class="birthday-caption-pill">
+          <span>🎂</span>
+          <span>6 Desember 2026 — Erika's Birthday!</span>
+          <span>✨</span>
+        </div>
+
+        <!-- Live Countdown -->
+        <div class="countdown-grid">
+          <div class="countdown-item">
+            <div class="countdown-num" id="cd-days">--</div>
+            <div class="countdown-lbl">Hari</div>
+          </div>
+          <div class="countdown-item">
+            <div class="countdown-num" id="cd-hours">--</div>
+            <div class="countdown-lbl">Jam</div>
+          </div>
+          <div class="countdown-item">
+            <div class="countdown-num" id="cd-minutes">--</div>
+            <div class="countdown-lbl">Menit</div>
+          </div>
+          <div class="countdown-item">
+            <div class="countdown-num" id="cd-seconds">--</div>
+            <div class="countdown-lbl">Detik</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Spotify-Style Music Player Widget -->
+      <div class="spotify-card">
+        <!-- Top Bar -->
+        <div class="spotify-top-bar">
+          <div class="spotify-brand">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.503 17.309c-.216.353-.674.467-1.026.25-2.812-1.718-6.35-2.107-10.518-1.155-.403.092-.806-.157-.898-.56-.092-.403.157-.806.56-.898 4.564-1.042 8.487-.6 11.632 1.336.352.217.466.674.25 1.027zm1.47-3.267c-.272.443-.852.583-1.295.311-3.219-1.979-8.125-2.551-11.933-1.394-.499.151-1.026-.134-1.177-.633-.151-.499.134-1.026.633-1.177 4.356-1.321 9.774-.682 13.461 1.587.443.272.583.852.311 1.306zm.126-3.41c-3.86-2.292-10.222-2.503-13.886-1.391-.591.179-1.22-.162-1.399-.753-.179-.591.162-1.22.753-1.399 4.218-1.281 11.238-1.034 15.68 1.603.531.315.706 1.002.391 1.533-.315.531-1.002.706-1.539.407z"/>
+            </svg>
+            <span>SPOTIFY</span>
+          </div>
+          <div class="spotify-pill">Now Playing • For Erika 💖</div>
+        </div>
+
+        <!-- Body: Vinyl & Metadata -->
+        <div class="spotify-body">
+          <div class="artwork-wrapper">
+            <div class="vinyl-disk" id="vinyl-disk">
+              <div class="vinyl-center"></div>
+            </div>
+            <div class="album-cover">
+              <span class="cover-art-icon">🌸</span>
+              <span class="cover-art-sub">Erika's B-Day</span>
+            </div>
+          </div>
+
+          <div class="track-info">
+            <div class="track-title" id="track-title">Until I Found You</div>
+            <div class="track-artist" id="track-artist">Stephen Sanchez</div>
+            <div class="sound-waves" id="sound-waves">
+              <span class="wave-bar"></span>
+              <span class="wave-bar"></span>
+              <span class="wave-bar"></span>
+              <span class="wave-bar"></span>
+              <span class="wave-bar"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Progress Bar Scrubber -->
+        <div class="progress-area">
+          <div class="progress-bar-bg" id="progress-bar-bg">
+            <div class="progress-bar-fill" id="progress-bar-fill"></div>
+          </div>
+          <div class="time-stamps">
+            <span id="current-time">0:00</span>
+            <span id="total-time">2:58</span>
+          </div>
+        </div>
+
+        <!-- Player Controls -->
+        <div class="player-controls">
+          <button class="ctrl-btn" id="heart-btn" title="Sukai Lagu Ini">♥</button>
+          <button class="ctrl-btn" id="prev-btn" title="Lagu Sebelumnya">⏮</button>
+          <button class="ctrl-btn play-btn" id="play-btn" title="Putar Musik">▶</button>
+          <button class="ctrl-btn" id="next-btn" title="Lagu Selanjutnya">⏭</button>
+          <button class="ctrl-btn active-green" title="Ulangi Lagu">🔁</button>
+        </div>
+
+        <div class="song-selector-pill">
+          <span>🎵</span>
+          <span>Daftar Lagu Syahdu: Stephen Sanchez • JVKE • Billie Eilish</span>
+        </div>
+      </div>
+
+      <!-- Heartfelt Birthday Message / Envelope Card -->
+      <div class="glass-card message-card" style="margin-top: 20px;">
+        <span class="sparkle-icon">💌</span>
+        <h3>Surat Rahasia Untuk Erika</h3>
+        <p style="font-size: 0.86rem; color: var(--color-text-muted); margin-bottom: 14px;">
+          Ada pesan kecil yang ditulis dari lubuk hati terdalam khusus di hari ulang tahunmu.
+        </p>
+        <button id="btn-open-letter" class="btn-primary" style="margin-bottom: 12px;">
+          <span>Buka Surat Ulang Tahun Erika</span>
+          <span>🌸</span>
+        </button>
+
+        <div id="letter-content" class="message-body" style="display: none;">
+          <p><strong>Dear Erika Safitri Nurapriyanti,</strong></p>
+          <br>
+          <p>
+            Selamat ulang tahun yang paling manis untukmu! 🌸
+          </p>
+          <p>
+            Di hari yang sangat istimewa ini, semoga setiap doa baik yang kamu panjatkan perlahan menjadi nyata. Tetaplah menjadi orang yang menyenangkan, ceria, dan selalu membawa tawa serta kehangatan bagi siapa pun di sekitarmu.
+          </p>
+          <br>
+          <p>
+            Semoga harimu selalu diwarnai hal-hal indah, langkahmu selalu dimudahkan, dan kamu senantiasa dikelilingi oleh orang-orang yang tulus menyayangimu.
+          </p>
+          <div class="message-signature">
+            With warmest wishes, for Erika ✨
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer">
+        Dibuat spesial penuh cinta untuk <span>Erika Safitri Nurapriyanti</span> 🌸<br>
+        6 Desember 2026 • Always be happy!
+      </footer>
+    </section>
+
+  </main>
+
+  <!-- Modular Scripts -->
+  <script src="js/particles.js"></script>
+  <script src="js/minigame.js"></script>
+  <script src="js/calendar.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
