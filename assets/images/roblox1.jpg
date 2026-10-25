@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="450" viewBox="0 0 600 450">
+  <defs>
+    <linearGradient id="robloxBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3D1228"/>
+      <stop offset="50%" stop-color="#240A18"/>
+      <stop offset="100%" stop-color="#14040E"/>
+    </linearGradient>
+    <linearGradient id="pinkAccent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF759F"/>
+      <stop offset="100%" stop-color="#D82E66"/>
+    </linearGradient>
+    <filter id="glow">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#FF5E8E" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+  <rect width="600" height="450" fill="url(#robloxBg)"/>
+  <!-- Stylized Roblox isometric block -->
+  <g transform="translate(300, 170)" filter="url(#glow)">
+    <!-- Top Face -->
+    <polygon points="0,-60 70,-25 0,10 -70,-25" fill="#FF85A8"/>
+    <!-- Left Face -->
+    <polygon points="-70,-25 0,10 0,80 -70,45" fill="#C22556"/>
+    <!-- Right Face -->
+    <polygon points="0,10 70,-25 70,45 0,80" fill="#94143E"/>
+    <!-- Heart Monogram on Block Top -->
+    <path d="M0 -32 C-8 -42 -22 -35 -22 -24 C-22 -14 0 -4 0 -4 C0 -4 22 -14 22 -24 C22 -35 8 -42 0 -32 Z" fill="#FFFFFF" opacity="0.9"/>
+  </g>
+  <!-- Text Info -->
+  <text x="300" y="305" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" font-size="24" fill="#FFFFFF" text-anchor="middle">Keliling Map Bareng</text>
+  <text x="300" y="340" font-family="'Plus Jakarta Sans', sans-serif" font-size="16" fill="#FFA3BE" text-anchor="middle">Avatar Matching & Momen Lucu</text>
+  <text x="300" y="375" font-family="'Plus Jakarta Sans', sans-serif" font-size="13" fill="rgba(255,255,255,0.5)" text-anchor="middle">(Bisa diganti dengan foto screenshot Roblox kamu)</text>
+</svg>

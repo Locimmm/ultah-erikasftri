@@ -15,6 +15,7 @@ const MIME_TYPES = {
   '.svg': 'image/svg+xml',
   '.ico': 'image/x-icon',
   '.mp3': 'audio/mpeg',
+  '.mp4': 'video/mp4',
   '.m4a': 'audio/mp4',
   '.aac': 'audio/aac',
   '.webm': 'audio/webm'

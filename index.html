@@ -120,6 +120,20 @@
           </div>
         </div>
 
+        <!-- Tombol Terkunci Menuju Halaman Momen Roblox (Di bawah kalender) -->
+        <div class="cal-action-area" style="margin-top: 16px; margin-bottom: 24px;">
+          <button id="btn-to-roblox" class="btn-editorial btn-locked" disabled>
+            <span>Buka Momen Mabar Roblox (0/1)</span>
+            <svg class="btn-lock-svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+          </button>
+          <div class="cal-lock-hint" id="cal-lock-hint">
+            Gulir sampai bagian paling bawah dulu untuk membuka kunci tombol ini ✨
+          </div>
+        </div>
+
         <!-- 2. "Nyalakan musiknya dulu ya!" & Spotify Player (Tulus - Monokrom) -->
         <div class="tiktok-section-label" style="margin-top: 10px;">Nyalakan musiknya dulu ya!</div>
 
@@ -360,6 +374,17 @@
               <span>+</span>
             </div>
           </div>
+
+          <!-- Tombol Kembali ke Atas & Buka Kunci Momen Roblox -->
+          <div class="bottom-scroll-trigger-area" style="margin: 26px 0 16px 0; width: 100%;">
+            <button id="btn-scroll-top-unlocked" class="btn-editorial btn-scroll-top">
+              <span>Kembali ke Atas & Buka Momen Roblox</span>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="19" x2="12" y2="5"></line>
+                <polyline points="5 12 12 5 19 12"></polyline>
+              </svg>
+            </button>
+          </div>
         </div>
 
         <footer class="editorial-footer">
@@ -369,6 +394,95 @@
 
       </div> <!-- End celebration-journey -->
 
+    </section>
+
+    <!-- ======================================================================
+         SCREEN 3: MOMEN MABAR ROBLOX (FOTO & VIDEO)
+         ====================================================================== -->
+    <section id="screen-roblox" class="screen">
+      <header class="editorial-header">
+        <div class="editorial-tagline">Kenangan Khusus Mabar</div>
+        <h1 class="editorial-title">Momen Kita di Roblox</h1>
+        <p class="editorial-lead">
+          Kekacauan seru, obby yang bikin panik, dan semua waktu berharga yang kita lewati berdua.
+        </p>
+      </header>
+
+      <!-- Video Highlight Card -->
+      <div class="roblox-video-card">
+        <video id="roblox-main-video" controls playsinline poster="assets/images/roblox-cover.jpg" class="roblox-video-player">
+          <source src="assets/videos/roblox.mp4" type="video/mp4">
+        </video>
+        <div class="video-caption-note">
+          Highlight video mabar Roblox kita ✨
+        </div>
+      </div>
+
+      <!-- 4 Photo Moments Grid -->
+      <div class="roblox-memories-grid">
+        <div class="roblox-memory-card">
+          <div class="roblox-card-media">
+            <img src="assets/images/roblox1.jpg" alt="Momen 1" onerror="this.src='assets/images/roblox-cover.jpg';">
+          </div>
+          <div class="roblox-card-info">
+            <h4>Matching Avatar</h4>
+            <p>Keliling map bareng dengan avatar matching yang gemas.</p>
+          </div>
+        </div>
+
+        <div class="roblox-memory-card">
+          <div class="roblox-card-media">
+            <img src="assets/images/roblox2.jpg" alt="Momen 2" onerror="this.src='assets/images/roblox-cover.jpg';">
+          </div>
+          <div class="roblox-card-info">
+            <h4>Panik di Obby</h4>
+            <p>Momen jatuh berkali-kali terus saling ngetawain.</p>
+          </div>
+        </div>
+
+        <div class="roblox-memory-card">
+          <div class="roblox-card-media">
+            <img src="assets/images/roblox3.jpg" alt="Momen 3" onerror="this.src='assets/images/roblox-cover.jpg';">
+          </div>
+          <div class="roblox-card-info">
+            <h4>Nongkrong Santai</h4>
+            <p>Ngobrol ngalor-ngidul berjam-jam sambil main game favorit.</p>
+          </div>
+        </div>
+
+        <div class="roblox-memory-card">
+          <div class="roblox-card-media">
+            <img src="assets/images/roblox4.jpg" alt="Momen 4" onerror="this.src='assets/images/roblox-cover.jpg';">
+          </div>
+          <div class="roblox-card-info">
+            <h4>Temen Mabar Terbaik</h4>
+            <p>Menang atau kalah nggak masalah, yang penting mainnya sama kamu.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sweet Gamer Note -->
+      <div class="roblox-sweet-note">
+        <div class="gamer-badge">PLAYER 1 & PLAYER 2</div>
+        <p>
+          Terima kasih ya udah selalu jadi temen mabar yang paling seru dan paling bikin betah berjam-jam di Roblox. Semoga ke depannya kita masih bisa sering-sering mabar dan bikin banyak momen seru lainnya bareng! 🌸
+        </p>
+      </div>
+
+      <!-- Back Button to Celebration Screen -->
+      <div style="margin-top: 10px; width: 100%;">
+        <button id="btn-back-to-celebration" class="btn-editorial btn-secondary">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          <span>Kembali ke Halaman Sebelumnya</span>
+        </button>
+      </div>
+
+      <footer class="editorial-footer">
+        Didedikasikan untuk <strong>Erika Safitri Nurapriyanti</strong> 🌸
+      </footer>
     </section>
 
   </main>
