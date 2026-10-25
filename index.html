@@ -11,7 +11,7 @@
   <meta property="og:type" content="website">
   <meta name="theme-color" content="#FCF8F7">
 
-  <!-- Typography: Cormorant Garamond (Editorial Serif) & Plus Jakarta Sans (Modern UI) -->
+  <!-- Typography: Cormorant Garamond & Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Sacramento&display=swap" rel="stylesheet">
@@ -65,24 +65,21 @@
       </div>
 
       <footer class="editorial-footer">
-        Didedikasikan untuk <strong>Erika Safitri Nurapriyanti</strong>
+        Didedikasikan untuk <strong>Erika Safitri Nurapriyanti</strong> 🌸
       </footer>
     </section>
 
     <!-- ======================================================================
-         SCREEN 2: CELEBRATION HUB (KALENDER 6 DESEMBER 2026 + MUSIC PLAYER)
+         SCREEN 2: KALENDER 6 DESEMBER 2026 & MUSIC PLAYER (TULUS - MONOKROM)
          ====================================================================== -->
     <section id="screen-celebration" class="screen">
-      <!-- Editorial Header -->
+      <!-- Editorial Header (Tanpa Teks di Bawah Nama) -->
       <header class="editorial-header">
         <div class="editorial-tagline">Special Celebration</div>
         <h1 class="editorial-title" style="font-size: 2.3rem;">Erika Safitri Nurapriyanti</h1>
-        <p class="editorial-lead">
-          Selamat menyambut hari kelahiranmu. Semoga hari-harimu senantiasa dipeluk oleh kebaikan, kesehatan, dan senyum yang tulus.
-        </p>
       </header>
 
-      <!-- Calendar Widget: December 2026 -->
+      <!-- Calendar Widget: December 2026 (Tanpa Hitungan Mundur) -->
       <div class="editorial-card calendar-card">
         <div class="calendar-top">
           <div class="calendar-month-name">Desember</div>
@@ -104,36 +101,17 @@
           <!-- Injected by calendar.js -->
         </div>
 
+        <!-- Soft Caption -->
         <div class="calendar-event-caption">
-          🎂 6 Desember 2026 — Hari Ulang Tahun Erika
-        </div>
-
-        <!-- Live Countdown -->
-        <div class="countdown-container">
-          <div class="countdown-box">
-            <div class="countdown-val" id="cd-days">--</div>
-            <div class="countdown-txt">Hari</div>
-          </div>
-          <div class="countdown-box">
-            <div class="countdown-val" id="cd-hours">--</div>
-            <div class="countdown-txt">Jam</div>
-          </div>
-          <div class="countdown-box">
-            <div class="countdown-val" id="cd-minutes">--</div>
-            <div class="countdown-txt">Menit</div>
-          </div>
-          <div class="countdown-box">
-            <div class="countdown-val" id="cd-seconds">--</div>
-            <div class="countdown-txt">Detik</div>
-          </div>
+          6 Desember • Hari spesial untuk Erika 🌸
         </div>
       </div>
 
-      <!-- Bespoke Vinyl Sleeve Music Player -->
+      <!-- Bespoke Vinyl Sleeve Music Player: Tulus - Monokrom -->
       <div class="music-sleeve-player">
         <div class="player-header">
-          <div class="player-edition">Acoustic Edition</div>
-          <div class="player-status-tag">For Erika Safitri</div>
+          <div class="player-edition">Spesial untuk Erika</div>
+          <div class="player-status-tag">Lagu Pilihan</div>
         </div>
 
         <div class="player-main-info">
@@ -143,13 +121,13 @@
             </div>
             <div class="jacket-cover">
               <span class="jacket-icon">🌸</span>
-              <span class="jacket-sub">Track 01</span>
+              <span class="jacket-sub">Monokrom</span>
             </div>
           </div>
 
           <div class="track-meta">
-            <div class="meta-title" id="track-title">Until I Found You</div>
-            <div class="meta-artist" id="track-artist">Stephen Sanchez</div>
+            <div class="meta-title" id="track-title">Monokrom</div>
+            <div class="meta-artist" id="track-artist">Tulus</div>
             <div class="soundwave-visualizer" id="soundwaves">
               <span></span>
               <span></span>
@@ -167,7 +145,7 @@
           </div>
           <div class="scrubber-times">
             <span id="current-time">0:00</span>
-            <span id="total-time">2:58</span>
+            <span id="total-time">3:34</span>
           </div>
         </div>
 
@@ -175,55 +153,156 @@
         <div class="player-buttons">
           <button class="btn-ctrl btn-heart" id="heart-btn" title="Simpan">♥</button>
           <button class="btn-ctrl" id="prev-btn" title="Sebelumnya">⏮</button>
-          <button class="btn-ctrl btn-play-action" id="play-btn" title="Putar">▶</button>
+          <button class="btn-ctrl btn-play-action" id="play-btn" title="Putar Lagu">▶</button>
           <button class="btn-ctrl" id="next-btn" title="Selanjutnya">⏭</button>
           <button class="btn-ctrl" title="Ulangi">🔁</button>
         </div>
 
+        <!-- Volume Control Bar -->
+        <div class="volume-area">
+          <button class="btn-ctrl" id="btn-volume-toggle" title="Mute/Unmute">
+            <span id="vol-icon">🔊</span>
+          </button>
+          <input type="range" id="volume-slider" min="0" max="1" step="0.05" value="0.85" class="volume-range" title="Atur Volume">
+        </div>
+
         <div class="playlist-note">
-          Melodi syahdu: Stephen Sanchez • JVKE • Billie Eilish
+          Melodi: Tulus — Monokrom
         </div>
       </div>
 
-      <!-- Sincere Letter Card -->
-      <div class="editorial-card letter-section" style="margin-top: 22px;">
+      <!-- Action Button to Screen 3 (Locked until song is played) -->
+      <div class="game-action-area" style="margin-top: 22px;">
+        <button id="btn-to-screen3" class="btn-editorial btn-locked" disabled>
+          <span>Putar Musik untuk Melanjutkan</span>
+          <span>🔒</span>
+        </button>
+      </div>
+
+      <footer class="editorial-footer">
+        Didedikasikan untuk <strong>Erika Safitri Nurapriyanti</strong> 🌸
+      </footer>
+    </section>
+
+    <!-- ======================================================================
+         SCREEN 3: KARTU UCAPAN & GALERI FOTO POLAROID
+         ====================================================================== -->
+    <section id="screen-memories" class="screen">
+      <header class="editorial-header">
+        <div class="editorial-tagline">Ucapan & Kenangan</div>
+        <h1 class="editorial-title">Sebuah Surat & Foto Spesial</h1>
+      </header>
+
+      <!-- Kartu Ucapan Spesial -->
+      <div class="editorial-card letter-section">
         <div class="letter-header">
-          <div class="letter-header-title">Sebuah Pesan Singkat</div>
-          <div class="letter-stamp">6 DES 2026</div>
+          <div class="letter-header-title">Untuk Erika Safitri Nurapriyanti</div>
+          <div class="letter-stamp">6 DESEMBER</div>
         </div>
 
-        <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 12px;">
-          Ada beberapa kalimat yang ditulis khusus untuk menyertai pertambahan usiamu.
-        </p>
-
-        <button id="btn-open-letter" class="btn-secondary" style="margin-bottom: 14px;">
-          <span>Baca Surat untuk Erika</span>
-          <span>✉️</span>
-        </button>
-
-        <div id="letter-content" class="letter-body" style="display: none;">
-          <p><strong>Untuk Erika Safitri Nurapriyanti,</strong></p>
+        <div class="letter-body">
+          <p><strong>Hai Erika,</strong></p>
           <br>
           <p>
-            Selamat ulang tahun! Terima kasih telah menjadi sosok yang selalu membawa energi positif dan ketenangan bagi orang-orang di sekitarmu.
+            Selamat ulang tahun yang paling manis! 🌸
+          </p>
+          <p>
+            Terima kasih banyak sudah hadir dan menjadi sosok teman yang selalu menyenangkan, baik hati, dan membawa keceriaan di setiap momen.
           </p>
           <br>
           <p>
-            Semoga di lembaran usia yang baru ini, setiap langkah yang kamu ambil dipenuhi kelancaran, hal-hal baik yang kamu harapkan menemukan jalannya, dan kebahagiaan selalu menyertai hari-harimu.
+            Di usiamu yang baru ini, semoga segala impian dan hal baik yang sedang kamu perjuangkan dimudahkan jalannya. Tetaplah menjadi Erika yang hangat dan ceria, dan semoga hari-harimu selalu dikelilingi kebahagiaan serta orang-orang yang tulus menyayangimu.
           </p>
           <div class="letter-signature">
-            Untuk Erika ✨
+            Sahabatmu ✨
           </div>
         </div>
       </div>
 
+      <!-- Galeri Foto Polaroid -->
+      <div class="gallery-section-header">
+        <h3 class="gallery-section-title">Galeri Momen Indah 📸</h3>
+        <p class="gallery-section-sub">Sentuh foto untuk memperbesar tampilan</p>
+      </div>
+
+      <div class="polaroid-grid">
+        <!-- Foto 1 -->
+        <div class="polaroid-card" data-full="assets/images/foto1.jpg" data-caption="Senyum yang selalu membawa tawa 🌸">
+          <div class="polaroid-tape"></div>
+          <div class="polaroid-photo-frame">
+            <img src="assets/images/foto1.jpg" alt="Foto Erika 1" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="polaroid-placeholder" style="display: none;">
+              <span>🌸</span>
+              <span class="sub">Foto Kenangan 01</span>
+            </div>
+          </div>
+          <div class="polaroid-caption">Senyum yang selalu membawa tawa 🌸</div>
+        </div>
+
+        <!-- Foto 2 -->
+        <div class="polaroid-card" data-full="assets/images/foto2.jpg" data-caption="Momen dan cerita berharga ✨">
+          <div class="polaroid-tape"></div>
+          <div class="polaroid-photo-frame">
+            <img src="assets/images/foto2.jpg" alt="Foto Erika 2" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="polaroid-placeholder" style="display: none;">
+              <span>✨</span>
+              <span class="sub">Foto Kenangan 02</span>
+            </div>
+          </div>
+          <div class="polaroid-caption">Momen dan cerita berharga ✨</div>
+        </div>
+
+        <!-- Foto 3 -->
+        <div class="polaroid-card" data-full="assets/images/foto3.jpg" data-caption="Hari-hari penuh kebaikan 🌷">
+          <div class="polaroid-tape"></div>
+          <div class="polaroid-photo-frame">
+            <img src="assets/images/foto3.jpg" alt="Foto Erika 3" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="polaroid-placeholder" style="display: none;">
+              <span>🌷</span>
+              <span class="sub">Foto Kenangan 03</span>
+            </div>
+          </div>
+          <div class="polaroid-caption">Hari-hari penuh kebaikan 🌷</div>
+        </div>
+
+        <!-- Foto 4 -->
+        <div class="polaroid-card" data-full="assets/images/foto4.jpg" data-caption="Selamat bertambah usia, Erika! 🎂">
+          <div class="polaroid-tape"></div>
+          <div class="polaroid-photo-frame">
+            <img src="assets/images/foto4.jpg" alt="Foto Erika 4" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="polaroid-placeholder" style="display: none;">
+              <span>🎂</span>
+              <span class="sub">Foto Kenangan 04</span>
+            </div>
+          </div>
+          <div class="polaroid-caption">Selamat bertambah usia! 🎂</div>
+        </div>
+      </div>
+
+      <!-- Tombol Kembali / Putar Ulang -->
+      <div style="margin-top: 10px; margin-bottom: 20px;">
+        <button id="btn-back-to-celebration" class="btn-secondary">
+          <span>← Kembali ke Pemutar Musik</span>
+        </button>
+      </div>
+
       <footer class="editorial-footer">
-        Didedikasikan dengan tulus untuk <strong>Erika Safitri Nurapriyanti</strong><br>
-        6 Desember 2026
+        Didedikasikan untuk <strong>Erika Safitri Nurapriyanti</strong> 🌸
       </footer>
     </section>
 
   </main>
+
+  <!-- Lightbox Modal untuk Zoom Foto -->
+  <div id="lightbox-modal" class="lightbox-modal">
+    <div class="lightbox-content">
+      <div class="lightbox-img-box">
+        <img id="lightbox-img" src="" alt="Detail Foto">
+      </div>
+      <div id="lightbox-caption" class="lightbox-caption"></div>
+      <button id="lightbox-close" class="lightbox-close-btn">Tutup</button>
+    </div>
+  </div>
 
   <!-- Scripts -->
   <script src="js/particles.js"></script>

@@ -1,6 +1,10 @@
 /**
- * Bespoke Audio Player & Romantic Acoustic Piano Engine
- * Designed for Erika Safitri Nurapriyanti's Celebration
+ * Bespoke Audio Player for Tulus - Monokrom
+ * Features:
+ * - Manual playback only (NO autoplay)
+ * - Volume control slider & mute toggle
+ * - Unlocks the Next Screen button upon first play
+ * - Soothing acoustic melody synthesis fallback
  */
 
 class SpotifyPlayer {
@@ -18,46 +22,41 @@ class SpotifyPlayer {
     this.vinylEl = document.getElementById(options.vinylId || 'vinyl-disc');
     this.soundWavesEl = document.getElementById(options.soundWavesId || 'soundwaves');
 
-    // Playlist: Syahdu English romantic songs
-    this.playlist = [
-      {
-        title: "Until I Found You",
-        artist: "Stephen Sanchez",
-        duration: 178,
-        src: "assets/audio/until-i-found-you.mp3"
-      },
-      {
-        title: "golden hour (Piano Acoustic)",
-        artist: "JVKE",
-        duration: 210,
-        src: "assets/audio/golden-hour.mp3"
-      },
-      {
-        title: "BIRDS OF A FEATHER",
-        artist: "Billie Eilish",
-        duration: 195,
-        src: "assets/audio/birds-of-a-feather.mp3"
-      }
-    ];
+    // Volume elements
+    this.volumeSlider = document.getElementById(options.volumeSliderId || 'volume-slider');
+    this.volToggleBtn = document.getElementById(options.volToggleId || 'btn-volume-toggle');
+    this.volIcon = document.getElementById(options.volIconId || 'vol-icon');
 
-    this.currentIndex = 0;
+    // Unlock button to Screen 3
+    this.nextScreenBtn = document.getElementById(options.nextScreenBtnId || 'btn-to-screen3');
+    this.hasPlayedOnce = false;
+
+    // Featured song: Tulus - Monokrom
+    this.track = {
+      title: "Monokrom",
+      artist: "Tulus",
+      duration: 214, // 3:34
+      src: "assets/audio/tulus-monokrom.mp3"
+    };
+
     this.isPlaying = false;
     this.currentTime = 0;
-    this.duration = this.playlist[0].duration;
+    this.duration = this.track.duration;
     this.timer = null;
+    this.volume = 0.85;
+    this.isMuted = false;
 
     this.audio = new Audio();
-    this.synthEngine = new RomanticSynthEngine();
+    this.audio.volume = this.volume;
+    this.synthEngine = new MonokromSynthEngine();
 
     this.init();
   }
 
   init() {
-    this.loadTrack(0);
+    this.loadTrack();
 
     if (this.playBtn) this.playBtn.addEventListener('click', () => this.togglePlay());
-    if (this.prevBtn) this.prevBtn.addEventListener('click', () => this.prevTrack());
-    if (this.nextBtn) this.nextBtn.addEventListener('click', () => this.nextTrack());
 
     if (this.heartBtn) {
       this.heartBtn.addEventListener('click', () => {
@@ -72,31 +71,45 @@ class SpotifyPlayer {
       this.progressBar.addEventListener('click', (e) => this.seek(e));
     }
 
+    // Volume Slider
+    if (this.volumeSlider) {
+      this.volumeSlider.value = this.volume;
+      this.volumeSlider.addEventListener('input', (e) => {
+        this.setVolume(parseFloat(e.target.value));
+      });
+    }
+
+    // Volume Mute Toggle
+    if (this.volToggleBtn) {
+      this.volToggleBtn.addEventListener('click', () => {
+        this.toggleMute();
+      });
+    }
+
+    // Audio element listeners
     this.audio.addEventListener('timeupdate', () => {
       this.currentTime = this.audio.currentTime;
       this.updateProgress();
     });
 
     this.audio.addEventListener('ended', () => {
-      this.nextTrack();
+      this.pause();
+      this.currentTime = 0;
+      this.updateProgress();
     });
 
     this.audio.addEventListener('error', () => {
-      // Fallback seamlessly to acoustic synth
+      console.log('File MP3 belum tersedia di assets/audio/tulus-monokrom.mp3, menggunakan melodi akustik Monokrom.');
     });
   }
 
-  loadTrack(index) {
-    this.currentIndex = (index + this.playlist.length) % this.playlist.length;
-    const track = this.playlist[this.currentIndex];
-
-    if (this.titleEl) this.titleEl.textContent = track.title;
-    if (this.artistEl) this.artistEl.textContent = track.artist;
-    this.duration = track.duration;
+  loadTrack() {
+    if (this.titleEl) this.titleEl.textContent = this.track.title;
+    if (this.artistEl) this.artistEl.textContent = this.track.artist;
+    this.duration = this.track.duration;
     this.currentTime = 0;
     this.updateProgress();
-
-    this.audio.src = track.src;
+    this.audio.src = this.track.src;
   }
 
   togglePlay() {
@@ -113,9 +126,17 @@ class SpotifyPlayer {
     if (this.vinylEl) this.vinylEl.classList.add('spinning');
     if (this.soundWavesEl) this.soundWavesEl.classList.add('playing');
 
+    // Trigger unlock of the next button on first play!
+    if (!this.hasPlayedOnce) {
+      this.hasPlayedOnce = true;
+      this.unlockNextScreenButton();
+    }
+
     const playPromise = this.audio.play();
     if (playPromise !== undefined) {
       playPromise.catch(() => {
+        // Fallback acoustic synth
+        this.synthEngine.setVolume(this.isMuted ? 0 : this.volume);
         this.synthEngine.start();
         this.startSimulatedTimer();
       });
@@ -133,15 +154,62 @@ class SpotifyPlayer {
     this.stopSimulatedTimer();
   }
 
+  unlockNextScreenButton() {
+    if (this.nextScreenBtn) {
+      this.nextScreenBtn.disabled = false;
+      this.nextScreenBtn.classList.remove('btn-locked');
+      this.nextScreenBtn.classList.add('btn-unlocked');
+      this.nextScreenBtn.innerHTML = `<span>Buka Kartu Ucapan & Foto</span> <span>💌</span>`;
+
+      if (typeof window.launchConfetti === 'function') {
+        window.launchConfetti();
+      }
+    }
+  }
+
+  setVolume(val) {
+    this.volume = val;
+    this.isMuted = val === 0;
+    this.audio.volume = this.volume;
+    this.synthEngine.setVolume(this.volume);
+    this.updateVolIcon();
+  }
+
+  toggleMute() {
+    if (this.isMuted) {
+      this.isMuted = false;
+      this.audio.volume = this.volume || 0.8;
+      this.synthEngine.setVolume(this.audio.volume);
+      if (this.volumeSlider) this.volumeSlider.value = this.audio.volume;
+    } else {
+      this.isMuted = true;
+      this.audio.volume = 0;
+      this.synthEngine.setVolume(0);
+      if (this.volumeSlider) this.volumeSlider.value = 0;
+    }
+    this.updateVolIcon();
+  }
+
+  updateVolIcon() {
+    if (!this.volIcon) return;
+    if (this.isMuted || this.audio.volume === 0) {
+      this.volIcon.textContent = '🔇';
+    } else if (this.audio.volume < 0.5) {
+      this.volIcon.textContent = '🔉';
+    } else {
+      this.volIcon.textContent = '🔊';
+    }
+  }
+
   startSimulatedTimer() {
     this.stopSimulatedTimer();
     this.timer = setInterval(() => {
       this.currentTime++;
       if (this.currentTime >= this.duration) {
-        this.nextTrack();
-      } else {
-        this.updateProgress();
+        this.pause();
+        this.currentTime = 0;
       }
+      this.updateProgress();
     }, 1000);
   }
 
@@ -150,18 +218,6 @@ class SpotifyPlayer {
       clearInterval(this.timer);
       this.timer = null;
     }
-  }
-
-  prevTrack() {
-    const wasPlaying = this.isPlaying;
-    this.loadTrack(this.currentIndex - 1);
-    if (wasPlaying) this.play();
-  }
-
-  nextTrack() {
-    const wasPlaying = this.isPlaying;
-    this.loadTrack(this.currentIndex + 1);
-    if (wasPlaying) this.play();
   }
 
   seek(event) {
@@ -190,21 +246,26 @@ class SpotifyPlayer {
 }
 
 /**
- * Romantic Acoustic Piano Synthesizer (Web Audio API)
- * Plays warm, soothing acoustic arpeggios
+ * Nostalgic Acoustic Melody Synthesizer for Tulus - Monokrom
+ * Warm chords: F - C/E - Dm7 - C - Bb - F/A - Gm7 - C7
  */
-class RomanticSynthEngine {
+class MonokromSynthEngine {
   constructor() {
     this.ctx = null;
     this.interval = null;
     this.step = 0;
+    this.masterGain = null;
+    this.volume = 0.85;
 
-    // Cmaj7 -> Am9 -> Fmaj7 -> Gsus4 progression
     this.chords = [
-      [261.63, 329.63, 392.00, 493.88],
-      [220.00, 261.63, 329.63, 392.00],
-      [174.61, 261.63, 329.63, 349.23],
-      [196.00, 246.94, 293.66, 392.00]
+      [174.61, 220.00, 261.63, 349.23], // Fmaj
+      [164.81, 196.00, 246.94, 329.63], // C/E
+      [146.83, 220.00, 261.63, 349.23], // Dm7
+      [130.81, 196.00, 261.63, 329.63], // C
+      [116.54, 174.61, 233.08, 293.66], // Bb
+      [110.00, 174.61, 220.00, 261.63], // F/A
+      [98.00,  146.83, 196.00, 293.66], // Gm7
+      [130.81, 164.81, 196.00, 233.08]  // C7
     ];
   }
 
@@ -212,26 +273,36 @@ class RomanticSynthEngine {
     if (!this.ctx) {
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
       this.ctx = new AudioCtx();
+      this.masterGain = this.ctx.createGain();
+      this.masterGain.gain.setValueAtTime(this.volume, this.ctx.currentTime);
+      this.masterGain.connect(this.ctx.destination);
     }
     if (this.ctx.state === 'suspended') {
       this.ctx.resume();
     }
   }
 
-  playGentleNote(freq, time, duration = 1.8) {
+  setVolume(vol) {
+    this.volume = vol;
+    if (this.masterGain && this.ctx) {
+      this.masterGain.gain.setValueAtTime(vol, this.ctx.currentTime);
+    }
+  }
+
+  playGentleNote(freq, time, duration = 1.9) {
     if (!this.ctx) return;
     const osc = this.ctx.createOscillator();
-    const gain = this.ctx.createGain();
+    const noteGain = this.ctx.createGain();
 
     osc.type = 'triangle';
     osc.frequency.setValueAtTime(freq, time);
 
-    gain.gain.setValueAtTime(0.001, time);
-    gain.gain.exponentialRampToValueAtTime(0.06, time + 0.05);
-    gain.gain.exponentialRampToValueAtTime(0.0001, time + duration);
+    noteGain.gain.setValueAtTime(0.001, time);
+    noteGain.gain.exponentialRampToValueAtTime(0.07, time + 0.06);
+    noteGain.gain.exponentialRampToValueAtTime(0.0001, time + duration);
 
-    osc.connect(gain);
-    gain.connect(this.ctx.destination);
+    osc.connect(noteGain);
+    noteGain.connect(this.masterGain);
 
     osc.start(time);
     osc.stop(time + duration);
@@ -248,14 +319,14 @@ class RomanticSynthEngine {
       const now = this.ctx.currentTime;
 
       chord.forEach((freq, idx) => {
-        this.playGentleNote(freq, now + idx * 0.28, 2.0);
+        this.playGentleNote(freq, now + idx * 0.26, 2.2);
       });
 
       this.step++;
     };
 
     playCycle();
-    this.interval = setInterval(playCycle, 1900);
+    this.interval = setInterval(playCycle, 1750);
   }
 
   stop() {
