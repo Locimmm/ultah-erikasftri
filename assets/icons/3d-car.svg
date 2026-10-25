@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 90" width="100%" height="100%">
+    <defs>
+      <linearGradient id="carBody" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#FF94B8"/>
+        <stop offset="50%" stop-color="#E54E7E"/>
+        <stop offset="100%" stop-color="#9C1B45"/>
+      </linearGradient>
+      <linearGradient id="carRoof" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#FFFFFF"/>
+        <stop offset="100%" stop-color="#FFD4E2"/>
+      </linearGradient>
+      <radialGradient id="wheel" cx="40%" cy="40%" r="60%">
+        <stop offset="0%" stop-color="#666"/>
+        <stop offset="50%" stop-color="#222"/>
+        <stop offset="100%" stop-color="#050505"/>
+      </radialGradient>
+    </defs>
+    <!-- Roof & Cabin -->
+    <path d="M40 40 Q55 20 75 20 Q95 20 106 40 Z" fill="url(#carRoof)"/>
+    <!-- Windows -->
+    <path d="M46 38 Q58 24 72 24 L72 38 Z" fill="#80D8FF" opacity="0.85"/>
+    <path d="M76 24 Q90 24 100 38 L76 38 Z" fill="#80D8FF" opacity="0.85"/>
+    <!-- Lower Body -->
+    <path d="M15 54 C15 45 28 42 42 40 L108 40 C122 42 135 48 135 56 L130 68 L20 68 Z" fill="url(#carBody)"/>
+    <!-- Headlight -->
+    <circle cx="132" cy="52" r="4.5" fill="#FFFDE7" stroke="#FFD54F" stroke-width="1.5"/>
+    <!-- Wheels -->
+    <circle cx="42" cy="68" r="13" fill="url(#wheel)"/>
+    <circle cx="42" cy="68" r="6" fill="#E0E0E0"/>
+    <circle cx="106" cy="68" r="13" fill="url(#wheel)"/>
+    <circle cx="106" cy="68" r="6" fill="#E0E0E0"/>
+  </svg>

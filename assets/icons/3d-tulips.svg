@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100%" height="100%">
+    <defs>
+      <linearGradient id="tulipPetal" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#FFFFFF"/>
+        <stop offset="50%" stop-color="#FFB3CB"/>
+        <stop offset="100%" stop-color="#E54E7E"/>
+      </linearGradient>
+      <linearGradient id="stem" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#81C784"/>
+        <stop offset="100%" stop-color="#388E3C"/>
+      </linearGradient>
+    </defs>
+    <!-- Stems -->
+    <path d="M50 50 Q48 75 46 95" stroke="url(#stem)" stroke-width="3" fill="none"/>
+    <path d="M50 50 Q40 70 32 90" stroke="url(#stem)" stroke-width="3" fill="none"/>
+    <path d="M50 50 Q60 70 68 90" stroke="url(#stem)" stroke-width="3" fill="none"/>
+    <!-- Leaves -->
+    <path d="M46 70 Q30 65 34 50 Q42 62 46 70 Z" fill="url(#stem)"/>
+    <path d="M54 68 Q70 63 66 48 Q58 60 54 68 Z" fill="url(#stem)"/>
+    <!-- Center Tulip -->
+    <ellipse cx="50" cy="38" rx="9" ry="14" fill="url(#tulipPetal)"/>
+    <path d="M41 40 C41 28 50 24 50 24 C50 24 59 28 59 40 C59 52 41 52 41 40 Z" fill="url(#tulipPetal)" opacity="0.9"/>
+    <!-- Left Tulip -->
+    <g transform="rotate(-18 36 42)">
+      <ellipse cx="36" cy="42" rx="8" ry="12" fill="url(#tulipPetal)"/>
+    </g>
+    <!-- Right Tulip -->
+    <g transform="rotate(18 64 42)">
+      <ellipse cx="64" cy="42" rx="8" ry="12" fill="url(#tulipPetal)"/>
+    </g>
+    <!-- Ribbon Bow tying bouquet -->
+    <ellipse cx="48" cy="78" rx="8" ry="4" fill="#FF4077"/>
+    <ellipse cx="54" cy="78" rx="8" ry="4" fill="#FF4077"/>
+    <circle cx="51" cy="78" r="3" fill="#D81B60"/>
+  </svg>

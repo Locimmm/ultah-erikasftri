@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="100%" height="100%">
+    <defs>
+      <linearGradient id="cupBase" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#C29255"/>
+        <stop offset="50%" stop-color="#FCE1B6"/>
+        <stop offset="100%" stop-color="#9E6D30"/>
+      </linearGradient>
+      <radialGradient id="frosting" cx="35%" cy="30%" r="70%">
+        <stop offset="0%" stop-color="#FFFFFF"/>
+        <stop offset="50%" stop-color="#FF85AB"/>
+        <stop offset="100%" stop-color="#C2185B"/>
+      </radialGradient>
+      <filter id="cupShadow" x="-20%" y="-20%" width="140%" height="140%">
+        <feDropShadow dx="0" dy="7" stdDeviation="5" flood-color="#4F1127" flood-opacity="0.4"/>
+      </filter>
+    </defs>
+    <!-- Cup Wrapper -->
+    <path d="M34 68 L42 102 C43 105 77 105 78 102 L86 68 Z" fill="url(#cupBase)" filter="url(#cupShadow)"/>
+    <line x1="44" y1="70" x2="49" y2="102" stroke="#B07D40" stroke-width="1.5"/>
+    <line x1="55" y1="70" x2="57" y2="103" stroke="#B07D40" stroke-width="1.5"/>
+    <line x1="65" y1="70" x2="63" y2="103" stroke="#B07D40" stroke-width="1.5"/>
+    <line x1="76" y1="70" x2="71" y2="102" stroke="#B07D40" stroke-width="1.5"/>
+    <!-- Frosting Bottom Swirl -->
+    <ellipse cx="60" cy="68" rx="34" ry="14" fill="url(#frosting)" filter="url(#cupShadow)"/>
+    <!-- Frosting Middle Swirl -->
+    <ellipse cx="60" cy="54" rx="25" ry="11" fill="url(#frosting)"/>
+    <!-- Frosting Top Swirl -->
+    <path d="M45 46 C45 36 60 22 60 22 C60 22 75 36 75 46 C75 52 45 52 45 46 Z" fill="url(#frosting)"/>
+    <!-- Cherry on Top -->
+    <circle cx="60" cy="22" r="7" fill="#D50000"/>
+    <circle cx="58" cy="20" r="2" fill="#FFF" opacity="0.7"/>
+    <path d="M60 16 Q65 6 72 10" stroke="#4E342E" stroke-width="1.5" fill="none"/>
+    <!-- Sprinkles -->
+    <rect x="42" y="58" width="4" height="2" rx="1" fill="#FFEB3B" transform="rotate(20 42 58)"/>
+    <rect x="68" y="56" width="4" height="2" rx="1" fill="#00E676" transform="rotate(-30 68 56)"/>
+    <rect x="54" y="44" width="4" height="2" rx="1" fill="#FFF" transform="rotate(45 54 44)"/>
+    <rect x="65" y="42" width="4" height="2" rx="1" fill="#FFEB3B" transform="rotate(-15 65 42)"/>
+  </svg>

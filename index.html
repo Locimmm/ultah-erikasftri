@@ -29,14 +29,14 @@
   <main class="app-container">
 
     <!-- ======================================================================
-         SCREEN 1: WELCOME & MINIGAME MEMORY MATCH (16 KOTAK / 8 PASANG EMOJI)
+         SCREEN 1: WELCOME & MINIGAME MEMORY MATCH (16 KOTAK / 8 PASANG 3D ICONS)
          ====================================================================== -->
     <section id="screen-game" class="screen active">
       <header class="editorial-header">
         <div class="editorial-tagline">Minigame Pembuka</div>
         <h1 class="editorial-title">Temukan Pasangannya</h1>
         <p class="editorial-lead">
-          Ada 8 pasang emoji tersembunyi di balik 16 kotak ini. Cocokkan semuanya untuk membuka kejutan spesial Erika.
+          Ada 8 pasang kartu bergambar 3D tersembunyi di balik 16 kotak ini. Cocokkan semuanya untuk membuka bagian selanjutnya.
         </p>
       </header>
 
@@ -44,8 +44,8 @@
         <!-- Status Bar -->
         <div class="game-metrics">
           <div class="metrics-badge">
-            <span>🌸</span>
-            <span id="pairs-counter">0 / 8 Terbuka</span>
+            <img src="assets/icons/3d-sakura.svg" alt="Sakura" style="width: 18px; height: 18px; display: inline-block;">
+            <span id="pairs-counter">0 / 8 Pasang</span>
           </div>
           <div class="metrics-moves" id="moves-counter">0 Langkah</div>
         </div>
@@ -58,14 +58,17 @@
         <!-- Direct Action Button (Locked Grey until 16 cards are matched) -->
         <div class="game-action-area">
           <button id="btn-unlock-hub" class="btn-editorial btn-locked" disabled>
-            <span>Buka Kado & Kejutan Utama (0/8)</span>
-            <span>🔒</span>
+            <span>Buka Halaman Selanjutnya (0/8)</span>
+            <svg class="btn-lock-svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
           </button>
         </div>
       </div>
 
       <footer class="editorial-footer">
-        Didedikasikan untuk <strong>Erika Safitri Nurapriyanti</strong> 🌸
+        Didedikasikan untuk <strong>Erika Safitri Nurapriyanti</strong>
       </footer>
     </section>
 
@@ -80,11 +83,13 @@
 
         <div id="envelope-box" class="envelope-box">
           <div class="envelope-flap"></div>
-          <div class="wax-seal">🌸</div>
+          <div class="wax-seal">
+            <img src="assets/icons/3d-card-cover.svg" alt="Wax Seal" style="width: 26px; height: 26px;">
+          </div>
         </div>
 
         <div class="envelope-tap-hint">
-          <span>Tap to open 💌</span>
+          <span>Tap to open</span>
         </div>
       </div>
 
@@ -96,7 +101,7 @@
 
         <div class="tiktok-calendar-card">
           <span class="cal-star-decor-tl">✨</span>
-          <span class="cal-star-decor-br">⭐</span>
+          <span class="cal-star-decor-br">✦</span>
 
           <div class="tiktok-cal-month">Desember</div>
 
@@ -135,7 +140,7 @@
                 <div class="vinyl-center-dot"></div>
               </div>
               <div class="album-art-square">
-                <span class="art-icon">🌸</span>
+                <img src="assets/icons/3d-sakura.svg" alt="Monokrom Cover" style="width: 32px; height: 32px;">
                 <span class="art-title">Monokrom</span>
               </div>
             </div>
@@ -190,7 +195,7 @@
             <div class="digicam-screen">
               <img src="assets/images/foto1.jpg" alt="Erika Photo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
               <div class="digicam-screen-fallback" style="display: none;">
-                <span class="icon">🌸</span>
+                <img src="assets/icons/3d-sakura.svg" alt="Sweet Smile" style="width: 44px; height: 44px;">
                 <span class="sub">Erika's Sweet Smile</span>
               </div>
             </div>
@@ -222,8 +227,10 @@
           </p>
         </div>
 
-        <!-- Center Birthday Cake -->
-        <div class="cake-center-icon">🎂</div>
+        <!-- Center Birthday Cake (3D Layered Vector) -->
+        <div class="cake-center-3d">
+          <img src="assets/icons/3d-cake.svg" alt="Birthday Cake">
+        </div>
 
         <!-- 4. "A Little Letter" -->
         <div class="little-letter-wrapper">
@@ -236,14 +243,14 @@
               </p>
               <br>
               <p style="font-weight: 600; text-align: center;">
-                You mean more to me than you know. 🌸
+                You mean more to me than you know.
               </p>
             </div>
 
             <div class="letter-stickers-row">
-              <span title="Bunga Tulip">💐</span>
-              <span title="Crystal Heart">💖</span>
-              <span title="Teddy Bear">🧸</span>
+              <img class="letter-sticker-3d" src="assets/icons/3d-tulips.svg" alt="Tulips" title="Bunga Tulip">
+              <img class="letter-sticker-3d" src="assets/icons/3d-heart.svg" alt="Heart" title="Hati Berkilau">
+              <img class="letter-sticker-3d" src="assets/icons/3d-teddy.svg" alt="Teddy" title="Boneka Teddy">
             </div>
           </div>
         </div>
@@ -263,7 +270,7 @@
               <div class="polaroid-stream-photo">
                 <img src="assets/images/foto1.jpg" alt="Momen 1" onerror="this.src=''; this.style.display='none';">
               </div>
-              <div class="polaroid-stream-caption">Senyum manismu ✨</div>
+              <div class="polaroid-stream-caption">Senyum manismu</div>
             </div>
 
             <!-- Polaroid 2 -->
@@ -271,7 +278,7 @@
               <div class="polaroid-stream-photo">
                 <img src="assets/images/foto2.jpg" alt="Momen 2" onerror="this.src=''; this.style.display='none';">
               </div>
-              <div class="polaroid-stream-caption">Tawa bersamamu 🌸</div>
+              <div class="polaroid-stream-caption">Tawa bersamamu</div>
             </div>
 
             <!-- Polaroid 3 -->
@@ -279,7 +286,7 @@
               <div class="polaroid-stream-photo">
                 <img src="assets/images/foto3.jpg" alt="Momen 3" onerror="this.src=''; this.style.display='none';">
               </div>
-              <div class="polaroid-stream-caption">Hari-hari indah 🌷</div>
+              <div class="polaroid-stream-caption">Hari-hari indah</div>
             </div>
 
             <!-- Polaroid 4 -->
@@ -287,7 +294,7 @@
               <div class="polaroid-stream-photo">
                 <img src="assets/images/foto4.jpg" alt="Momen 4" onerror="this.src=''; this.style.display='none';">
               </div>
-              <div class="polaroid-stream-caption">Cerita berharga 💖</div>
+              <div class="polaroid-stream-caption">Cerita berharga</div>
             </div>
 
             <!-- Polaroid 5 -->
@@ -295,12 +302,14 @@
               <div class="polaroid-stream-photo">
                 <img src="assets/images/foto5.jpg" alt="Momen 5" onerror="this.src=''; this.style.display='none';">
               </div>
-              <div class="polaroid-stream-caption">Selalu bahagia ya! 🎂</div>
+              <div class="polaroid-stream-caption">Selalu bahagia ya</div>
             </div>
           </div>
 
-          <!-- Flying Rocket -->
-          <div class="flying-rocket">🚀</div>
+          <!-- Flying Rocket (3D Layered Vector) -->
+          <div class="flying-rocket">
+            <img src="assets/icons/3d-rocket.svg" alt="Rocket">
+          </div>
 
           <div class="moon-quote">
             "And I could never get tired of looking at you."
@@ -309,14 +318,18 @@
 
         <!-- 6. "One Last Thing" & Vintage Oval Picture Frame -->
         <div class="one-last-thing-section">
-          <div class="vintage-car-icon">🚙</div>
+          <div class="vintage-car-3d">
+            <img src="assets/icons/3d-car.svg" alt="Vintage Car">
+          </div>
 
           <div class="tiktok-section-label" style="font-size: 1.15rem; margin-top: 10px;">One Last Thing</div>
 
           <div class="oval-frame-container">
-            <div class="party-hat-icon">🎉</div>
+            <div class="party-hat-3d">
+              <img src="assets/icons/3d-partyhat.svg" alt="Party Hat">
+            </div>
             <div class="vintage-oval-frame">
-              <img src="assets/images/foto1.jpg" alt="Erika Portrait" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\'font-size:3rem;\'>👑</span>';">
+              <img src="assets/images/foto1.jpg" alt="Erika Portrait" onerror="this.style.display='none'; this.parentElement.innerHTML='<img src=\'assets/icons/3d-heart.svg\' style=\'width:60px;height:60px;\'>';">
             </div>
           </div>
 
@@ -327,13 +340,13 @@
               Semoga kamu selalu bahagia, selalu sehat, dan apa pun yang kamu inginkan bisa perlahan tercapai.
             </p>
             <div class="final-signature">
-              Happy Birthday, Erika! 🌸
+              Happy Birthday, Erika!
             </div>
           </div>
         </div>
 
         <footer class="editorial-footer">
-          Didedikasikan untuk <strong>Erika Safitri Nurapriyanti</strong> 🌸<br>
+          Didedikasikan untuk <strong>Erika Safitri Nurapriyanti</strong><br>
           6 Desember 2026
         </footer>
 

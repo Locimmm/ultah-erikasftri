@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="100%" height="100%">
+    <defs>
+      <radialGradient id="teddyFur" cx="40%" cy="35%" r="65%">
+        <stop offset="0%" stop-color="#E8B291"/>
+        <stop offset="60%" stop-color="#BA7751"/>
+        <stop offset="100%" stop-color="#733F23"/>
+      </radialGradient>
+      <radialGradient id="muzzleFur" cx="40%" cy="35%" r="60%">
+        <stop offset="0%" stop-color="#FFF2E8"/>
+        <stop offset="100%" stop-color="#DFC0A9"/>
+      </radialGradient>
+      <filter id="teddyShadow" x="-20%" y="-20%" width="140%" height="140%">
+        <feDropShadow dx="0" dy="7" stdDeviation="5" flood-color="#45200F" flood-opacity="0.4"/>
+      </filter>
+    </defs>
+    <!-- Ears -->
+    <circle cx="36" cy="38" r="14" fill="url(#teddyFur)" filter="url(#teddyShadow)"/>
+    <circle cx="36" cy="38" r="8" fill="#F09B9B"/>
+    <circle cx="84" cy="38" r="14" fill="url(#teddyFur)" filter="url(#teddyShadow)"/>
+    <circle cx="84" cy="38" r="8" fill="#F09B9B"/>
+    <!-- Head -->
+    <circle cx="60" cy="58" r="30" fill="url(#teddyFur)" filter="url(#teddyShadow)"/>
+    <!-- Muzzle -->
+    <ellipse cx="60" cy="66" rx="14" ry="10" fill="url(#muzzleFur)"/>
+    <!-- Nose & Mouth -->
+    <ellipse cx="60" cy="62" rx="4.5" ry="3" fill="#2B150A"/>
+    <path d="M57 66 Q60 69 63 66" stroke="#2B150A" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+    <!-- Eyes -->
+    <circle cx="48" cy="52" r="3.5" fill="#1C0E07"/>
+    <circle cx="47" cy="51" r="1" fill="#FFFFFF"/>
+    <circle cx="72" cy="52" r="3.5" fill="#1C0E07"/>
+    <circle cx="71" cy="51" r="1" fill="#FFFFFF"/>
+    <!-- Cheeks Blush -->
+    <circle cx="42" cy="62" r="4" fill="#FF8DA1" opacity="0.6"/>
+    <circle cx="78" cy="62" r="4" fill="#FF8DA1" opacity="0.6"/>
+    <!-- Small Pink Bow -->
+    <circle cx="60" cy="88" r="4" fill="#FF477E"/>
+    <polygon points="56,88 48,84 48,92" fill="#FF6B98"/>
+    <polygon points="64,88 72,84 72,92" fill="#FF6B98"/>
+  </svg>

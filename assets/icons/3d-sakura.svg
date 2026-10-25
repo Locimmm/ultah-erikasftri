@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="100%" height="100%">
+    <defs>
+      <radialGradient id="sakuraPetal" cx="50%" cy="20%" r="80%">
+        <stop offset="0%" stop-color="#FFFFFF"/>
+        <stop offset="40%" stop-color="#FFB3CB"/>
+        <stop offset="100%" stop-color="#E6457A"/>
+      </radialGradient>
+      <radialGradient id="sakuraCenter" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#FFEB3B"/>
+        <stop offset="70%" stop-color="#FF9800"/>
+        <stop offset="100%" stop-color="#D81B60"/>
+      </radialGradient>
+      <filter id="sakuraShadow" x="-20%" y="-20%" width="140%" height="140%">
+        <feDropShadow dx="0" dy="6" stdDeviation="4" flood-color="#730E32" flood-opacity="0.35"/>
+      </filter>
+    </defs>
+    <g filter="url(#sakuraShadow)">
+      <!-- 5 Petals -->
+      <path d="M60 60 C50 35 44 20 54 14 C60 10 60 16 60 16 C60 16 60 10 66 14 C76 20 70 35 60 60 Z" fill="url(#sakuraPetal)"/>
+      <path d="M60 60 C50 35 44 20 54 14 C60 10 60 16 60 16 C60 16 60 10 66 14 C76 20 70 35 60 60 Z" fill="url(#sakuraPetal)" transform="rotate(72 60 60)"/>
+      <path d="M60 60 C50 35 44 20 54 14 C60 10 60 16 60 16 C60 16 60 10 66 14 C76 20 70 35 60 60 Z" fill="url(#sakuraPetal)" transform="rotate(144 60 60)"/>
+      <path d="M60 60 C50 35 44 20 54 14 C60 10 60 16 60 16 C60 16 60 10 66 14 C76 20 70 35 60 60 Z" fill="url(#sakuraPetal)" transform="rotate(216 60 60)"/>
+      <path d="M60 60 C50 35 44 20 54 14 C60 10 60 16 60 16 C60 16 60 10 66 14 C76 20 70 35 60 60 Z" fill="url(#sakuraPetal)" transform="rotate(288 60 60)"/>
+      <!-- Flower Core -->
+      <circle cx="60" cy="60" r="10" fill="url(#sakuraCenter)"/>
+      <circle cx="58" cy="58" r="1.5" fill="#FFE57F"/>
+      <circle cx="62" cy="58" r="1.5" fill="#FFE57F"/>
+      <circle cx="60" cy="63" r="1.5" fill="#FFE57F"/>
+    </g>
+  </svg>
