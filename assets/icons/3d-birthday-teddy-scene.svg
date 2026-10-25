@@ -1,0 +1,219 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 280" width="100%" height="100%">
+  <defs>
+    <!-- Shading & Gradients -->
+    <radialGradient id="balloonHeart" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="25%" stop-color="#FFB3D1"/>
+      <stop offset="70%" stop-color="#FF5E98"/>
+      <stop offset="100%" stop-color="#C2205B"/>
+    </radialGradient>
+
+    <!-- Teddy Fur Gradients -->
+    <radialGradient id="teddyBodyGrad" cx="40%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#EED0B2"/>
+      <stop offset="50%" stop-color="#C6956D"/>
+      <stop offset="100%" stop-color="#8F5831"/>
+    </radialGradient>
+    <radialGradient id="teddyHeadGrad" cx="40%" cy="30%" r="65%">
+      <stop offset="0%" stop-color="#F5DCB7"/>
+      <stop offset="45%" stop-color="#D19C74"/>
+      <stop offset="90%" stop-color="#935E38"/>
+      <stop offset="100%" stop-color="#704020"/>
+    </radialGradient>
+    <radialGradient id="teddySnoutGrad" cx="45%" cy="40%" r="55%">
+      <stop offset="0%" stop-color="#FFF2E2"/>
+      <stop offset="70%" stop-color="#F0D1B0"/>
+      <stop offset="100%" stop-color="#D9A982"/>
+    </radialGradient>
+
+    <!-- Sunglasses Gradient -->
+    <linearGradient id="shadesGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2B282A"/>
+      <stop offset="40%" stop-color="#141113"/>
+      <stop offset="100%" stop-color="#050304"/>
+    </linearGradient>
+
+    <!-- Party Hat Gradient -->
+    <linearGradient id="partyHatGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FF6B9B"/>
+      <stop offset="50%" stop-color="#FF2E74"/>
+      <stop offset="100%" stop-color="#BA1248"/>
+    </linearGradient>
+
+    <!-- Gift Box Gradient -->
+    <linearGradient id="giftBoxGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FF598F"/>
+      <stop offset="50%" stop-color="#E02B67"/>
+      <stop offset="100%" stop-color="#8F123C"/>
+    </linearGradient>
+    <linearGradient id="giftRibbonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF3C4"/>
+      <stop offset="50%" stop-color="#FFD54F"/>
+      <stop offset="100%" stop-color="#FF9800"/>
+    </linearGradient>
+
+    <!-- Cake Plate & Cake -->
+    <radialGradient id="cakePlateGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="75%" stop-color="#B0BEC5"/>
+      <stop offset="100%" stop-color="#78909C"/>
+    </radialGradient>
+    <linearGradient id="miniCakeGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFF1F5"/>
+      <stop offset="50%" stop-color="#F8BBD0"/>
+      <stop offset="100%" stop-color="#E91E63"/>
+    </linearGradient>
+    <radialGradient id="candleFlame" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFF8D"/>
+      <stop offset="50%" stop-color="#FFAB00"/>
+      <stop offset="100%" stop-color="#FF3D00"/>
+    </radialGradient>
+
+    <!-- Overall Soft Filter -->
+    <filter id="sceneShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#1A0612" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <!-- ==================== TOP STICKERS ==================== -->
+  <!-- Top Left: White Tulips Bouquet -->
+  <g transform="translate(36, 12)" filter="url(#sceneShadow)">
+    <!-- Bouquet wrap paper -->
+    <polygon points="28,26 8,62 48,62" fill="#E8D4E2" opacity="0.9"/>
+    <polygon points="28,26 12,62 44,62" fill="#F8EAF3"/>
+    <!-- Stems -->
+    <line x1="28" y1="58" x2="28" y2="72" stroke="#689F38" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="24" y1="58" x2="20" y2="70" stroke="#558B2F" stroke-width="2" stroke-linecap="round"/>
+    <line x1="32" y1="58" x2="36" y2="70" stroke="#558B2F" stroke-width="2" stroke-linecap="round"/>
+    <!-- Tulip Flowers -->
+    <ellipse cx="28" cy="22" rx="7" ry="11" fill="#FFFFFF"/>
+    <ellipse cx="20" cy="26" rx="6" ry="10" fill="#FFF9FC"/>
+    <ellipse cx="36" cy="26" rx="6" ry="10" fill="#FFF5FA"/>
+    <ellipse cx="28" cy="22" rx="4" ry="9" fill="#FFECF3"/>
+    <!-- Ribbon tie -->
+    <ellipse cx="28" cy="62" rx="6" ry="3.5" fill="#FF4081"/>
+  </g>
+
+  <!-- Top Right: Glossy 3D Balloon Heart -->
+  <g transform="translate(240, 14)" filter="url(#sceneShadow)">
+    <path d="M26 12 C18 0 0 4 0 24 C0 42 26 56 26 56 C26 56 52 42 52 24 C52 4 34 0 26 12 Z" fill="url(#balloonHeart)"/>
+    <!-- Balloon Gloss Highlights -->
+    <path d="M12 14 C8 18 8 28 14 32" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.8"/>
+    <circle cx="14" cy="12" r="3" fill="#FFFFFF" opacity="0.9"/>
+    <!-- Balloon string knot -->
+    <polygon points="26,56 23,62 29,62" fill="#C2205B"/>
+    <path d="M26 62 Q23 68 28 74 Q32 80 27 86" stroke="rgba(255, 255, 255, 0.6)" stroke-width="1.5" fill="none"/>
+  </g>
+
+  <!-- Ground Ambient Shadow -->
+  <ellipse cx="160" cy="245" rx="90" ry="14" fill="#0D0309" opacity="0.5"/>
+
+  <!-- ==================== GIFT BOX (Beside Teddy) ==================== -->
+  <g transform="translate(90, 145)" filter="url(#sceneShadow)">
+    <!-- Box Body -->
+    <rect x="0" y="24" width="62" height="64" rx="8" fill="url(#giftBoxGrad)"/>
+    <!-- Box Lid -->
+    <rect x="-4" y="16" width="70" height="15" rx="5" fill="#FF70A2"/>
+    <rect x="-4" y="27" width="70" height="4" fill="#BA1248" opacity="0.6"/>
+    <!-- Gold Ribbon Vertical -->
+    <rect x="25" y="16" width="12" height="72" fill="url(#giftRibbonGrad)"/>
+    <!-- Gold Ribbon Horizontal -->
+    <rect x="0" y="52" width="62" height="11" fill="url(#giftRibbonGrad)"/>
+    <!-- Fluffy Big Bow on top -->
+    <path d="M31 16 C18 6 12 14 26 16 Z" fill="#FFE082"/>
+    <path d="M31 16 C44 6 50 14 36 16 Z" fill="#FFCA28"/>
+    <ellipse cx="31" cy="16" rx="5" ry="4" fill="#FFA000"/>
+  </g>
+
+  <!-- ==================== 3D TEDDY BEAR ==================== -->
+  <g id="teddy-bear" filter="url(#sceneShadow)">
+    <!-- Teddy Legs / Base -->
+    <ellipse cx="162" cy="225" rx="19" ry="15" fill="#7A421D"/>
+    <ellipse cx="206" cy="225" rx="19" ry="15" fill="#693514"/>
+    <!-- Footpads -->
+    <ellipse cx="162" cy="225" rx="10" ry="8" fill="#F0D1B0"/>
+    <ellipse cx="206" cy="225" rx="10" ry="8" fill="#D9A982"/>
+
+    <!-- Teddy Overalls / Body -->
+    <ellipse cx="186" cy="180" rx="36" ry="40" fill="url(#teddyBodyGrad)"/>
+    <!-- Denim Overalls / Clothes (as in reference image) -->
+    <path d="M156 182 C156 220 216 220 216 182 L210 168 C202 172 170 172 162 168 Z" fill="#4A6572"/>
+    <!-- Straps -->
+    <line x1="164" y1="168" x2="160" y2="198" stroke="#37474F" stroke-width="5" stroke-linecap="round"/>
+    <line x1="208" y1="168" x2="212" y2="198" stroke="#37474F" stroke-width="5" stroke-linecap="round"/>
+    <!-- Buttons -->
+    <circle cx="161" cy="190" r="3" fill="#ECEFF1"/>
+    <circle cx="211" cy="190" r="3" fill="#ECEFF1"/>
+
+    <!-- Teddy Left Arm (folded/propped) -->
+    <ellipse cx="154" cy="172" rx="13" ry="24" transform="rotate(22 154 172)" fill="#935E38"/>
+
+    <!-- Teddy Ears -->
+    <!-- Left Ear -->
+    <circle cx="152" cy="85" r="17" fill="url(#teddyHeadGrad)"/>
+    <circle cx="152" cy="85" r="10" fill="#FFC1D3"/>
+    <!-- Right Ear -->
+    <circle cx="220" cy="85" r="17" fill="url(#teddyHeadGrad)"/>
+    <circle cx="220" cy="85" r="10" fill="#FFC1D3"/>
+
+    <!-- Teddy Head -->
+    <circle cx="186" cy="115" r="38" fill="url(#teddyHeadGrad)"/>
+
+    <!-- Snout -->
+    <ellipse cx="186" cy="126" rx="19" ry="14" fill="url(#teddySnoutGrad)"/>
+    <!-- Black nose -->
+    <polygon points="186,122 180,117 192,117" fill="#2E1C14"/>
+    <ellipse cx="186" cy="118" rx="6" ry="3.5" fill="#1A0D08"/>
+    <!-- Smile -->
+    <path d="M186 122 L186 128 M180 128 Q186 133 192 128" stroke="#3E2723" stroke-width="2" stroke-linecap="round" fill="none"/>
+
+    <!-- Sunglasses (Cool Shades from reference) -->
+    <g transform="translate(152, 98)">
+      <!-- Left Lens Frame -->
+      <rect x="0" y="4" width="30" height="20" rx="8" fill="url(#shadesGrad)" stroke="#4A3B43" stroke-width="2"/>
+      <!-- Right Lens Frame -->
+      <rect x="38" y="4" width="30" height="20" rx="8" fill="url(#shadesGrad)" stroke="#4A3B43" stroke-width="2"/>
+      <!-- Bridge -->
+      <rect x="28" y="9" width="12" height="4" rx="2" fill="#141113"/>
+      <!-- Glossy Reflection stripes on shades -->
+      <path d="M4 18 L16 8 L22 8 L10 18 Z" fill="#FFFFFF" opacity="0.35"/>
+      <path d="M42 18 L54 8 L60 8 L48 18 Z" fill="#FFFFFF" opacity="0.35"/>
+    </g>
+
+    <!-- Party Hat (Striped Cone with Pom-Pom on head) -->
+    <g transform="translate(186, 78)">
+      <polygon points="0,-48 -18,2 18,2" fill="url(#partyHatGrad)"/>
+      <!-- Stripes on Hat -->
+      <path d="M-6,-32 L6,-32 L11,-18 L-11,-18 Z" fill="#FFE082"/>
+      <path d="M-14,-4 L14,-4 L17,2 L-17,2 Z" fill="#4DD0E1"/>
+      <!-- Pom-pom on tip -->
+      <circle cx="0" cy="-48" r="6" fill="#80DEEA"/>
+      <circle cx="0" cy="-48" r="3" fill="#FFFFFF"/>
+    </g>
+
+    <!-- Teddy Right Arm (Holding Cake Platter) -->
+    <ellipse cx="225" cy="178" rx="14" ry="24" transform="rotate(-38 225 178)" fill="#8A5530"/>
+    <circle cx="236" cy="190" r="9" fill="#C6956D"/>
+  </g>
+
+  <!-- ==================== TRAY & BIRTHDAY CAKE ==================== -->
+  <g transform="translate(216, 168)" filter="url(#sceneShadow)">
+    <!-- Silver Platter -->
+    <ellipse cx="26" cy="30" rx="28" ry="8" fill="url(#cakePlateGrad)"/>
+    <ellipse cx="26" cy="29" rx="24" ry="6" fill="#CFD8DC"/>
+
+    <!-- Mini Birthday Cake -->
+    <!-- Cake Base -->
+    <path d="M12 16 C12 12 40 12 40 16 L40 28 C40 32 12 32 12 28 Z" fill="url(#miniCakeGrad)"/>
+    <ellipse cx="26" cy="16" rx="14" ry="4" fill="#FFFFFF"/>
+    <!-- Cream drips -->
+    <path d="M12 16 Q16 23 20 16 Q24 24 28 16 Q32 23 36 16 L36 14 C36 12 12 12 12 14 Z" fill="#FF4081"/>
+
+    <!-- Candle & Glowing Flame -->
+    <rect x="24" y="2" width="4" height="12" rx="1.5" fill="#FFE082"/>
+    <!-- Flame Glow -->
+    <circle cx="26" cy="-2" r="8" fill="#FFAB00" opacity="0.3"/>
+    <ellipse cx="26" cy="-2" rx="3" ry="5.5" fill="url(#candleFlame)"/>
+    <circle cx="26" cy="-1" r="1.5" fill="#FFFFFF"/>
+  </g>
+</svg>
