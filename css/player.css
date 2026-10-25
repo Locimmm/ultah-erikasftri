@@ -377,6 +377,11 @@
   color: #FF477E !important;
 }
 
+.btn-ctrl.active-repeat {
+  color: #F5A8BE !important;
+  filter: drop-shadow(0 0 6px rgba(245, 168, 190, 0.6));
+}
+
 .playlist-note {
   margin-top: 14px;
   font-size: 0.72rem;
