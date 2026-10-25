@@ -1,11 +1,7 @@
 /**
- * Bespoke Audio Player for Tulus - Monokrom (MP3 Asli & Bersih)
- * - Suara langsung berbunyi detik pertama (intro hening sudah dipotong permanen)
- * - Format MP3 standar: kompatibel 100% di semua HP (iOS Safari, Android Chrome)
- * - Otomatis mengulang lagu tanpa henti (Auto-loop)
- * - Manual playback (tidak auto play)
- * - Slider volume & tombol mute/unmute
- * - Membuka tombol ke Halaman 3 saat lagu diputar
+ * TikTok Style Spotify Player Controller
+ * Plays Tulus - Monokrom (MP3 Asli)
+ * Native looping, volume slider, smooth scrub & play state sync
  */
 
 class SpotifyPlayer {
@@ -14,14 +10,13 @@ class SpotifyPlayer {
     this.prevBtn = document.getElementById(options.prevBtnId || 'prev-btn');
     this.nextBtn = document.getElementById(options.nextBtnId || 'next-btn');
     this.heartBtn = document.getElementById(options.heartBtnId || 'heart-btn');
-    this.repeatBtn = document.getElementById(options.repeatBtnId || 'repeat-btn');
-    this.progressBar = document.getElementById(options.progressBarId || 'scrubber-track');
-    this.progressFill = document.getElementById(options.progressFillId || 'scrubber-fill');
+    this.progressBar = document.getElementById(options.progressBarId || 'timeline-bg');
+    this.progressFill = document.getElementById(options.progressFillId || 'timeline-fill');
     this.currTimeEl = document.getElementById(options.currTimeId || 'current-time');
     this.totalTimeEl = document.getElementById(options.totalTimeId || 'total-time');
     this.titleEl = document.getElementById(options.titleId || 'track-title');
     this.artistEl = document.getElementById(options.artistId || 'track-artist');
-    this.vinylEl = document.getElementById(options.vinylId || 'vinyl-disc');
+    this.vinylEl = document.getElementById(options.vinylId || 'vinyl-plate');
     this.soundWavesEl = document.getElementById(options.soundWavesId || 'soundwaves');
 
     // Volume elements
@@ -29,11 +24,7 @@ class SpotifyPlayer {
     this.volToggleBtn = document.getElementById(options.volToggleId || 'btn-volume-toggle');
     this.volIcon = document.getElementById(options.volIconId || 'vol-icon');
 
-    // Tombol Lanjut ke Halaman 3 (posisinya di atas player)
-    this.nextScreenBtn = document.getElementById(options.nextScreenBtnId || 'btn-to-screen3');
-    this.hasPlayedOnce = false;
-
-    // Track metadata (MP3 Asli)
+    // Track metadata
     this.track = {
       title: "Monokrom",
       artist: "Tulus",
@@ -41,15 +32,15 @@ class SpotifyPlayer {
     };
 
     this.isPlaying = false;
-    this.duration = 212; // ~3:32
+    this.duration = 212;
     this.volume = 0.85;
     this.isMuted = false;
 
-    // Audio Element Standar
+    // Audio Element
     this.audio = new Audio();
     this.audio.preload = 'auto';
     this.audio.volume = this.volume;
-    this.audio.loop = true; // Auto-loop aktif permanen!
+    this.audio.loop = true; // Auto repeat enabled natively
 
     this.init();
   }
@@ -113,7 +104,6 @@ class SpotifyPlayer {
       this.updateProgress();
     });
 
-    // Auto replay jika lagu selesai
     this.audio.addEventListener('ended', () => {
       this.audio.currentTime = 0;
       this.audio.play();
@@ -139,13 +129,7 @@ class SpotifyPlayer {
     this.isPlaying = true;
     if (this.playBtn) this.playBtn.innerHTML = '⏸';
     if (this.vinylEl) this.vinylEl.classList.add('spinning');
-    if (this.soundWavesEl) this.soundWavesEl.classList.add('playing');
-
-    // Buka kunci tombol di atas player saat pertama kali lagu di-play!
-    if (!this.hasPlayedOnce) {
-      this.hasPlayedOnce = true;
-      this.unlockNextScreenButton();
-    }
+    if (this.soundWavesEl) this.soundWavesEl.classList.add('active');
 
     const playPromise = this.audio.play();
     if (playPromise !== undefined) {
@@ -159,22 +143,9 @@ class SpotifyPlayer {
     this.isPlaying = false;
     if (this.playBtn) this.playBtn.innerHTML = '▶';
     if (this.vinylEl) this.vinylEl.classList.remove('spinning');
-    if (this.soundWavesEl) this.soundWavesEl.classList.remove('playing');
+    if (this.soundWavesEl) this.soundWavesEl.classList.remove('active');
 
     this.audio.pause();
-  }
-
-  unlockNextScreenButton() {
-    if (this.nextScreenBtn) {
-      this.nextScreenBtn.disabled = false;
-      this.nextScreenBtn.classList.remove('btn-locked');
-      this.nextScreenBtn.classList.add('btn-unlocked');
-      this.nextScreenBtn.innerHTML = `<span>Buka Kartu Ucapan & Foto</span> <span>💌</span>`;
-
-      if (typeof window.launchConfetti === 'function') {
-        window.launchConfetti();
-      }
-    }
   }
 
   setVolume(val) {
@@ -213,7 +184,9 @@ class SpotifyPlayer {
     const pos = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
     const targetTime = pos * this.duration;
 
-    this.audio.currentTime = targetTime;
+    if (this.audio.src) {
+      this.audio.currentTime = targetTime;
+    }
     this.updateProgress();
   }
 

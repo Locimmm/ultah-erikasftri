@@ -1,336 +1,308 @@
 /* ==========================================================================
-   Bespoke Audio Sleeve Player & Minimalist Calendar
-   Harmonious Editorial Design - Anti-Slop Compliant
+   TikTok Style Calendar & Spotify Player Components
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
-   Minimalist Desk Calendar (Desember 2026)
+   TikTok Style Calendar
    -------------------------------------------------------------------------- */
-.calendar-card {
-  width: 100%;
+.tiktok-calendar-card {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 163, 190, 0.3);
+  border-radius: 24px;
+  padding: 24px 20px;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+  margin-bottom: 24px;
+  position: relative;
 }
 
-.calendar-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  margin-bottom: 14px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--border-subtle);
+.cal-star-decor-tl {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  font-size: 1.5rem;
+  filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.8));
+  animation: star-twinkle 2s infinite alternate ease-in-out;
 }
 
-.calendar-month-name {
-  font-family: var(--font-serif);
-  font-size: 1.4rem;
-  font-weight: 600;
-  color: var(--text-main);
+.cal-star-decor-br {
+  position: absolute;
+  bottom: 14px;
+  right: 16px;
+  font-size: 1.5rem;
+  filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.8));
+  animation: star-twinkle 2s infinite alternate ease-in-out 1s;
 }
 
-.calendar-year-label {
+@keyframes star-twinkle {
+  from { transform: scale(0.9) rotate(-10deg); opacity: 0.7; }
+  to { transform: scale(1.15) rotate(10deg); opacity: 1; }
+}
+
+.tiktok-cal-month {
+  text-align: center;
+  font-family: var(--font-script);
+  font-size: 2.8rem;
+  color: #FFFFFF;
+  margin-bottom: 10px;
+  line-height: 1.1;
+  text-shadow: 0 0 16px rgba(255, 163, 190, 0.5);
+}
+
+.tiktok-cal-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
   font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--color-primary);
+  font-weight: 700;
+  color: #FFFFFF;
   letter-spacing: 1px;
+  margin-bottom: 10px;
 }
 
-.calendar-weekdays {
+.tiktok-cal-grid {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
-  text-align: center;
-  font-size: 0.72rem;
-  font-weight: 600;
-  color: var(--text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  margin-bottom: 8px;
-}
-
-.calendar-weekdays span.sun {
-  color: var(--color-primary);
-}
-
-.calendar-days-grid {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 5px;
+  gap: 6px;
   text-align: center;
 }
 
-.cal-slot {
+.cal-day-cell {
   aspect-ratio: 1;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.82rem;
-  font-weight: 500;
-  border-radius: var(--radius-sm);
-  color: var(--text-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #FFFFFF;
   position: relative;
 }
 
-.cal-slot.empty {
+.cal-day-cell.empty {
   visibility: hidden;
 }
 
-/* Erika's Birthday Stamp: 6 December 2026 */
-.cal-slot.birthday-stamp {
-  background: var(--color-primary);
-  color: #FFFFFF;
-  font-weight: 700;
-  box-shadow: 0 4px 10px rgba(209, 77, 114, 0.3);
-  border-radius: 50%;
+/* Day 6: White Heart Badge (as seen in TikTok video) */
+.cal-day-cell.birthday-heart {
+  color: #9C1B45;
+  font-weight: 800;
+  font-size: 0.95rem;
+  z-index: 2;
 }
 
-.cal-slot.birthday-stamp::after {
-  content: '🎂';
-  position: absolute;
-  top: -10px;
-  right: -6px;
-  font-size: 0.85rem;
-}
-
-.calendar-event-caption {
-  margin-top: 14px;
-  padding: 8px 12px;
-  background: var(--color-primary-light);
-  border-radius: var(--radius-sm);
-  text-align: center;
-  font-size: 0.82rem;
-  font-weight: 600;
-  color: var(--color-primary-dark);
-}
-
-/* Countdown Grid */
-.countdown-container {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
-  margin-top: 14px;
-}
-
-.countdown-box {
-  background: var(--bg-card-subtle);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-sm);
-  padding: 8px 4px;
-  text-align: center;
-}
-
-.countdown-val {
-  font-family: var(--font-serif);
-  font-size: 1.35rem;
-  font-weight: 700;
-  color: var(--text-main);
-  line-height: 1;
-}
-
-.countdown-txt {
-  font-size: 0.65rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  color: var(--text-muted);
-  letter-spacing: 0.5px;
-  margin-top: 3px;
-}
-
-/* --------------------------------------------------------------------------
-   Bespoke Music Sleeve Player
-   -------------------------------------------------------------------------- */
-.music-sleeve-player {
-  background: #2B1822;
-  border: 1px solid #3E2431;
-  color: #FFFFFF;
-  border-radius: var(--radius-lg);
-  padding: 22px 20px;
-  box-shadow: 0 16px 36px rgba(43, 24, 34, 0.22);
-}
-
-.player-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 16px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  padding-bottom: 8px;
-}
-
-.player-edition {
-  font-size: 0.72rem;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  color: #F5A8BE;
-  font-weight: 600;
-}
-
-.player-status-tag {
-  font-size: 0.7rem;
-  color: rgba(255, 255, 255, 0.6);
-  font-weight: 500;
-}
-
-/* Album & Vinyl Assembly */
-.player-main-info {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  margin-bottom: 16px;
-}
-
-.vinyl-stage {
-  position: relative;
-  width: 76px;
-  height: 76px;
-  flex-shrink: 0;
-}
-
-.vinyl-disc {
-  position: absolute;
-  top: 2px;
-  left: 18px;
-  width: 70px;
-  height: 70px;
-  border-radius: 50%;
-  background: radial-gradient(circle, #2a2a2a 15%, #111 16%, #1c1c1c 45%, #0a0a0a 100%);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
-  transition: transform 0.4s ease;
-  z-index: 1;
-}
-
-.vinyl-disc.spinning {
-  animation: disc-rotate 5s linear infinite;
-}
-
-@keyframes disc-rotate {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
-.vinyl-core {
+.cal-day-cell.birthday-heart::before {
+  content: '🤍';
   position: absolute;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 20px;
-  height: 20px;
-  background: var(--color-primary);
+  font-size: 2.2rem;
+  z-index: -1;
+  filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.9));
+  animation: heart-beat 1.8s infinite ease-in-out;
+}
+
+@keyframes heart-beat {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); }
+  50% { transform: translate(-50%, -50%) scale(1.12); }
+}
+
+/* --------------------------------------------------------------------------
+   Spotify Music Player (TikTok Style)
+   -------------------------------------------------------------------------- */
+.spotify-tiktok-player {
+  background: linear-gradient(135deg, rgba(74, 18, 45, 0.7), rgba(28, 8, 18, 0.85));
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 163, 190, 0.35);
+  border-radius: 20px;
+  padding: 18px;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5), 0 0 20px rgba(255, 94, 142, 0.15);
+  margin-bottom: 28px;
+}
+
+.spotify-header-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.spotify-brand-pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #1ED760;
+  letter-spacing: 0.5px;
+}
+
+.spotify-brand-pill svg {
+  width: 16px;
+  height: 16px;
+  fill: #1ED760;
+}
+
+.spotify-song-tag {
+  font-size: 0.68rem;
+  color: #FFA3BE;
+  font-weight: 600;
+}
+
+.spotify-content-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.vinyl-box {
+  position: relative;
+  width: 72px;
+  height: 72px;
+  flex-shrink: 0;
+}
+
+.vinyl-plate {
+  position: absolute;
+  top: 2px;
+  left: 14px;
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #2a2a2a 15%, #111 16%, #1c1c1c 45%, #0a0a0a 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+  z-index: 1;
+}
+
+.vinyl-plate.spinning {
+  animation: vinyl-spin 4s linear infinite;
+}
+
+@keyframes vinyl-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.vinyl-center-dot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 18px;
+  height: 18px;
+  background: #E84578;
   border-radius: 50%;
   border: 3px solid #111;
 }
 
-.jacket-cover {
+.album-art-square {
   position: relative;
-  width: 72px;
-  height: 72px;
+  width: 68px;
+  height: 68px;
   border-radius: 10px;
-  background: linear-gradient(135deg, #A52B50, #D14D72);
+  background: linear-gradient(135deg, #B82A54, #E84578);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   color: #FFFFFF;
   z-index: 2;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.25);
 }
 
-.jacket-icon {
-  font-size: 1.7rem;
+.album-art-square span.art-icon {
+  font-size: 1.6rem;
 }
 
-.jacket-sub {
+.album-art-square span.art-title {
   font-size: 0.55rem;
-  letter-spacing: 0.5px;
-  text-transform: uppercase;
   font-weight: 700;
-  opacity: 0.9;
+  text-transform: uppercase;
   margin-top: 2px;
 }
 
-/* Metadata */
-.track-meta {
+.song-info-col {
   flex: 1;
   min-width: 0;
 }
 
-.meta-title {
-  font-family: var(--font-serif);
-  font-size: 1.15rem;
-  font-weight: 600;
+.song-main-title {
+  font-size: 1.05rem;
+  font-weight: 700;
   color: #FFFFFF;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  margin-bottom: 2px;
 }
 
-.meta-artist {
+.song-artist-name {
   font-size: 0.8rem;
-  color: #F5A8BE;
+  color: #FFA3BE;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 
-/* Muted Soundwaves */
-.soundwave-visualizer {
+.soundwave-bars {
   display: flex;
   align-items: flex-end;
   gap: 3px;
-  height: 14px;
+  height: 12px;
 }
 
-.soundwave-visualizer span {
+.soundwave-bars span {
   width: 3px;
   height: 3px;
-  background: #F5A8BE;
+  background: #1ED760;
   border-radius: 2px;
 }
 
-.soundwave-visualizer.playing span:nth-child(1) { animation: wave-step 0.9s infinite ease-in-out; }
-.soundwave-visualizer.playing span:nth-child(2) { animation: wave-step 1.2s infinite ease-in-out 0.2s; }
-.soundwave-visualizer.playing span:nth-child(3) { animation: wave-step 0.8s infinite ease-in-out 0.4s; }
-.soundwave-visualizer.playing span:nth-child(4) { animation: wave-step 1.1s infinite ease-in-out 0.1s; }
-.soundwave-visualizer.playing span:nth-child(5) { animation: wave-step 0.7s infinite ease-in-out 0.3s; }
+.soundwave-bars.active span:nth-child(1) { animation: wave-jump 0.8s infinite ease-in-out; }
+.soundwave-bars.active span:nth-child(2) { animation: wave-jump 1.1s infinite ease-in-out 0.2s; }
+.soundwave-bars.active span:nth-child(3) { animation: wave-jump 0.9s infinite ease-in-out 0.4s; }
+.soundwave-bars.active span:nth-child(4) { animation: wave-jump 1.2s infinite ease-in-out 0.1s; }
+.soundwave-bars.active span:nth-child(5) { animation: wave-jump 0.7s infinite ease-in-out 0.3s; }
 
-@keyframes wave-step {
+@keyframes wave-jump {
   0%, 100% { height: 3px; }
-  50% { height: 14px; }
+  50% { height: 12px; }
 }
 
-/* Scrubber */
-.timeline-scrubber {
-  margin-bottom: 12px;
+.timeline-bar-wrapper {
+  margin-bottom: 10px;
 }
 
-.scrubber-track {
+.timeline-bg {
   width: 100%;
   height: 4px;
-  background: rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.18);
   border-radius: 4px;
   cursor: pointer;
   position: relative;
 }
 
-.scrubber-fill {
+.timeline-fill {
   height: 100%;
   width: 0%;
-  background: #F5A8BE;
+  background: #1ED760;
   border-radius: 4px;
 }
 
-.scrubber-times {
+.timeline-timestamps {
   display: flex;
   justify-content: space-between;
-  font-size: 0.7rem;
-  color: rgba(255, 255, 255, 0.5);
-  margin-top: 5px;
-  font-variant-numeric: tabular-nums;
+  font-size: 0.68rem;
+  color: rgba(255, 255, 255, 0.6);
+  margin-top: 4px;
 }
 
-/* Controls */
-.player-buttons {
+.player-controls-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -340,95 +312,79 @@
 .btn-ctrl {
   background: transparent;
   border: none;
-  color: rgba(255, 255, 255, 0.75);
+  color: rgba(255, 255, 255, 0.8);
   cursor: pointer;
-  font-size: 1.05rem;
+  font-size: 1.1rem;
   padding: 6px;
-  transition: all 0.2s ease;
   display: flex;
   align-items: center;
   justify-content: center;
-}
-
-.btn-ctrl:hover {
-  color: #FFFFFF;
+  transition: transform 0.15s ease;
 }
 
 .btn-ctrl:active {
-  transform: scale(0.92);
+  transform: scale(0.9);
 }
 
-.btn-play-action {
+.btn-play-circle {
   width: 44px;
   height: 44px;
   background: #FFFFFF;
-  color: #2B1822;
+  color: #121212;
   border-radius: 50%;
-  font-size: 1.15rem;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  font-size: 1.2rem;
+  box-shadow: 0 4px 14px rgba(255, 255, 255, 0.3);
 }
 
-.btn-play-action:hover {
-  background: #F5A8BE;
-  color: #2B1822;
+.btn-play-circle:hover {
+  background: #1ED760;
+  color: #000;
 }
 
 .btn-heart.favorited {
-  color: #FF477E !important;
+  color: #FF3366 !important;
 }
 
-.btn-ctrl.active-repeat {
-  color: #F5A8BE !important;
-  filter: drop-shadow(0 0 6px rgba(245, 168, 190, 0.6));
+.btn-ctrl.active-loop {
+  color: #1ED760 !important;
 }
 
-.playlist-note {
-  margin-top: 14px;
-  font-size: 0.72rem;
-  color: rgba(255, 255, 255, 0.6);
-  text-align: center;
-  border-top: 1px dashed rgba(255, 255, 255, 0.12);
-  padding-top: 10px;
-}
-
-/* Volume Control */
-.volume-area {
+.volume-slider-box {
   display: flex;
   align-items: center;
   gap: 10px;
   margin-top: 12px;
   padding: 6px 10px;
   background: rgba(255, 255, 255, 0.06);
-  border-radius: var(--radius-sm);
+  border-radius: 8px;
 }
 
-.volume-range {
+.volume-slider-range {
   -webkit-appearance: none;
   appearance: none;
   flex: 1;
   height: 4px;
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.25);
   border-radius: 4px;
   outline: none;
   cursor: pointer;
 }
 
-.volume-range::-webkit-slider-thumb {
+.volume-slider-range::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
   width: 14px;
   height: 14px;
   border-radius: 50%;
-  background: #F5A8BE;
+  background: #1ED760;
   cursor: pointer;
-  box-shadow: 0 0 4px rgba(0, 0, 0, 0.4);
 }
 
-.volume-range::-moz-range-thumb {
+.volume-slider-range::-moz-range-thumb {
   width: 14px;
   height: 14px;
   border-radius: 50%;
-  background: #F5A8BE;
+  background: #1ED760;
   cursor: pointer;
   border: none;
 }

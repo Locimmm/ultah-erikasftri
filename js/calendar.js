@@ -1,6 +1,6 @@
 /**
- * Minimalist Editorial Birthday Calendar
- * Renders December 2026 with 6 December celebration highlight
+ * TikTok Style Calendar Generator
+ * Populates December 2026 with 6th December marked as White Heart
  */
 
 class BirthdayCalendar {
@@ -23,23 +23,23 @@ class BirthdayCalendar {
     // Offset slots for days before 1st Dec
     for (let i = 0; i < firstDayIndex; i++) {
       const emptySlot = document.createElement('div');
-      emptySlot.className = 'cal-slot empty';
+      emptySlot.className = 'cal-day-cell empty';
       this.daysGrid.appendChild(emptySlot);
     }
 
     // Days 1 to 31
     for (let day = 1; day <= totalDays; day++) {
-      const slot = document.createElement('div');
-      slot.className = 'cal-slot';
-      slot.textContent = day;
+      const cell = document.createElement('div');
+      cell.className = 'cal-day-cell';
+      cell.textContent = day;
 
-      // Special Highlight for Erika's Birthday (6 December)
+      // Day 6 marked with Heart Badge (🤍 6)
       if (day === 6) {
-        slot.classList.add('birthday-stamp');
-        slot.setAttribute('aria-label', "Hari Ulang Tahun Erika Safitri Nurapriyanti");
+        cell.classList.add('birthday-heart');
+        cell.setAttribute('title', "Erika's Birthday (6 Desember)");
       }
 
-      this.daysGrid.appendChild(slot);
+      this.daysGrid.appendChild(cell);
     }
   }
 }

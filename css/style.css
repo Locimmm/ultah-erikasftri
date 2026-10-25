@@ -1,37 +1,32 @@
 /* ==========================================================================
-   Editorial Birthday Experience for Erika Safitri Nurapriyanti
-   Aesthetic: Warm Romantic Stationery & Boutique Editorial
-   Anti-Slop Clean Design System: No fake neon glows, no tacky trend-stacking
+   TikTok Viral Birthday Experience for Erika Safitri Nurapriyanti
+   Theme: Dreamy Starlight Rose & Deep Romantic Pink Aesthetics
+   Includes: Envelope Wax Seal, Y2K Digicam, Spiral Note, Moon Polaroid Trail,
+   and Vintage Ornate Oval Frame
    ========================================================================== */
 
 :root {
-  /* Color System: Warm Porcelain & Muted Strawberry Rose */
-  --bg-page: #FCF8F7;
-  --bg-card: #FFFFFF;
-  --bg-card-subtle: #FDF4F6;
-  --border-subtle: #EEDFE4;
-  --border-accent: #E5A4B8;
-
-  --color-primary: #D14D72;
-  --color-primary-dark: #A52B50;
-  --color-primary-light: #FBE6ED;
-  --color-accent-gold: #B88242;
-
-  --text-main: #2D1822;
-  --text-body: #543845;
-  --text-muted: #8E6D7C;
-
-  --radius-sm: 8px;
-  --radius-md: 14px;
-  --radius-lg: 20px;
-
-  --shadow-subtle: 0 4px 20px rgba(50, 20, 35, 0.04);
-  --shadow-card: 0 10px 30px rgba(50, 20, 35, 0.06), 0 1px 3px rgba(50, 20, 35, 0.04);
-  --shadow-hover: 0 14px 34px rgba(209, 77, 114, 0.14);
+  --color-primary: #FF5E8E;
+  --color-primary-dark: #D43869;
+  --color-primary-light: #FFD4E2;
+  --color-accent-rose: #FFA3BE;
+  --color-gold: #FAD074;
+  
+  --bg-deep: #160A12;
+  --bg-gradient: linear-gradient(180deg, #150912 0%, #260E1F 20%, #3B162F 50%, #240C1D 80%, #12070F 100%);
+  
+  --card-bg: rgba(255, 255, 255, 0.08);
+  --card-border: rgba(255, 163, 190, 0.22);
+  --card-glow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  
+  --text-white: #FFFFFF;
+  --text-soft: #FDE8F0;
+  --text-muted: #D1A4B8;
 
   --font-serif: 'Cormorant Garamond', Georgia, serif;
-  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-script: 'Sacramento', cursive;
+  --font-hand: 'Caveat', cursive, sans-serif;
 }
 
 * {
@@ -44,16 +39,18 @@
 html, body {
   width: 100%;
   min-height: 100%;
-  overflow-x: hidden;
+  background: var(--bg-deep);
+  background-image: var(--bg-gradient);
+  background-attachment: fixed;
+  color: var(--text-soft);
   font-family: var(--font-sans);
-  background-color: var(--bg-page);
-  color: var(--text-body);
   line-height: 1.6;
   font-size: 15px;
+  overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
 
-/* Background Canvas: Subtle, Elegant Petals */
+/* Starlight Background Canvas */
 #particle-canvas {
   position: fixed;
   top: 0;
@@ -62,10 +59,9 @@ html, body {
   height: 100vh;
   pointer-events: none;
   z-index: 1;
-  opacity: 0.75;
 }
 
-/* App Container (Strict Mobile-First: Max 430px) */
+/* App Container (Strict Mobile Screen Constraint: 420px max) */
 .app-container {
   position: relative;
   z-index: 2;
@@ -73,17 +69,16 @@ html, body {
   max-width: 420px;
   margin: 0 auto;
   min-height: 100vh;
-  padding: 24px 18px 48px 18px;
+  padding: 24px 18px 60px 18px;
   display: flex;
   flex-direction: column;
 }
 
-/* Screen Switcher */
+/* Screens */
 .screen {
   display: none;
   opacity: 0;
-  transform: translateY(8px);
-  transition: opacity 0.4s ease, transform 0.4s ease;
+  transition: opacity 0.5s ease, transform 0.5s ease;
   width: 100%;
 }
 
@@ -94,30 +89,17 @@ html, body {
   transform: translateY(0);
 }
 
-/* Tactile Editorial Card */
-.editorial-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-card);
-  padding: 24px 20px;
-  margin-bottom: 22px;
-  position: relative;
-}
-
-/* Refined Section Headers */
+/* Common Header */
 .editorial-header {
   text-align: center;
   margin-bottom: 22px;
-  padding: 8px 6px 0 6px;
 }
 
 .editorial-tagline {
-  font-size: 0.75rem;
-  font-weight: 700;
+  font-size: 0.72rem;
   letter-spacing: 2px;
   text-transform: uppercase;
-  color: var(--color-primary);
+  color: var(--color-accent-rose);
   margin-bottom: 8px;
   display: flex;
   align-items: center;
@@ -129,30 +111,39 @@ html, body {
 .editorial-tagline::after {
   content: '';
   display: inline-block;
-  width: 20px;
+  width: 18px;
   height: 1px;
-  background-color: var(--border-accent);
+  background: var(--card-border);
 }
 
 .editorial-title {
   font-family: var(--font-serif);
   font-size: 2.1rem;
   font-weight: 600;
-  color: var(--text-main);
-  line-height: 1.15;
-  letter-spacing: -0.3px;
-  margin-bottom: 8px;
+  color: #FFFFFF;
+  line-height: 1.2;
 }
 
 .editorial-lead {
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   color: var(--text-muted);
-  line-height: 1.55;
-  max-width: 320px;
-  margin: 0 auto;
+  max-width: 310px;
+  margin: 8px auto 0 auto;
 }
 
-/* Thoughtful Buttons */
+/* Common Card */
+.editorial-card {
+  background: rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--card-border);
+  border-radius: 20px;
+  box-shadow: var(--card-glow);
+  padding: 24px 20px;
+  margin-bottom: 24px;
+}
+
+/* Primary Button */
 .btn-editorial {
   width: 100%;
   display: inline-flex;
@@ -163,301 +154,541 @@ html, body {
   color: #FFFFFF;
   border: none;
   padding: 14px 22px;
-  border-radius: var(--radius-md);
+  border-radius: 14px;
   font-family: var(--font-sans);
   font-size: 0.95rem;
   font-weight: 600;
   cursor: pointer;
-  box-shadow: 0 6px 20px rgba(209, 77, 114, 0.28);
-  transition: transform 0.15s ease, background-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.btn-editorial:hover {
-  background-color: var(--color-primary-dark);
+  box-shadow: 0 6px 20px rgba(255, 94, 142, 0.35);
+  transition: all 0.2s ease;
 }
 
 .btn-editorial:active {
   transform: scale(0.98);
-  box-shadow: 0 2px 10px rgba(209, 77, 114, 0.2);
 }
 
-/* Secondary Button */
-.btn-secondary {
-  width: 100%;
-  background: var(--bg-card-subtle);
-  color: var(--color-primary-dark);
-  border: 1px solid var(--border-subtle);
-  padding: 12px 18px;
-  border-radius: var(--radius-md);
-  font-size: 0.9rem;
-  font-weight: 600;
-  cursor: pointer;
+/* ==========================================================================
+   TIKTOK STYLE SCREEN 2 COMPONENTS
+   ========================================================================== */
+
+/* 1. Tap to Open Envelope Intro Stage */
+.envelope-stage {
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  transition: all 0.2s ease;
-}
-
-.btn-secondary:hover {
-  border-color: var(--color-primary);
-  background: #FFF;
-}
-
-/* Sincere Birthday Letter Card */
-.letter-section {
-  text-align: left;
-}
-
-.letter-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 14px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--border-subtle);
-}
-
-.letter-header-title {
-  font-family: var(--font-serif);
-  font-size: 1.35rem;
-  font-weight: 600;
-  color: var(--text-main);
-}
-
-.letter-stamp {
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 1px;
-  color: var(--color-primary);
-  background: var(--color-primary-light);
-  padding: 3px 8px;
-  border-radius: 4px;
-  border: 1px dashed var(--border-accent);
-}
-
-.letter-body {
-  font-size: 0.92rem;
-  color: var(--text-body);
-  line-height: 1.75;
-  background: #FFFDFD;
-  border-left: 3px solid var(--color-primary);
-  padding: 16px;
-  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-  margin-bottom: 14px;
-}
-
-.letter-signature {
-  font-family: var(--font-script);
-  font-size: 2rem;
-  color: var(--color-primary);
-  text-align: right;
-  margin-top: 10px;
-}
-
-/* --------------------------------------------------------------------------
-   Screen 3: Polaroid Photo Gallery
-   -------------------------------------------------------------------------- */
-.gallery-section-header {
+  min-height: 75vh;
   text-align: center;
-  margin: 24px 0 16px 0;
-}
-
-.gallery-section-title {
-  font-family: var(--font-serif);
-  font-size: 1.6rem;
-  font-weight: 600;
-  color: var(--text-main);
-  margin-bottom: 4px;
-}
-
-.gallery-section-sub {
-  font-size: 0.8rem;
-  color: var(--text-muted);
-}
-
-.polaroid-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 14px;
-  margin-bottom: 24px;
-}
-
-.polaroid-card {
-  background: #FFFFFF;
-  padding: 8px 8px 14px 8px;
-  border-radius: 4px;
-  box-shadow: 0 6px 18px rgba(50, 20, 35, 0.08), 0 1px 3px rgba(50, 20, 35, 0.05);
-  border: 1px solid rgba(220, 200, 210, 0.4);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  padding: 20px 0;
   cursor: pointer;
+}
+
+.envelope-script-title {
+  font-family: var(--font-script);
+  font-size: 3rem;
+  color: #FFFFFF;
+  line-height: 1.1;
+  margin-bottom: 24px;
+  text-shadow: 0 2px 14px rgba(255, 163, 190, 0.45);
+}
+
+.envelope-box {
   position: relative;
-}
-
-.polaroid-card:nth-child(odd) {
-  transform: rotate(-1.5deg);
-}
-
-.polaroid-card:nth-child(even) {
-  transform: rotate(1.5deg);
-}
-
-.polaroid-card:hover,
-.polaroid-card:active {
-  transform: rotate(0deg) scale(1.02);
-  box-shadow: 0 12px 28px rgba(209, 77, 114, 0.16);
-  z-index: 5;
-}
-
-/* Washi Tape / Tape Accent */
-.polaroid-tape {
-  position: absolute;
-  top: -7px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 44px;
-  height: 14px;
-  background: rgba(245, 168, 190, 0.55);
-  border-left: 2px dashed rgba(255, 255, 255, 0.7);
-  border-right: 2px dashed rgba(255, 255, 255, 0.7);
-  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
-}
-
-.polaroid-photo-frame {
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  background: #F8F2F4;
-  border-radius: 2px;
-  overflow: hidden;
+  width: 200px;
+  height: 130px;
+  background: linear-gradient(135deg, #A82E55, #6D1634);
+  border-radius: 8px;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6), 0 0 20px rgba(255, 94, 142, 0.2);
   display: flex;
   align-items: center;
   justify-content: center;
+  transition: transform 0.3s ease;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.envelope-stage:hover .envelope-box,
+.envelope-stage:active .envelope-box {
+  transform: scale(1.04);
+}
+
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-left: 100px solid transparent;
+  border-right: 100px solid transparent;
+  border-top: 65px solid #842040;
+  transform-origin: top;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 3;
+}
+
+.envelope-box.opened .envelope-flap {
+  transform: rotateX(180deg);
+}
+
+.wax-seal {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 44px;
+  height: 44px;
+  background: radial-gradient(circle, #E84578 30%, #A01B45 100%);
+  border-radius: 50%;
+  border: 2px solid #FFA3BE;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5), inset 0 2px 4px rgba(255, 255, 255, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  z-index: 4;
+  animation: seal-pulse 2s infinite ease-in-out;
+}
+
+@keyframes seal-pulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); }
+  50% { transform: translate(-50%, -50%) scale(1.08); }
+}
+
+.envelope-tap-hint {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-soft);
+  margin-top: 24px;
+  letter-spacing: 0.5px;
+  animation: bounce-hint 1.8s infinite alternate ease-in-out;
+}
+
+@keyframes bounce-hint {
+  from { transform: translateY(0); opacity: 0.8; }
+  to { transform: translateY(6px); opacity: 1; }
+}
+
+/* 2. Unfolded Celebration Content (Scrollable Journey) */
+.celebration-journey {
+  display: none;
+  opacity: 0;
+  animation: fade-journey 0.8s ease-out forwards;
+}
+
+.celebration-journey.visible {
+  display: flex;
+  flex-direction: column;
+}
+
+@keyframes fade-journey {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Section Title Pill (as seen in TikTok video) */
+.tiktok-section-label {
+  text-align: center;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #FFFFFF;
+  margin-bottom: 14px;
+  letter-spacing: 0.3px;
+}
+
+/* 3. Retro Y2K Digicam Component */
+.digicam-case {
+  background: linear-gradient(145deg, #E65A88, #A32953);
+  border: 3px solid #FFA8C5;
+  border-radius: 22px;
+  padding: 16px;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5), inset 0 2px 4px rgba(255, 255, 255, 0.3);
+  margin: 8px 0 24px 0;
   position: relative;
 }
 
-.polaroid-photo-frame img {
+.digicam-top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 6px 10px 6px;
+}
+
+.digicam-brand {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  color: #FFFFFF;
+}
+
+.digicam-shutter {
+  width: 24px;
+  height: 8px;
+  background: #E0E0E0;
+  border-radius: 4px;
+  border: 1px solid #777;
+}
+
+.digicam-body-inner {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.digicam-screen {
+  flex: 1;
+  aspect-ratio: 4 / 3;
+  background: #111;
+  border-radius: 10px;
+  border: 2px solid #2B0A1A;
+  overflow: hidden;
+  position: relative;
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.8);
+}
+
+.digicam-screen img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
 }
 
-.polaroid-placeholder {
+.digicam-screen-fallback {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #3D1227, #240816);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  color: var(--color-primary);
-  font-size: 1.8rem;
+  color: var(--color-accent-rose);
+  text-align: center;
   padding: 10px;
-  text-align: center;
 }
 
-.polaroid-placeholder span.sub {
-  font-size: 0.65rem;
-  color: var(--text-muted);
+.digicam-screen-fallback span.icon {
+  font-size: 2.2rem;
+}
+
+.digicam-screen-fallback span.sub {
+  font-size: 0.72rem;
   margin-top: 4px;
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.digicam-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.digicam-lens-mini {
+  width: 28px;
+  height: 28px;
+  background: radial-gradient(circle, #222 30%, #555 70%, #111 100%);
+  border-radius: 50%;
+  border: 2px solid #888;
+}
+
+.digicam-dpad {
+  width: 44px;
+  height: 44px;
+  background: #871D42;
+  border-radius: 50%;
+  border: 2px solid #D64F7C;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dpad-center {
+  width: 16px;
+  height: 16px;
+  background: #E65A88;
+  border-radius: 50%;
+}
+
+/* 4. Spiral Notebook Note (Notebook paper style) */
+.spiral-notebook-card {
+  background: #FFFFFF;
+  color: #2D1522;
+  border-radius: 12px;
+  padding: 24px 20px 20px 20px;
+  margin: 18px 0 24px 0;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+  position: relative;
+}
+
+.notebook-spirals {
+  position: absolute;
+  top: -14px;
+  left: 14px;
+  right: 14px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.spiral-ring {
+  width: 14px;
+  height: 24px;
+  background: linear-gradient(180deg, #555 0%, #AAA 50%, #222 100%);
+  border-radius: 7px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+.notebook-text {
   font-family: var(--font-sans);
+  font-size: 0.92rem;
+  line-height: 1.7;
+  color: #381E2C;
 }
 
-.polaroid-caption {
-  font-family: var(--font-serif);
-  font-size: 0.88rem;
-  font-style: italic;
-  color: var(--text-body);
+.cake-center-icon {
   text-align: center;
-  margin-top: 10px;
-  padding: 0 2px;
-  line-height: 1.3;
+  font-size: 2.8rem;
+  margin: 18px 0;
+  filter: drop-shadow(0 4px 12px rgba(255, 94, 142, 0.35));
 }
 
-/* Lightbox Modal */
-.lightbox-modal {
-  display: none;
-  position: fixed;
+/* 5. "A Little Letter" Open Envelope Section */
+.little-letter-wrapper {
+  margin: 28px 0;
+  text-align: center;
+}
+
+.little-letter-title {
+  font-family: var(--font-script);
+  font-size: 2.5rem;
+  color: #FFFFFF;
+  margin-bottom: 16px;
+}
+
+.open-letter-container {
+  position: relative;
+  background: #5A1630;
+  border-radius: 14px;
+  padding: 16px 14px;
+  border: 1px solid rgba(255, 163, 190, 0.3);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+}
+
+.open-letter-sheet {
+  background: #FFFDFD;
+  color: #2E1522;
+  border-radius: 8px;
+  padding: 18px 16px;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  text-align: left;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+}
+
+.letter-stickers-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  margin-top: 14px;
+  font-size: 2rem;
+}
+
+/* 6. "You Are My Moon" & Floating Polaroid Trail */
+.moon-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 36px 0 28px 0;
+  position: relative;
+}
+
+.moon-title {
+  font-family: var(--font-sans);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  letter-spacing: 0.5px;
+  margin-bottom: 20px;
+}
+
+.glowing-moon {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #FFF 0%, #F0D5E0 45%, #C2A2B2 80%, #7D5B6E 100%);
+  box-shadow: 0 0 40px rgba(255, 212, 226, 0.75), 0 0 80px rgba(255, 94, 142, 0.35);
+  margin-bottom: 30px;
+  position: relative;
+}
+
+.moon-craters {
+  position: absolute;
   top: 0;
   left: 0;
-  width: 100vw;
-  height: 100vh;
-  background: rgba(30, 15, 22, 0.88);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  z-index: 9999;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  opacity: 0;
-  transition: opacity 0.3s ease;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  opacity: 0.35;
+  background-image: 
+    radial-gradient(circle at 65% 30%, #5E4150 0%, transparent 22%),
+    radial-gradient(circle at 40% 70%, #5E4150 0%, transparent 28%),
+    radial-gradient(circle at 75% 65%, #5E4150 0%, transparent 18%);
 }
 
-.lightbox-modal.active {
+/* Vertical Staggered Polaroid Trail */
+.staggered-polaroids {
+  width: 100%;
   display: flex;
-  opacity: 1;
+  flex-direction: column;
+  gap: 18px;
+  margin-bottom: 24px;
 }
 
-.lightbox-content {
+.polaroid-stream-item {
+  width: 68%;
   background: #FFFFFF;
-  padding: 12px 12px 20px 12px;
-  border-radius: var(--radius-sm);
-  max-width: 360px;
-  width: 100%;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
-  text-align: center;
-  animation: zoom-in 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-}
-
-@keyframes zoom-in {
-  from { transform: scale(0.85); opacity: 0; }
-  to { transform: scale(1); opacity: 1; }
-}
-
-.lightbox-img-box {
-  width: 100%;
-  max-height: 380px;
+  padding: 8px 8px 14px 8px;
   border-radius: 4px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
+  transition: transform 0.3s ease;
+}
+
+.polaroid-stream-item:nth-child(odd) {
+  align-self: flex-start;
+  transform: rotate(-3deg);
+}
+
+.polaroid-stream-item:nth-child(even) {
+  align-self: flex-end;
+  transform: rotate(3deg);
+}
+
+.polaroid-stream-item:hover {
+  transform: scale(1.04) rotate(0deg);
+  z-index: 5;
+}
+
+.polaroid-stream-photo {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: #3B1627;
   overflow: hidden;
-  background: #F8F2F4;
-  margin-bottom: 12px;
+  border-radius: 2px;
+}
+
+.polaroid-stream-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.polaroid-stream-caption {
+  font-family: var(--font-hand);
+  font-size: 1.15rem;
+  color: #2E1522;
+  text-align: center;
+  margin-top: 8px;
+  font-weight: 700;
+}
+
+.flying-rocket {
+  font-size: 2.2rem;
+  align-self: flex-end;
+  margin-right: 20px;
+  animation: rocket-float 3s infinite alternate ease-in-out;
+}
+
+@keyframes rocket-float {
+  from { transform: translateY(0) rotate(-10deg); }
+  to { transform: translateY(-14px) rotate(5deg); }
+}
+
+.moon-quote {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  color: #FFFFFF;
+  text-align: center;
+  font-style: italic;
+  margin-top: 14px;
+  opacity: 0.95;
+}
+
+/* 7. "One Last Thing" & Vintage Ornate Oval Frame */
+.one-last-thing-section {
+  text-align: center;
+  margin: 36px 0 20px 0;
+}
+
+.vintage-car-icon {
+  font-size: 2.6rem;
+  margin-bottom: 8px;
+}
+
+.oval-frame-container {
+  position: relative;
+  width: 170px;
+  height: 220px;
+  margin: 16px auto;
+}
+
+.party-hat-icon {
+  position: absolute;
+  top: -24px;
+  left: 50%;
+  transform: translateX(-50%) rotate(10deg);
+  font-size: 2.4rem;
+  z-index: 4;
+}
+
+.vintage-oval-frame {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 7px double #FAD074;
+  outline: 4px solid #A82E55;
+  box-shadow: 0 0 24px rgba(250, 208, 116, 0.45), 0 16px 36px rgba(0, 0, 0, 0.6);
+  overflow: hidden;
+  background: #2B0E1D;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-.lightbox-img-box img {
+.vintage-oval-frame img {
   width: 100%;
-  height: auto;
-  max-height: 380px;
-  object-fit: contain;
+  height: 100%;
+  object-fit: cover;
 }
 
-.lightbox-caption {
-  font-family: var(--font-serif);
-  font-size: 1.1rem;
-  font-style: italic;
-  color: var(--text-main);
-  margin-bottom: 14px;
+.final-card-message {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--card-border);
+  border-radius: 18px;
+  padding: 22px 18px;
+  font-size: 0.92rem;
+  line-height: 1.75;
+  color: var(--text-soft);
+  text-align: left;
+  margin-top: 20px;
 }
 
-.lightbox-close-btn {
-  background: var(--color-primary);
-  color: #FFFFFF;
-  border: none;
-  padding: 8px 24px;
-  border-radius: var(--radius-md);
-  font-size: 0.85rem;
-  font-weight: 600;
-  cursor: pointer;
+.final-signature {
+  font-family: var(--font-script);
+  font-size: 2.2rem;
+  color: var(--color-primary-light);
+  text-align: right;
+  margin-top: 12px;
 }
 
 /* Clean Footer */
 .editorial-footer {
   text-align: center;
-  padding: 18px 0 10px 0;
-  font-size: 0.8rem;
+  padding: 24px 0 10px 0;
+  font-size: 0.82rem;
   color: var(--text-muted);
 }
 
 .editorial-footer strong {
-  color: var(--color-primary-dark);
-  font-weight: 600;
+  color: var(--color-primary-light);
 }

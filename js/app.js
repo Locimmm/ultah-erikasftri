@@ -1,21 +1,21 @@
 /**
  * Main Application Orchestrator
- * Coordinates Screen transitions (Screen 1 -> Screen 2 -> Screen 3),
- * Audio playback, Polaroid Lightbox, and Minigame
+ * TikTok Birthday Experience Architecture
+ * Screen 1 (Minigame 16 Cards) -> Screen 2 (Envelope Tap-to-Open -> Full Journey)
  */
 
 document.addEventListener('DOMContentLoaded', () => {
-  // 1. Initialize Floating Sakura & Sparkle Particle Engine
+  // 1. Initialize Floating Petals & Twinkling Starlight
   const particles = new ParticleEngine('particle-canvas');
 
-  // 2. DOM Screens & Navigation
+  // 2. DOM Screens & Elements
   const screenGame = document.getElementById('screen-game');
   const screenCelebration = document.getElementById('screen-celebration');
-  const screenMemories = document.getElementById('screen-memories');
-
   const btnUnlockHub = document.getElementById('btn-unlock-hub');
-  const btnToScreen3 = document.getElementById('btn-to-screen3');
-  const btnBackToCelebration = document.getElementById('btn-back-to-celebration');
+
+  const envelopeStage = document.getElementById('envelope-stage');
+  const envelopeBox = document.getElementById('envelope-box');
+  const celebrationJourney = document.getElementById('celebration-journey');
 
   let calendarInstance = null;
   let playerInstance = null;
@@ -31,7 +31,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // 4. Transition: Screen 1 -> Screen 2 (Kalender & Player)
+  // 4. Transition: Screen 1 -> Screen 2 (Envelope Intro)
   if (btnUnlockHub) {
     btnUnlockHub.addEventListener('click', () => {
       if (typeof window.launchConfetti === 'function') {
@@ -50,11 +50,9 @@ document.addEventListener('DOMContentLoaded', () => {
           calendarInstance = new BirthdayCalendar();
         }
 
-        // Initialize Player without autoplay!
+        // Initialize Spotify Player (Manual play, auto-loop enabled)
         if (!playerInstance) {
-          playerInstance = new SpotifyPlayer({
-            nextScreenBtnId: 'btn-to-screen3'
-          });
+          playerInstance = new SpotifyPlayer();
         }
 
         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -62,66 +60,32 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 5. Transition: Screen 2 -> Screen 3 (Kartu Ucapan & Galeri Foto)
-  if (btnToScreen3) {
-    btnToScreen3.addEventListener('click', () => {
+  // 5. Envelope Opening Interaction (Tap to Open as seen in TikTok)
+  if (envelopeStage && envelopeBox) {
+    envelopeStage.addEventListener('click', () => {
+      if (envelopeBox.classList.contains('opened')) return;
+
+      // Animate envelope opening
+      envelopeBox.classList.add('opened');
+
       if (typeof window.launchConfetti === 'function') {
         window.launchConfetti();
-        setTimeout(() => window.launchConfetti(), 400);
+        setTimeout(() => window.launchConfetti(), 350);
       }
 
-      screenCelebration.style.opacity = '0';
-      screenCelebration.style.transform = 'translateY(-12px)';
-
+      // Smooth reveal of full continuous celebration journey
       setTimeout(() => {
-        screenCelebration.classList.remove('active');
-        screenMemories.classList.add('active');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }, 350);
-    });
-  }
+        envelopeStage.style.opacity = '0';
+        envelopeStage.style.transform = 'scale(0.95)';
 
-  // 6. Transition: Screen 3 -> Screen 2 (Kembali)
-  if (btnBackToCelebration) {
-    btnBackToCelebration.addEventListener('click', () => {
-      screenMemories.style.opacity = '0';
-      screenMemories.style.transform = 'translateY(12px)';
-
-      setTimeout(() => {
-        screenMemories.classList.remove('active');
-        screenCelebration.classList.add('active');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }, 350);
-    });
-  }
-
-  // 7. Lightbox Modal for Polaroid Photo Viewing
-  const lightboxModal = document.getElementById('lightbox-modal');
-  const lightboxImg = document.getElementById('lightbox-img');
-  const lightboxCaption = document.getElementById('lightbox-caption');
-  const lightboxClose = document.getElementById('lightbox-close');
-
-  const polaroidCards = document.querySelectorAll('.polaroid-card');
-  polaroidCards.forEach(card => {
-    card.addEventListener('click', () => {
-      const fullSrc = card.dataset.full;
-      const caption = card.dataset.caption;
-
-      if (lightboxImg) lightboxImg.src = fullSrc;
-      if (lightboxCaption) lightboxCaption.textContent = caption;
-      if (lightboxModal) lightboxModal.classList.add('active');
-    });
-  });
-
-  if (lightboxClose && lightboxModal) {
-    lightboxClose.addEventListener('click', () => {
-      lightboxModal.classList.remove('active');
-    });
-
-    lightboxModal.addEventListener('click', (e) => {
-      if (e.target === lightboxModal) {
-        lightboxModal.classList.remove('active');
-      }
+        setTimeout(() => {
+          envelopeStage.style.display = 'none';
+          if (celebrationJourney) {
+            celebrationJourney.classList.add('visible');
+          }
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }, 400);
+      }, 650);
     });
   }
 });

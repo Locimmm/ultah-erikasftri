@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>Erika Safitri Nurapriyanti — Birthday Celebration</title>
+  <title>Happy Birthday Erika Safitri Nurapriyanti 🌸✨</title>
 
   <!-- OpenGraph Preview -->
   <meta property="og:title" content="A Special Celebration for Erika Safitri Nurapriyanti 🌸">
-  <meta property="og:description" content="Buka kado dan kejutan ulang tahun spesial untuk Erika di sini ✨">
+  <meta property="og:description" content="Ada kejutan spesial ulang tahun untuk Erika di sini ✨">
   <meta property="og:type" content="website">
-  <meta name="theme-color" content="#FCF8F7">
+  <meta name="theme-color" content="#160A12">
 
-  <!-- Typography: Cormorant Garamond & Plus Jakarta Sans -->
+  <!-- Typography: Sacramento (Script), Caveat (Handwriting), Cormorant Garamond, Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Sacramento&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sacramento&display=swap" rel="stylesheet">
 
   <!-- Stylesheets -->
   <link rel="stylesheet" href="css/style.css">
@@ -23,20 +23,20 @@
 </head>
 <body>
 
-  <!-- Ambient Petal & Sparkle Canvas -->
+  <!-- Twinkling Starlight & Petals Canvas -->
   <canvas id="particle-canvas"></canvas>
 
   <main class="app-container">
 
     <!-- ======================================================================
-         SCREEN 1: WELCOME & TACTILE MINIGAME (16 KOTAK / 8 PASANG EMOJI)
+         SCREEN 1: WELCOME & MINIGAME MEMORY MATCH (16 KOTAK / 8 PASANG EMOJI)
          ====================================================================== -->
     <section id="screen-game" class="screen active">
       <header class="editorial-header">
         <div class="editorial-tagline">Minigame Pembuka</div>
         <h1 class="editorial-title">Temukan Pasangannya</h1>
         <p class="editorial-lead">
-          Ada 8 pasang emoji tersembunyi di balik 16 kotak ini. Cocokkan semuanya untuk membuka halaman selanjutnya.
+          Ada 8 pasang emoji tersembunyi di balik 16 kotak ini. Cocokkan semuanya untuk membuka kejutan spesial Erika.
         </p>
       </header>
 
@@ -58,7 +58,7 @@
         <!-- Direct Action Button (Locked Grey until 16 cards are matched) -->
         <div class="game-action-area">
           <button id="btn-unlock-hub" class="btn-editorial btn-locked" disabled>
-            <span>Buka Halaman Selanjutnya (0/8)</span>
+            <span>Buka Kado & Kejutan Utama (0/8)</span>
             <span>🔒</span>
           </button>
         </div>
@@ -70,239 +70,278 @@
     </section>
 
     <!-- ======================================================================
-         SCREEN 2: KALENDER 6 DESEMBER 2026 & MUSIC PLAYER (TULUS - MONOKROM)
+         SCREEN 2: TIKTOK VIRAL CELEBRATION JOURNEY (THE EXACT MODEL)
          ====================================================================== -->
     <section id="screen-celebration" class="screen">
-      <!-- Editorial Header (Tanpa Teks di Bawah Nama) -->
-      <header class="editorial-header">
-        <div class="editorial-tagline">Special Celebration</div>
-        <h1 class="editorial-title" style="font-size: 2.3rem;">Erika Safitri Nurapriyanti</h1>
-      </header>
 
-      <!-- Calendar Widget: December 2026 (Tanpa Hitungan Mundur) -->
-      <div class="editorial-card calendar-card">
-        <div class="calendar-top">
-          <div class="calendar-month-name">Desember</div>
-          <div class="calendar-year-label">2026</div>
+      <!-- STAGE A: TAP TO OPEN ENVELOPE (As seen in the TikTok video intro) -->
+      <div id="envelope-stage" class="envelope-stage">
+        <h1 class="envelope-script-title">Happy Birthday, Erika!</h1>
+
+        <div id="envelope-box" class="envelope-box">
+          <div class="envelope-flap"></div>
+          <div class="wax-seal">🌸</div>
         </div>
 
-        <div class="calendar-weekdays">
-          <span class="sun">Min</span>
-          <span>Sen</span>
-          <span>Sel</span>
-          <span>Rab</span>
-          <span>Kam</span>
-          <span>Jum</span>
-          <span>Sab</span>
-        </div>
-
-        <!-- 31 Days Grid with 6th Dec Highlight -->
-        <div class="calendar-days-grid" id="calendar-days">
-          <!-- Injected by calendar.js -->
-        </div>
-
-        <!-- Soft Caption -->
-        <div class="calendar-event-caption">
-          6 Desember • Hari spesial untuk Erika 🌸
+        <div class="envelope-tap-hint">
+          <span>Tap to open 💌</span>
         </div>
       </div>
 
-      <!-- Action Button to Screen 3 (Posisinya di ATAS Play Lagu sesuai permintaan) -->
-      <div class="game-action-area" style="margin-top: 4px; margin-bottom: 22px;">
-        <button id="btn-to-screen3" class="btn-editorial btn-locked" disabled>
-          <span>Putar Musik untuk Melanjutkan</span>
-          <span>🔒</span>
-        </button>
-      </div>
+      <!-- STAGE B: UNFOLDED JOURNEY (Revealed after envelope is tapped) -->
+      <div id="celebration-journey" class="celebration-journey">
 
-      <!-- Bespoke Vinyl Sleeve Music Player: Tulus - Monokrom -->
-      <div class="music-sleeve-player">
-        <div class="player-header">
-          <div class="player-edition">Spesial untuk Erika</div>
-          <div class="player-status-tag">Lagu Pilihan</div>
+        <!-- 1. The Day My Favorite Person Was Born & Calendar -->
+        <div class="tiktok-section-label">The Day My Favorite Person Was Born</div>
+
+        <div class="tiktok-calendar-card">
+          <span class="cal-star-decor-tl">✨</span>
+          <span class="cal-star-decor-br">⭐</span>
+
+          <div class="tiktok-cal-month">Desember</div>
+
+          <div class="tiktok-cal-weekdays">
+            <span>S</span>
+            <span>M</span>
+            <span>T</span>
+            <span>W</span>
+            <span>T</span>
+            <span>F</span>
+            <span>S</span>
+          </div>
+
+          <div class="tiktok-cal-grid" id="calendar-days">
+            <!-- Populated by calendar.js with Day 6 inside Heart Badge 🤍 -->
+          </div>
         </div>
 
-        <div class="player-main-info">
-          <div class="vinyl-stage">
-            <div class="vinyl-disc" id="vinyl-disc">
-              <div class="vinyl-core"></div>
+        <!-- 2. "Nyalakan musiknya dulu ya!" & Spotify Player (Tulus - Monokrom) -->
+        <div class="tiktok-section-label" style="margin-top: 10px;">Nyalakan musiknya dulu ya!</div>
+
+        <div class="spotify-tiktok-player">
+          <div class="spotify-header-line">
+            <div class="spotify-brand-pill">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.503 17.309c-.216.353-.674.467-1.026.25-2.812-1.718-6.35-2.107-10.518-1.155-.403.092-.806-.157-.898-.56-.092-.403.157-.806.56-.898 4.564-1.042 8.487-.6 11.632 1.336.352.217.466.674.25 1.027zm1.47-3.267c-.272.443-.852.583-1.295.311-3.219-1.979-8.125-2.551-11.933-1.394-.499.151-1.026-.134-1.177-.633-.151-.499.134-1.026.633-1.177 4.356-1.321 9.774-.682 13.461 1.587.443.272.583.852.311 1.306zm.126-3.41c-3.86-2.292-10.222-2.503-13.886-1.391-.591.179-1.22-.162-1.399-.753-.179-.591.162-1.22.753-1.399 4.218-1.281 11.238-1.034 15.68 1.603.531.315.706 1.002.391 1.533-.315.531-1.002.706-1.539.407z"/>
+              </svg>
+              <span>SPOTIFY</span>
             </div>
-            <div class="jacket-cover">
-              <span class="jacket-icon">🌸</span>
-              <span class="jacket-sub">Monokrom</span>
+            <div class="spotify-song-tag">For Erika Safitri</div>
+          </div>
+
+          <div class="spotify-content-row">
+            <div class="vinyl-box">
+              <div class="vinyl-plate" id="vinyl-plate">
+                <div class="vinyl-center-dot"></div>
+              </div>
+              <div class="album-art-square">
+                <span class="art-icon">🌸</span>
+                <span class="art-title">Monokrom</span>
+              </div>
+            </div>
+
+            <div class="song-info-col">
+              <div class="song-main-title" id="track-title">Monokrom</div>
+              <div class="song-artist-name" id="track-artist">Tulus</div>
+              <div class="soundwave-bars" id="soundwaves">
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
             </div>
           </div>
 
-          <div class="track-meta">
-            <div class="meta-title" id="track-title">Monokrom</div>
-            <div class="meta-artist" id="track-artist">Tulus</div>
-            <div class="soundwave-visualizer" id="soundwaves">
-              <span></span>
-              <span></span>
-              <span></span>
-              <span></span>
-              <span></span>
+          <!-- Timeline Scrubber -->
+          <div class="timeline-bar-wrapper">
+            <div class="timeline-bg" id="timeline-bg">
+              <div class="timeline-fill" id="timeline-fill"></div>
+            </div>
+            <div class="timeline-timestamps">
+              <span id="current-time">0:00</span>
+              <span id="total-time">3:32</span>
+            </div>
+          </div>
+
+          <!-- Controls -->
+          <div class="player-controls-row">
+            <button class="btn-ctrl btn-heart" id="heart-btn" title="Simpan">♥</button>
+            <button class="btn-ctrl" id="prev-btn" title="Sebelumnya">⏮</button>
+            <button class="btn-ctrl btn-play-circle" id="play-btn" title="Putar">▶</button>
+            <button class="btn-ctrl" id="next-btn" title="Selanjutnya">⏭</button>
+            <button class="btn-ctrl active-loop" id="repeat-btn" title="Ulangi (Auto-loop)">🔁</button>
+          </div>
+
+          <!-- Volume Slider -->
+          <div class="volume-slider-box">
+            <button class="btn-ctrl" id="btn-volume-toggle" title="Mute/Unmute">
+              <span id="vol-icon">🔊</span>
+            </button>
+            <input type="range" id="volume-slider" min="0" max="1" step="0.05" value="0.85" class="volume-slider-range" title="Volume">
+          </div>
+        </div>
+
+        <!-- 3. "Today Is All About You" & Retro Y2K Digicam -->
+        <div class="tiktok-section-label">Today Is All About You</div>
+
+        <div class="digicam-case">
+          <div class="digicam-top-bar">
+            <div class="digicam-brand">Canon Y2K</div>
+            <div class="digicam-shutter"></div>
+          </div>
+          <div class="digicam-body-inner">
+            <div class="digicam-screen">
+              <img src="assets/images/foto1.jpg" alt="Erika Photo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+              <div class="digicam-screen-fallback" style="display: none;">
+                <span class="icon">🌸</span>
+                <span class="sub">Erika's Sweet Smile</span>
+              </div>
+            </div>
+            <div class="digicam-controls">
+              <div class="digicam-lens-mini"></div>
+              <div class="digicam-dpad">
+                <div class="dpad-center"></div>
+              </div>
             </div>
           </div>
         </div>
 
-        <!-- Progress Timeline -->
-        <div class="timeline-scrubber">
-          <div class="scrubber-track" id="scrubber-track">
-            <div class="scrubber-fill" id="scrubber-fill"></div>
+        <!-- Spiral Notebook Note -->
+        <div class="spiral-notebook-card">
+          <div class="notebook-spirals">
+            <div class="spiral-ring"></div>
+            <div class="spiral-ring"></div>
+            <div class="spiral-ring"></div>
+            <div class="spiral-ring"></div>
+            <div class="spiral-ring"></div>
+            <div class="spiral-ring"></div>
+            <div class="spiral-ring"></div>
+            <div class="spiral-ring"></div>
           </div>
-          <div class="scrubber-times">
-            <span id="current-time">0:00</span>
-            <span id="total-time">3:34</span>
-          </div>
-        </div>
-
-        <!-- Controls -->
-        <div class="player-buttons">
-          <button class="btn-ctrl btn-heart" id="heart-btn" title="Simpan">♥</button>
-          <button class="btn-ctrl" id="prev-btn" title="Sebelumnya">⏮</button>
-          <button class="btn-ctrl btn-play-action" id="play-btn" title="Putar Lagu">▶</button>
-          <button class="btn-ctrl" id="next-btn" title="Selanjutnya">⏭</button>
-          <button class="btn-ctrl active-repeat" id="repeat-btn" title="Ulangi Lagu (Aktif Otomatis)">🔁</button>
-        </div>
-
-        <!-- Volume Control Bar -->
-        <div class="volume-area">
-          <button class="btn-ctrl" id="btn-volume-toggle" title="Mute/Unmute">
-            <span id="vol-icon">🔊</span>
-          </button>
-          <input type="range" id="volume-slider" min="0" max="1" step="0.05" value="0.85" class="volume-range" title="Atur Volume">
-        </div>
-
-        <div class="playlist-note">
-          Lagu: Tulus — Monokrom
-        </div>
-      </div>
-
-      <footer class="editorial-footer">
-        Didedikasikan untuk <strong>Erika Safitri Nurapriyanti</strong> 🌸
-      </footer>
-    </section>
-
-    <!-- ======================================================================
-         SCREEN 3: KARTU UCAPAN & GALERI FOTO POLAROID
-         ====================================================================== -->
-    <section id="screen-memories" class="screen">
-      <header class="editorial-header">
-        <div class="editorial-tagline">Ucapan & Kenangan</div>
-        <h1 class="editorial-title">Sebuah Surat & Foto Spesial</h1>
-      </header>
-
-      <!-- Kartu Ucapan Spesial -->
-      <div class="editorial-card letter-section">
-        <div class="letter-header">
-          <div class="letter-header-title">Untuk Erika Safitri Nurapriyanti</div>
-          <div class="letter-stamp">6 DESEMBER</div>
-        </div>
-
-        <div class="letter-body">
-          <p><strong>Hai Erika,</strong></p>
-          <br>
-          <p>
-            Selamat ulang tahun yang paling manis! 🌸
+          <p class="notebook-text">
+            Hari ini adalah tentang kamu. Tentang satu tahun lagi yang berhasil kamu lewati, tentang semua hal yang sudah kamu lalui, dan tentang semua hal baik yang masih menunggu di depan.
+            <br><br>
+            Semoga di umur yang baru ini, kamu selalu punya alasan untuk tersenyum dan selalu dikelilingi hal-hal yang membuat kamu bahagia.
           </p>
-          <p>
-            Terima kasih banyak sudah hadir dan menjadi sosok teman yang selalu menyenangkan, baik hati, dan membawa keceriaan di setiap momen.
-          </p>
-          <br>
-          <p>
-            Di usiamu yang baru ini, semoga segala impian dan hal baik yang sedang kamu perjuangkan dimudahkan jalannya. Tetaplah menjadi Erika yang hangat dan ceria, dan semoga hari-harimu selalu dikelilingi kebahagiaan serta orang-orang yang tulus menyayangimu.
-          </p>
-          <div class="letter-signature">
-            Sahabatmu ✨
-          </div>
         </div>
-      </div>
 
-      <!-- Galeri Foto Polaroid -->
-      <div class="gallery-section-header">
-        <h3 class="gallery-section-title">Galeri Momen Indah 📸</h3>
-        <p class="gallery-section-sub">Sentuh foto untuk memperbesar tampilan</p>
-      </div>
+        <!-- Center Birthday Cake -->
+        <div class="cake-center-icon">🎂</div>
 
-      <div class="polaroid-grid">
-        <!-- Foto 1 -->
-        <div class="polaroid-card" data-full="assets/images/foto1.jpg" data-caption="Senyum yang selalu membawa tawa 🌸">
-          <div class="polaroid-tape"></div>
-          <div class="polaroid-photo-frame">
-            <img src="assets/images/foto1.jpg" alt="Foto Erika 1" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-            <div class="polaroid-placeholder" style="display: none;">
-              <span>🌸</span>
-              <span class="sub">Foto Kenangan 01</span>
+        <!-- 4. "A Little Letter" -->
+        <div class="little-letter-wrapper">
+          <h2 class="little-letter-title">A Little Letter</h2>
+
+          <div class="open-letter-container">
+            <div class="open-letter-sheet">
+              <p>
+                Aku cuma ingin kamu tahu, betapa berartinya kamu buat aku. Mungkin aku nggak selalu bisa menunjukkannya lewat kata-kata, tapi aku selalu menghargai keberadaan kamu, perhatian kamu, dan setiap hal kecil yang kamu lakukan.
+              </p>
+              <br>
+              <p style="font-weight: 600; text-align: center;">
+                You mean more to me than you know. 🌸
+              </p>
+            </div>
+
+            <div class="letter-stickers-row">
+              <span title="Bunga Tulip">💐</span>
+              <span title="Crystal Heart">💖</span>
+              <span title="Teddy Bear">🧸</span>
             </div>
           </div>
-          <div class="polaroid-caption">Senyum yang selalu membawa tawa 🌸</div>
         </div>
 
-        <!-- Foto 2 -->
-        <div class="polaroid-card" data-full="assets/images/foto2.jpg" data-caption="Momen dan cerita berharga ✨">
-          <div class="polaroid-tape"></div>
-          <div class="polaroid-photo-frame">
-            <img src="assets/images/foto2.jpg" alt="Foto Erika 2" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-            <div class="polaroid-placeholder" style="display: none;">
-              <span>✨</span>
-              <span class="sub">Foto Kenangan 02</span>
+        <!-- 5. "You Are My Moon" & Floating Polaroid Trail -->
+        <div class="moon-section">
+          <div class="moon-title">You are my moon</div>
+
+          <div class="glowing-moon">
+            <div class="moon-craters"></div>
+          </div>
+
+          <!-- Staggered Polaroids Trail -->
+          <div class="staggered-polaroids">
+            <!-- Polaroid 1 -->
+            <div class="polaroid-stream-item">
+              <div class="polaroid-stream-photo">
+                <img src="assets/images/foto1.jpg" alt="Momen 1" onerror="this.src=''; this.style.display='none';">
+              </div>
+              <div class="polaroid-stream-caption">Senyum manismu ✨</div>
+            </div>
+
+            <!-- Polaroid 2 -->
+            <div class="polaroid-stream-item">
+              <div class="polaroid-stream-photo">
+                <img src="assets/images/foto2.jpg" alt="Momen 2" onerror="this.src=''; this.style.display='none';">
+              </div>
+              <div class="polaroid-stream-caption">Tawa bersamamu 🌸</div>
+            </div>
+
+            <!-- Polaroid 3 -->
+            <div class="polaroid-stream-item">
+              <div class="polaroid-stream-photo">
+                <img src="assets/images/foto3.jpg" alt="Momen 3" onerror="this.src=''; this.style.display='none';">
+              </div>
+              <div class="polaroid-stream-caption">Hari-hari indah 🌷</div>
+            </div>
+
+            <!-- Polaroid 4 -->
+            <div class="polaroid-stream-item">
+              <div class="polaroid-stream-photo">
+                <img src="assets/images/foto4.jpg" alt="Momen 4" onerror="this.src=''; this.style.display='none';">
+              </div>
+              <div class="polaroid-stream-caption">Cerita berharga 💖</div>
+            </div>
+
+            <!-- Polaroid 5 -->
+            <div class="polaroid-stream-item">
+              <div class="polaroid-stream-photo">
+                <img src="assets/images/foto5.jpg" alt="Momen 5" onerror="this.src=''; this.style.display='none';">
+              </div>
+              <div class="polaroid-stream-caption">Selalu bahagia ya! 🎂</div>
             </div>
           </div>
-          <div class="polaroid-caption">Momen dan cerita berharga ✨</div>
+
+          <!-- Flying Rocket -->
+          <div class="flying-rocket">🚀</div>
+
+          <div class="moon-quote">
+            "And I could never get tired of looking at you."
+          </div>
         </div>
 
-        <!-- Foto 3 -->
-        <div class="polaroid-card" data-full="assets/images/foto3.jpg" data-caption="Hari-hari penuh kebaikan 🌷">
-          <div class="polaroid-tape"></div>
-          <div class="polaroid-photo-frame">
-            <img src="assets/images/foto3.jpg" alt="Foto Erika 3" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-            <div class="polaroid-placeholder" style="display: none;">
-              <span>🌷</span>
-              <span class="sub">Foto Kenangan 03</span>
+        <!-- 6. "One Last Thing" & Vintage Oval Picture Frame -->
+        <div class="one-last-thing-section">
+          <div class="vintage-car-icon">🚙</div>
+
+          <div class="tiktok-section-label" style="font-size: 1.15rem; margin-top: 10px;">One Last Thing</div>
+
+          <div class="oval-frame-container">
+            <div class="party-hat-icon">🎉</div>
+            <div class="vintage-oval-frame">
+              <img src="assets/images/foto1.jpg" alt="Erika Portrait" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\'font-size:3rem;\'>👑</span>';">
             </div>
           </div>
-          <div class="polaroid-caption">Hari-hari penuh kebaikan 🌷</div>
-        </div>
 
-        <!-- Foto 4 -->
-        <div class="polaroid-card" data-full="assets/images/foto4.jpg" data-caption="Selamat bertambah usia, Erika! 🎂">
-          <div class="polaroid-tape"></div>
-          <div class="polaroid-photo-frame">
-            <img src="assets/images/foto4.jpg" alt="Foto Erika 4" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-            <div class="polaroid-placeholder" style="display: none;">
-              <span>🎂</span>
-              <span class="sub">Foto Kenangan 04</span>
+          <div class="final-card-message">
+            <p>
+              Terima kasih sudah hadir di hidup aku dan menjadi seseorang yang begitu berarti buat aku.
+              <br><br>
+              Semoga kamu selalu bahagia, selalu sehat, dan apa pun yang kamu inginkan bisa perlahan tercapai.
+            </p>
+            <div class="final-signature">
+              Happy Birthday, Erika! 🌸
             </div>
           </div>
-          <div class="polaroid-caption">Selamat bertambah usia! 🎂</div>
         </div>
-      </div>
 
-      <!-- Tombol Kembali / Putar Ulang -->
-      <div style="margin-top: 10px; margin-bottom: 20px;">
-        <button id="btn-back-to-celebration" class="btn-secondary">
-          <span>← Kembali ke Pemutar Musik</span>
-        </button>
-      </div>
+        <footer class="editorial-footer">
+          Didedikasikan untuk <strong>Erika Safitri Nurapriyanti</strong> 🌸<br>
+          6 Desember 2026
+        </footer>
 
-      <footer class="editorial-footer">
-        Didedikasikan untuk <strong>Erika Safitri Nurapriyanti</strong> 🌸
-      </footer>
+      </div> <!-- End celebration-journey -->
+
     </section>
 
   </main>
-
-  <!-- Lightbox Modal untuk Zoom Foto -->
-  <div id="lightbox-modal" class="lightbox-modal">
-    <div class="lightbox-content">
-      <div class="lightbox-img-box">
-        <img id="lightbox-img" src="" alt="Detail Foto">
-      </div>
-      <div id="lightbox-caption" class="lightbox-caption"></div>
-      <button id="lightbox-close" class="lightbox-close-btn">Tutup</button>
-    </div>
-  </div>
 
   <!-- Scripts -->
   <script src="js/particles.js"></script>
