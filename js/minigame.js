@@ -1,6 +1,6 @@
 /**
  * Memory Match Minigame (16 Cards / 8 Pairs)
- * Optimized touch handling, Fisher-Yates shuffle, responsive states
+ * Touch-optimized, Fisher-Yates shuffle, responsive locked/unlocked button states
  */
 
 class MemoryGame {
@@ -8,7 +8,7 @@ class MemoryGame {
     this.gridElement = document.getElementById(options.gridId || 'game-grid');
     this.pairsDisplay = document.getElementById(options.pairsId || 'pairs-counter');
     this.movesDisplay = document.getElementById(options.movesId || 'moves-counter');
-    this.victoryBox = document.getElementById(options.victoryId || 'victory-box');
+    this.unlockBtn = document.getElementById(options.buttonId || 'btn-unlock-hub');
     this.onVictory = options.onVictory || null;
 
     // 8 distinct aesthetic & sweet emojis
@@ -39,8 +39,13 @@ class MemoryGame {
     this.matchedPairs = 0;
     this.moves = 0;
     this.updateCounters();
-    if (this.victoryBox) {
-      this.victoryBox.classList.remove('active');
+
+    // Lock button before completion
+    if (this.unlockBtn) {
+      this.unlockBtn.disabled = true;
+      this.unlockBtn.classList.remove('btn-unlocked');
+      this.unlockBtn.classList.add('btn-locked');
+      this.unlockBtn.innerHTML = `<span>Buka Halaman Selanjutnya (0/${this.totalPairs})</span> <span>🔒</span>`;
     }
   }
 
@@ -58,7 +63,6 @@ class MemoryGame {
     if (!this.gridElement) return;
     this.gridElement.innerHTML = '';
 
-    // Create 16 cards (each emoji duplicated)
     const deck = this.shuffle([...this.emojis, ...this.emojis]);
 
     deck.forEach((emoji, index) => {
@@ -117,7 +121,7 @@ class MemoryGame {
 
     this.resetBoard();
 
-    // Check if game complete
+    // Check if game complete (all 8 pairs = 16 cards matched)
     if (this.matchedPairs === this.totalPairs) {
       this.handleGameComplete();
     }
@@ -126,7 +130,7 @@ class MemoryGame {
   unflipCards() {
     this.lockBoard = true;
 
-    // Shake animation
+    // Gentle shake animation on mismatch
     this.firstCard.classList.add('shake');
     this.secondCard.classList.add('shake');
 
@@ -146,10 +150,15 @@ class MemoryGame {
 
   updateCounters() {
     if (this.pairsDisplay) {
-      this.pairsDisplay.textContent = `${this.matchedPairs} / ${this.totalPairs}`;
+      this.pairsDisplay.textContent = `${this.matchedPairs} / ${this.totalPairs} Terbuka`;
     }
     if (this.movesDisplay) {
       this.movesDisplay.textContent = `${this.moves} Langkah`;
+    }
+
+    // Update progress inside locked button
+    if (this.unlockBtn && this.matchedPairs < this.totalPairs) {
+      this.unlockBtn.innerHTML = `<span>Buka Halaman Selanjutnya (${this.matchedPairs}/${this.totalPairs})</span> <span>🔒</span>`;
     }
   }
 
@@ -159,9 +168,12 @@ class MemoryGame {
       setTimeout(() => window.launchConfetti(), 400);
     }
 
-    if (this.victoryBox) {
-      this.victoryBox.classList.add('active');
-      this.victoryBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    // Unlock button to active strawberry rose
+    if (this.unlockBtn) {
+      this.unlockBtn.disabled = false;
+      this.unlockBtn.classList.remove('btn-locked');
+      this.unlockBtn.classList.add('btn-unlocked');
+      this.unlockBtn.innerHTML = `<span>Buka Halaman Selanjutnya</span> <span>✨</span>`;
     }
 
     if (typeof this.onVictory === 'function') {

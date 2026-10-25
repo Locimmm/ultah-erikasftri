@@ -20,7 +20,7 @@ document.addEventListener('DOMContentLoaded', () => {
     gridId: 'game-grid',
     pairsId: 'pairs-counter',
     movesId: 'moves-counter',
-    victoryId: 'victory-box',
+    buttonId: 'btn-unlock-hub',
     onVictory: () => {
       console.log('Semua 16 kotak emoji berhasil dicocokkan! 🎉');
     }

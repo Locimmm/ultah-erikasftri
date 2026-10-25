@@ -36,7 +36,7 @@
         <div class="editorial-tagline">Minigame Pembuka</div>
         <h1 class="editorial-title">Temukan Pasangannya</h1>
         <p class="editorial-lead">
-          Ada 8 pasang emoji tersembunyi di balik 16 kotak ini. Cocokkan semuanya untuk membuka kejutan ulang tahun Erika.
+          Ada 8 pasang emoji tersembunyi di balik 16 kotak ini. Cocokkan semuanya untuk membuka halaman selanjutnya.
         </p>
       </header>
 
@@ -55,19 +55,12 @@
           <!-- Rendered dynamically by minigame.js -->
         </div>
 
-        <!-- Victory Unfolding Box -->
-        <div id="victory-box" class="victory-box">
-          <div class="victory-card">
-            <div class="victory-tag">Selesai</div>
-            <h3 class="victory-title">Semua Kotak Terbuka</h3>
-            <p class="victory-desc">
-              Hebat! Sekarang saatnya melangkah ke kejutan utama yang sudah disiapkan khusus untukmu.
-            </p>
-            <button id="btn-unlock-hub" class="btn-editorial">
-              <span>Buka Kado & Kejutan Utama</span>
-              <span>💌</span>
-            </button>
-          </div>
+        <!-- Direct Action Button (Locked Grey until 16 cards are matched) -->
+        <div class="game-action-area">
+          <button id="btn-unlock-hub" class="btn-editorial btn-locked" disabled>
+            <span>Buka Halaman Selanjutnya (0/8)</span>
+            <span>🔒</span>
+          </button>
         </div>
       </div>
 
