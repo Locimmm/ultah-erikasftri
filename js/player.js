@@ -1,12 +1,11 @@
 /**
- * Bespoke Audio Player for Tulus - Monokrom (Audio Asli)
- * Features:
- * - Langsung berbunyi seketika saat tombol Play ditekan (Skip silent intro 14.5 detik)
- * - Auto-loop: Otomatis memutar ulang dari awal saat lagu selesai
- * - Pemutaran Lagu Asli Vokal Tulus
- * - Manual playback only (NO autoplay)
- * - Slider Volume & tombol Mute/Unmute
- * - Tombol navigasi di atas player otomatis terbuka saat lagu diputar
+ * Bespoke Audio Player for Tulus - Monokrom (MP3 Asli & Bersih)
+ * - Suara langsung berbunyi detik pertama (intro hening sudah dipotong permanen)
+ * - Format MP3 standar: kompatibel 100% di semua HP (iOS Safari, Android Chrome)
+ * - Otomatis mengulang lagu tanpa henti (Auto-loop)
+ * - Manual playback (tidak auto play)
+ * - Slider volume & tombol mute/unmute
+ * - Membuka tombol ke Halaman 3 saat lagu diputar
  */
 
 class SpotifyPlayer {
@@ -30,42 +29,29 @@ class SpotifyPlayer {
     this.volToggleBtn = document.getElementById(options.volToggleId || 'btn-volume-toggle');
     this.volIcon = document.getElementById(options.volIconId || 'vol-icon');
 
-    // Unlock button to Screen 3 (Posisinya di atas player)
+    // Tombol Lanjut ke Halaman 3 (posisinya di atas player)
     this.nextScreenBtn = document.getElementById(options.nextScreenBtnId || 'btn-to-screen3');
     this.hasPlayedOnce = false;
 
-    // Intro offset: 14.5 detik (skip hening intro video lirik agar musik langsung bunyi saat Play ditekan)
-    this.introOffset = 14.5;
-
-    // Lagu Utama: TULUS - MONOKROM (File Asli)
+    // Track metadata (MP3 Asli)
     this.track = {
       title: "Monokrom",
       artist: "Tulus",
-      duration: 214, // 3:34
-      src: "assets/audio/tulus-monokrom.m4a",
-      fallbackSrc: "assets/audio/tulus-monokrom.mp3"
+      src: "assets/audio/tulus-monokrom.mp3"
     };
 
     this.isPlaying = false;
-    this.duration = this.track.duration;
+    this.duration = 212; // ~3:32
     this.volume = 0.85;
     this.isMuted = false;
 
-    // Audio Element
+    // Audio Element Standar
     this.audio = new Audio();
     this.audio.preload = 'auto';
     this.audio.volume = this.volume;
-    this.audio.loop = true; // Auto repeat enabled natively!
+    this.audio.loop = true; // Auto-loop aktif permanen!
 
     this.init();
-  }
-
-  getEffectiveDuration() {
-    return Math.max(1, this.duration - this.introOffset);
-  }
-
-  getEffectiveCurrentTime() {
-    return Math.max(0, this.audio.currentTime - this.introOffset);
   }
 
   init() {
@@ -75,16 +61,14 @@ class SpotifyPlayer {
 
     if (this.prevBtn) {
       this.prevBtn.addEventListener('click', () => {
-        // Reset to beginning of song
-        this.audio.currentTime = this.introOffset;
+        this.audio.currentTime = 0;
         if (!this.isPlaying) this.play();
       });
     }
 
     if (this.nextBtn) {
       this.nextBtn.addEventListener('click', () => {
-        // Replay from beginning
-        this.audio.currentTime = this.introOffset;
+        this.audio.currentTime = 0;
         if (!this.isPlaying) this.play();
       });
     }
@@ -117,47 +101,30 @@ class SpotifyPlayer {
       });
     }
 
-    // Audio element event listeners
+    // Audio Events
     this.audio.addEventListener('loadedmetadata', () => {
       if (this.audio.duration && !isNaN(this.audio.duration)) {
         this.duration = this.audio.duration;
-        if (this.totalTimeEl) this.totalTimeEl.textContent = this.formatTime(this.getEffectiveDuration());
+        if (this.totalTimeEl) this.totalTimeEl.textContent = this.formatTime(this.duration);
       }
     });
 
     this.audio.addEventListener('timeupdate', () => {
-      // Jika waktu lagu masih di zona hening intro, percepat langsung ke awal melodi
-      if (this.isPlaying && this.audio.currentTime < this.introOffset) {
-        this.audio.currentTime = this.introOffset;
-      }
       this.updateProgress();
     });
 
-    // Otomatis putar ulang dari awal jika lagu habis (Auto-loop fallback)
+    // Auto replay jika lagu selesai
     this.audio.addEventListener('ended', () => {
-      this.audio.currentTime = this.introOffset;
+      this.audio.currentTime = 0;
       this.audio.play();
-    });
-
-    this.audio.addEventListener('error', () => {
-      if (this.audio.src.endsWith('.m4a') && this.track.fallbackSrc) {
-        console.log('Mencoba fallback audio...');
-        this.audio.src = this.track.fallbackSrc;
-        this.audio.load();
-      }
     });
   }
 
   loadTrack() {
     if (this.titleEl) this.titleEl.textContent = this.track.title;
     if (this.artistEl) this.artistEl.textContent = this.track.artist;
-    this.duration = this.track.duration;
-    this.updateProgress();
     this.audio.src = this.track.src;
     this.audio.load();
-
-    // Siapkan langsung di awal melodi (14.5 detik)
-    this.audio.currentTime = this.introOffset;
   }
 
   togglePlay() {
@@ -173,11 +140,6 @@ class SpotifyPlayer {
     if (this.playBtn) this.playBtn.innerHTML = '⏸';
     if (this.vinylEl) this.vinylEl.classList.add('spinning');
     if (this.soundWavesEl) this.soundWavesEl.classList.add('playing');
-
-    // Pastikan mulai langsung di awal petikan nada gitar (bukan hening)
-    if (this.audio.currentTime < this.introOffset || this.audio.currentTime >= this.duration - 1) {
-      this.audio.currentTime = this.introOffset;
-    }
 
     // Buka kunci tombol di atas player saat pertama kali lagu di-play!
     if (!this.hasPlayedOnce) {
@@ -249,11 +211,9 @@ class SpotifyPlayer {
   seek(event) {
     const rect = this.progressBar.getBoundingClientRect();
     const pos = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
-    const targetTime = this.introOffset + (pos * this.getEffectiveDuration());
+    const targetTime = pos * this.duration;
 
-    if (this.audio.src) {
-      this.audio.currentTime = targetTime;
-    }
+    this.audio.currentTime = targetTime;
     this.updateProgress();
   }
 
@@ -264,13 +224,13 @@ class SpotifyPlayer {
   }
 
   updateProgress() {
-    const effCurrent = this.getEffectiveCurrentTime();
-    const effDuration = this.getEffectiveDuration();
-    const percent = Math.min((effCurrent / effDuration) * 100, 100);
+    const cur = this.audio.currentTime || 0;
+    const dur = this.duration || 1;
+    const percent = Math.min((cur / dur) * 100, 100);
 
     if (this.progressFill) this.progressFill.style.width = `${percent}%`;
-    if (this.currTimeEl) this.currTimeEl.textContent = this.formatTime(effCurrent);
-    if (this.totalTimeEl) this.totalTimeEl.textContent = this.formatTime(effDuration);
+    if (this.currTimeEl) this.currTimeEl.textContent = this.formatTime(cur);
+    if (this.totalTimeEl) this.totalTimeEl.textContent = this.formatTime(dur);
   }
 }
 
