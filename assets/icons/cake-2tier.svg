@@ -1,0 +1,356 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 380" width="100%" height="100%" id="svg-cake-2tier">
+  <defs>
+    <!-- Cake Plate Gradient -->
+    <linearGradient id="plateGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="60%" stop-color="#EED5DF"/>
+      <stop offset="100%" stop-color="#C5A6B4"/>
+    </linearGradient>
+
+    <!-- Cream Gradient -->
+    <linearGradient id="creamGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="80%" stop-color="#FFF8F0"/>
+      <stop offset="100%" stop-color="#F7E6D7"/>
+    </linearGradient>
+
+    <!-- Chocolate Drip Gradient (Default Belgian Choco) -->
+    <linearGradient id="dripGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#5A2710"/>
+      <stop offset="45%" stop-color="#421A08"/>
+      <stop offset="100%" stop-color="#2D1104"/>
+    </linearGradient>
+
+    <!-- Chocolate Gloss Highlight -->
+    <linearGradient id="chocoGloss" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#844525" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#3D1707" stop-opacity="0.1"/>
+    </linearGradient>
+
+    <!-- Ribbon & Bow Gradient -->
+    <linearGradient id="bowGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#673117"/>
+      <stop offset="60%" stop-color="#4A1E0B"/>
+      <stop offset="100%" stop-color="#301205"/>
+    </linearGradient>
+
+    <!-- Strawberry Gradient -->
+    <radialGradient id="strawberryGrad" cx="40%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#FF5252"/>
+      <stop offset="40%" stop-color="#E51C38"/>
+      <stop offset="90%" stop-color="#A7001E"/>
+      <stop offset="100%" stop-color="#700012"/>
+    </radialGradient>
+
+    <!-- Chocolate Square Gradient -->
+    <linearGradient id="chocoBlockGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#52240F"/>
+      <stop offset="100%" stop-color="#2C1206"/>
+    </linearGradient>
+
+    <!-- Chocolate Ball Gradient -->
+    <radialGradient id="chocoBallGrad" cx="35%" cy="30%" r="65%">
+      <stop offset="0%" stop-color="#7A3F20"/>
+      <stop offset="60%" stop-color="#3B1909"/>
+      <stop offset="100%" stop-color="#1E0A03"/>
+    </radialGradient>
+
+    <!-- Candle Stripe Pattern -->
+    <pattern id="candleStripes" width="12" height="12" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="12" stroke="#FF6B8B" stroke-width="6"/>
+      <line x1="6" y1="0" x2="6" y2="12" stroke="#FFFFFF" stroke-width="6"/>
+    </pattern>
+
+    <!-- Flame Gradient -->
+    <radialGradient id="flameGrad" cx="50%" cy="80%" r="70%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="25%" stop-color="#FFF275"/>
+      <stop offset="60%" stop-color="#FFA000"/>
+      <stop offset="90%" stop-color="#FF3D00"/>
+      <stop offset="100%" stop-color="transparent"/>
+    </radialGradient>
+
+    <filter id="cakeShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#2D1121" flood-opacity="0.4"/>
+    </filter>
+    <filter id="flameGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Base Plate / Tray -->
+  <ellipse cx="170" cy="345" rx="150" ry="18" fill="url(#plateGrad)" filter="url(#cakeShadow)"/>
+  <ellipse cx="170" cy="342" rx="142" ry="15" fill="#FFFFFF" opacity="0.6"/>
+
+  <!-- ========================================================
+       LOWER TIER (TIER 1 - BESAR)
+       ======================================================== -->
+
+  <!-- Bottom Rim Whipped Cream Dollops (Base Swirls) -->
+  <g id="lower-base-cream-swirls">
+    <!-- Repetitive decorative rosettes -->
+    <ellipse cx="45" cy="336" rx="14" ry="10" fill="#FFFBF5" stroke="#F0DFC8" stroke-width="1.2"/>
+    <ellipse cx="70" cy="338" rx="15" ry="11" fill="#FFFBF5" stroke="#F0DFC8" stroke-width="1.2"/>
+    <ellipse cx="98" cy="340" rx="16" ry="11" fill="#FFFBF5" stroke="#F0DFC8" stroke-width="1.2"/>
+    <ellipse cx="128" cy="342" rx="16" ry="11" fill="#FFFBF5" stroke="#F0DFC8" stroke-width="1.2"/>
+    <ellipse cx="158" cy="343" rx="17" ry="11" fill="#FFFBF5" stroke="#F0DFC8" stroke-width="1.2"/>
+    <ellipse cx="188" cy="343" rx="17" ry="11" fill="#FFFBF5" stroke="#F0DFC8" stroke-width="1.2"/>
+    <ellipse cx="218" cy="341" rx="16" ry="11" fill="#FFFBF5" stroke="#F0DFC8" stroke-width="1.2"/>
+    <ellipse cx="246" cy="339" rx="16" ry="11" fill="#FFFBF5" stroke="#F0DFC8" stroke-width="1.2"/>
+    <ellipse cx="272" cy="337" rx="15" ry="10" fill="#FFFBF5" stroke="#F0DFC8" stroke-width="1.2"/>
+    <ellipse cx="295" cy="335" rx="14" ry="9" fill="#FFFBF5" stroke="#F0DFC8" stroke-width="1.2"/>
+  </g>
+
+  <!-- Lower Tier Cake Body -->
+  <path d="M42 225 C42 215 298 215 298 225 L298 325 C298 340 42 340 42 325 Z" fill="url(#creamGrad)" stroke="#EAD5C2" stroke-width="1.5"/>
+
+  <!-- Lower Tier Chocolate Drip -->
+  <path id="lower-drip" d="M42 225 
+           Q50 255 58 245 
+           Q68 280 76 250 
+           Q88 270 98 248 
+           Q110 285 120 252 
+           Q132 268 142 248 
+           Q155 290 168 250 
+           Q180 275 190 248 
+           Q204 290 216 252 
+           Q228 270 238 246 
+           Q250 282 260 250 
+           Q272 268 282 245 
+           Q290 258 298 225
+           L298 218 Q170 212 42 218 Z" fill="url(#dripGrad)"/>
+
+  <!-- Lower Tier Top Rim Surface -->
+  <ellipse cx="170" cy="220" rx="128" ry="20" fill="#FFFDF8" stroke="#EAD5C2" stroke-width="1"/>
+
+  <!-- Lower Tier Chocolate Plaque ("Happy Birthday!") -->
+  <g id="cake-plaque-container" transform="translate(170, 282)">
+    <!-- Scalloped Plaque Base -->
+    <rect x="-82" y="-26" width="164" height="52" rx="20" fill="#2E1205" stroke="#E6A15C" stroke-width="2.5" filter="url(#cakeShadow)"/>
+    <rect x="-78" y="-22" width="156" height="44" rx="16" fill="none" stroke="#FFFFFF" stroke-width="1.2" stroke-dasharray="4 2" opacity="0.6"/>
+    <!-- Cute dots on plaque corner -->
+    <circle cx="-68" cy="0" r="3" fill="#FAD074"/>
+    <circle cx="68" cy="0" r="3" fill="#FAD074"/>
+    <path d="M-60 -8 L-57 -3 L-52 -3 L-56 1 L-54 6 L-60 3 L-66 6 L-64 1 L-68 -3 L-63 -3 Z" fill="#FAD074" transform="scale(0.8)"/>
+    <path d="M60 -8 L63 -3 L68 -3 L64 1 L66 6 L60 3 L54 6 L56 1 L52 -3 L57 -3 Z" fill="#FAD074" transform="scale(0.8)"/>
+    <!-- Text -->
+    <text x="0" y="-3" text-anchor="middle" font-family="'Caveat', cursive, sans-serif" font-size="24" font-weight="700" fill="#FFFFFF" letter-spacing="1">Happy</text>
+    <text x="0" y="18" text-anchor="middle" font-family="'Caveat', cursive, sans-serif" font-size="22" font-weight="700" fill="#FAD074" letter-spacing="1">Birthday Erika! 🌸</text>
+  </g>
+
+  <!-- Lower Tier Whipped Cream Dollops on Rim -->
+  <g id="lower-top-cream-swirls">
+    <ellipse cx="50" cy="222" rx="12" ry="9" fill="#FFFDF8" stroke="#E8D2BD" stroke-width="1"/>
+    <ellipse cx="72" cy="226" rx="13" ry="9" fill="#FFFDF8" stroke="#E8D2BD" stroke-width="1"/>
+    <ellipse cx="96" cy="229" rx="13" ry="10" fill="#FFFDF8" stroke="#E8D2BD" stroke-width="1"/>
+    <ellipse cx="244" cy="229" rx="13" ry="10" fill="#FFFDF8" stroke="#E8D2BD" stroke-width="1"/>
+    <ellipse cx="268" cy="226" rx="13" ry="9" fill="#FFFDF8" stroke="#E8D2BD" stroke-width="1"/>
+    <ellipse cx="290" cy="222" rx="12" ry="9" fill="#FFFDF8" stroke="#E8D2BD" stroke-width="1"/>
+  </g>
+
+  <!-- Lower Tier Evenly Distributed Toppings (Strawberries, Choco Blocks, Pearls) -->
+  <g id="lower-tier-toppings">
+    <!-- Left Strawberries -->
+    <g transform="translate(48, 260) rotate(-15)">
+      <path d="M0 0 C-10 0 -14 16 0 24 C14 16 10 0 0 0 Z" fill="url(#strawberryGrad)"/>
+      <circle cx="-3" cy="8" r="0.8" fill="#FFF275"/>
+      <circle cx="3" cy="12" r="0.8" fill="#FFF275"/>
+      <circle cx="0" cy="18" r="0.8" fill="#FFF275"/>
+      <!-- Calyx -->
+      <path d="M0 -2 L-6 -8 L-2 -3 L0 -9 L2 -3 L6 -8 Z" fill="#2E7D32"/>
+    </g>
+
+    <g transform="translate(86, 204) rotate(12)">
+      <path d="M0 0 C-9 0 -12 14 0 20 C12 14 9 0 0 0 Z" fill="url(#strawberryGrad)"/>
+      <path d="M0 -2 L-5 -7 L-2 -2 L0 -8 L2 -2 L5 -7 Z" fill="#2E7D32"/>
+    </g>
+
+    <!-- Left Choco Squares -->
+    <g transform="translate(72, 238) rotate(22)">
+      <rect x="-10" y="-10" width="20" height="20" rx="3" fill="url(#chocoBlockGrad)" stroke="#673117" stroke-width="1"/>
+      <rect x="-7" y="-7" width="14" height="14" rx="2" fill="#3D1807"/>
+      <line x1="-7" y1="0" x2="7" y2="0" stroke="#5A2710"/>
+      <line x1="0" y1="-7" x2="0" y2="7" stroke="#5A2710"/>
+    </g>
+
+    <!-- Left Choco Pearls -->
+    <circle cx="66" cy="275" r="7" fill="url(#chocoBallGrad)"/>
+    <circle cx="106" cy="225" r="7.5" fill="url(#chocoBallGrad)"/>
+
+    <!-- Right Strawberries -->
+    <g transform="translate(288, 255) rotate(18)">
+      <path d="M0 0 C-10 0 -14 16 0 24 C14 16 10 0 0 0 Z" fill="url(#strawberryGrad)"/>
+      <circle cx="-3" cy="8" r="0.8" fill="#FFF275"/>
+      <circle cx="3" cy="12" r="0.8" fill="#FFF275"/>
+      <path d="M0 -2 L-6 -8 L-2 -3 L0 -9 L2 -3 L6 -8 Z" fill="#2E7D32"/>
+    </g>
+
+    <g transform="translate(252, 204) rotate(-10)">
+      <path d="M0 0 C-9 0 -12 14 0 20 C12 14 9 0 0 0 Z" fill="url(#strawberryGrad)"/>
+      <path d="M0 -2 L-5 -7 L-2 -2 L0 -8 L2 -2 L5 -7 Z" fill="#2E7D32"/>
+    </g>
+
+    <!-- Right Choco Squares -->
+    <g transform="translate(268, 235) rotate(-18)">
+      <rect x="-10" y="-10" width="20" height="20" rx="3" fill="url(#chocoBlockGrad)" stroke="#673117" stroke-width="1"/>
+      <rect x="-7" y="-7" width="14" height="14" rx="2" fill="#3D1807"/>
+      <line x1="-7" y1="0" x2="7" y2="0" stroke="#5A2710"/>
+      <line x1="0" y1="-7" x2="0" y2="7" stroke="#5A2710"/>
+    </g>
+
+    <!-- Right Choco Pearls -->
+    <circle cx="276" cy="272" r="7" fill="url(#chocoBallGrad)"/>
+    <circle cx="230" cy="225" r="7.5" fill="url(#chocoBallGrad)"/>
+  </g>
+
+
+  <!-- ========================================================
+       UPPER TIER (TIER 2 - ATAS)
+       ======================================================== -->
+
+  <!-- Upper Tier Cake Body -->
+  <path d="M85 110 C85 100 255 100 255 110 L255 205 C255 220 85 220 85 205 Z" fill="url(#creamGrad)" stroke="#EAD5C2" stroke-width="1.5"/>
+
+  <!-- Upper Tier Chocolate Ribbon Belt at bottom -->
+  <path d="M85 186 Q170 196 255 186 L255 196 Q170 206 85 196 Z" fill="url(#bowGrad)"/>
+
+  <!-- Chocolate Bow in Center of Ribbon -->
+  <g id="upper-ribbon-bow" transform="translate(170, 192)">
+    <!-- Bow Knot -->
+    <ellipse cx="0" cy="0" rx="6" ry="6" fill="#3D1707" filter="url(#cakeShadow)"/>
+    <!-- Left Wing -->
+    <path d="M-5 -2 C-26 -14 -32 8 -6 4 Z" fill="url(#bowGrad)"/>
+    <path d="M-7 0 C-20 -7 -23 4 -7 3 Z" fill="#2B0E03" opacity="0.6"/>
+    <!-- Right Wing -->
+    <path d="M5 -2 C26 -14 32 8 6 4 Z" fill="url(#bowGrad)"/>
+    <path d="M7 0 C20 -7 23 4 7 3 Z" fill="#2B0E03" opacity="0.6"/>
+    <!-- Ribbon Tails -->
+    <path d="M-3 4 Q-16 22 -22 28 Q-12 24 -4 8 Z" fill="url(#bowGrad)"/>
+    <path d="M3 4 Q16 22 22 28 Q12 24 4 8 Z" fill="url(#bowGrad)"/>
+  </g>
+
+  <!-- Upper Tier Chocolate Drip -->
+  <path id="upper-drip" d="M85 110 
+           Q94 135 102 125 
+           Q112 155 120 128 
+           Q132 148 142 126 
+           Q154 165 166 128 
+           Q178 152 188 126 
+           Q200 162 210 130 
+           Q222 145 232 126 
+           Q244 150 255 110 
+           L255 102 Q170 96 85 102 Z" fill="url(#dripGrad)"/>
+
+  <!-- Upper Tier Top Surface -->
+  <ellipse cx="170" cy="106" rx="85" ry="16" fill="#FFFDF8" stroke="#EAD5C2" stroke-width="1"/>
+
+  <!-- Upper Tier Whipped Cream Swirls (Top Rim) -->
+  <g id="upper-top-cream-swirls">
+    <ellipse cx="94" cy="108" rx="12" ry="8" fill="#FFFDF8" stroke="#E8D2BD" stroke-width="1"/>
+    <ellipse cx="116" cy="113" rx="13" ry="8.5" fill="#FFFDF8" stroke="#E8D2BD" stroke-width="1"/>
+    <ellipse cx="140" cy="117" rx="13" ry="9" fill="#FFFDF8" stroke="#E8D2BD" stroke-width="1"/>
+    <ellipse cx="170" cy="119" rx="14" ry="9" fill="#FFFDF8" stroke="#E8D2BD" stroke-width="1"/>
+    <ellipse cx="200" cy="117" rx="13" ry="9" fill="#FFFDF8" stroke="#E8D2BD" stroke-width="1"/>
+    <ellipse cx="224" cy="113" rx="13" ry="8.5" fill="#FFFDF8" stroke="#E8D2BD" stroke-width="1"/>
+    <ellipse cx="246" cy="108" rx="12" ry="8" fill="#FFFDF8" stroke="#E8D2BD" stroke-width="1"/>
+  </g>
+
+  <!-- Upper Tier Evenly Distributed Toppings (Strawberries, Choco Blocks, Pearls) -->
+  <g id="upper-tier-toppings">
+    <!-- Left Strawberry Top -->
+    <g transform="translate(122, 85) rotate(-12)">
+      <path d="M0 0 C-9 0 -13 15 0 22 C13 15 9 0 0 0 Z" fill="url(#strawberryGrad)"/>
+      <circle cx="-2" cy="7" r="0.7" fill="#FFF275"/>
+      <circle cx="2" cy="11" r="0.7" fill="#FFF275"/>
+      <path d="M0 -2 L-5 -7 L-2 -2 L0 -8 L2 -2 L5 -7 Z" fill="#2E7D32"/>
+    </g>
+
+    <!-- Center Left Strawberry Top -->
+    <g transform="translate(148, 96) rotate(8)">
+      <path d="M0 0 C-9 0 -12 14 0 20 C12 14 9 0 0 0 Z" fill="url(#strawberryGrad)"/>
+      <path d="M0 -2 L-5 -7 L-2 -2 L0 -8 L2 -2 L5 -7 Z" fill="#2E7D32"/>
+    </g>
+
+    <!-- Center Right Strawberry Top -->
+    <g transform="translate(196, 96) rotate(-8)">
+      <path d="M0 0 C-9 0 -12 14 0 20 C12 14 9 0 0 0 Z" fill="url(#strawberryGrad)"/>
+      <path d="M0 -2 L-5 -7 L-2 -2 L0 -8 L2 -2 L5 -7 Z" fill="#2E7D32"/>
+    </g>
+
+    <!-- Right Strawberry Top -->
+    <g transform="translate(220, 85) rotate(14)">
+      <path d="M0 0 C-9 0 -13 15 0 22 C13 15 9 0 0 0 Z" fill="url(#strawberryGrad)"/>
+      <circle cx="-2" cy="7" r="0.7" fill="#FFF275"/>
+      <circle cx="2" cy="11" r="0.7" fill="#FFF275"/>
+      <path d="M0 -2 L-5 -7 L-2 -2 L0 -8 L2 -2 L5 -7 Z" fill="#2E7D32"/>
+    </g>
+
+    <!-- Choco Squares Top -->
+    <g transform="translate(138, 76) rotate(16)">
+      <rect x="-9" y="-9" width="18" height="18" rx="2.5" fill="url(#chocoBlockGrad)" stroke="#673117" stroke-width="1"/>
+      <rect x="-6" y="-6" width="12" height="12" rx="1.5" fill="#3D1807"/>
+      <line x1="-6" y1="0" x2="6" y2="0" stroke="#5A2710"/>
+      <line x1="0" y1="-6" x2="0" y2="6" stroke="#5A2710"/>
+    </g>
+
+    <g transform="translate(172, 102) rotate(-12)">
+      <rect x="-9" y="-9" width="18" height="18" rx="2.5" fill="url(#chocoBlockGrad)" stroke="#673117" stroke-width="1"/>
+      <rect x="-6" y="-6" width="12" height="12" rx="1.5" fill="#3D1807"/>
+      <line x1="-6" y1="0" x2="6" y2="0" stroke="#5A2710"/>
+      <line x1="0" y1="-6" x2="0" y2="6" stroke="#5A2710"/>
+    </g>
+
+    <g transform="translate(204, 76) rotate(-18)">
+      <rect x="-9" y="-9" width="18" height="18" rx="2.5" fill="url(#chocoBlockGrad)" stroke="#673117" stroke-width="1"/>
+      <rect x="-6" y="-6" width="12" height="12" rx="1.5" fill="#3D1807"/>
+      <line x1="-6" y1="0" x2="6" y2="0" stroke="#5A2710"/>
+      <line x1="0" y1="-6" x2="0" y2="6" stroke="#5A2710"/>
+    </g>
+
+    <!-- Choco Pearls Top -->
+    <circle cx="112" cy="98" r="6.5" fill="url(#chocoBallGrad)"/>
+    <circle cx="160" cy="85" r="6" fill="url(#chocoBallGrad)"/>
+    <circle cx="184" cy="85" r="6" fill="url(#chocoBallGrad)"/>
+    <circle cx="230" cy="98" r="6.5" fill="url(#chocoBallGrad)"/>
+  </g>
+
+
+  <!-- ========================================================
+       CANDLE ON THE VERY TOP CENTER (LILIN PALING ATAS)
+       ======================================================== -->
+  <g id="cake-candle-group" transform="translate(170, 32)">
+    <!-- Candle Base Socket into Cake -->
+    <ellipse cx="0" cy="52" rx="6" ry="3" fill="#FFFDF8"/>
+
+    <!-- Candle Body (Striped) -->
+    <rect x="-5" y="6" width="10" height="46" rx="2.5" fill="url(#candleStripes)" stroke="#FFA3BE" stroke-width="1"/>
+
+    <!-- Candle Wick -->
+    <line id="candle-wick-target" x1="0" y1="6" x2="0" y2="-4" stroke="#2C3E50" stroke-width="2.5" stroke-linecap="round"/>
+
+    <!-- Candle Flame (Toggle with class .lit) -->
+    <g id="candle-flame-element" opacity="0" filter="url(#flameGlow)" transform="translate(0, -18)">
+      <!-- Outer Flame Aura -->
+      <circle cx="0" cy="0" r="22" fill="#FFA000" opacity="0.35"/>
+      <!-- Inner Flame Teardrop -->
+      <path d="M0 -18 C-8 -4 -8 8 0 10 C8 8 8 -4 0 -18 Z" fill="url(#flameGrad)"/>
+      <ellipse cx="0" cy="3" rx="2.5" ry="4" fill="#FFFFFF"/>
+
+      <!-- Sparkle Rays -->
+      <line x1="-12" y1="-14" x2="-8" y2="-10" stroke="#FFF275" stroke-width="1.8" stroke-linecap="round"/>
+      <line x1="12" y1="-14" x2="8" y2="-10" stroke="#FFF275" stroke-width="1.8" stroke-linecap="round"/>
+      <line x1="0" y1="-26" x2="0" y2="-21" stroke="#FFF275" stroke-width="1.8" stroke-linecap="round"/>
+    </g>
+
+    <!-- Smoke Puff (When Blown) -->
+    <g id="candle-smoke-element" opacity="0" transform="translate(0, -16)">
+      <path d="M0 0 Q-8 -12 -2 -22 Q8 -32 0 -44" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="3" stroke-linecap="round" stroke-dasharray="4 3"/>
+      <text x="-4" y="-48" font-size="14">🤍</text>
+    </g>
+  </g>
+
+</svg>

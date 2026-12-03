@@ -1,0 +1,897 @@
+/* ==========================================================================
+   Interactive 2-Tier Birthday Cake Bakery & Room Party Game
+   Dedicated to Erika Safitri Nurapriyanti 🌸🎂
+   Features:
+   - 2-Tier Stacked Cake matching reference image (even toppings, ribbon bow, plaque)
+   - Cozy Party Room Scene with Erika, Locim, jeems, yuko, & friends in back
+   - Realistic Drag-to-Light Matchstick (drag right to ignite, drag to candle to light)
+   - Candlelit Room Atmosphere & Character Cheering / Blowing Animations
+   ========================================================================== */
+
+/* Main Game Card Wrapper */
+.cake-game-wrapper {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1.5px solid rgba(255, 163, 190, 0.32);
+  border-radius: 24px;
+  padding: 18px 14px;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Background Ambient Glow */
+.cake-game-wrapper::before {
+  content: '';
+  position: absolute;
+  top: -50px;
+  right: -50px;
+  width: 160px;
+  height: 160px;
+  background: radial-gradient(circle, rgba(255, 94, 142, 0.22), transparent 70%);
+  pointer-events: none;
+}
+
+/* Step Progression Indicator (5 Clear Steps) */
+.cake-step-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 18px;
+  padding: 8px 12px;
+  background: rgba(22, 10, 18, 0.65);
+  border: 1px solid rgba(255, 163, 190, 0.25);
+  border-radius: 30px;
+  position: relative;
+}
+
+.step-node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+  cursor: default;
+  transition: all 0.3s ease;
+}
+
+.step-circle {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1.5px solid rgba(255, 163, 190, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.step-node.active .step-circle {
+  background: linear-gradient(135deg, #FF5E8E, #D43869);
+  border-color: #FFA3BE;
+  color: #FFFFFF;
+  transform: scale(1.15);
+  box-shadow: 0 0 12px rgba(255, 94, 142, 0.7);
+}
+
+.step-node.completed .step-circle {
+  background: #2ECC71;
+  border-color: #A9DFBF;
+  color: #FFFFFF;
+}
+
+.step-label {
+  font-size: 0.65rem;
+  font-weight: 600;
+  margin-top: 4px;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.step-node.active .step-label {
+  color: #FFA3BE;
+  font-weight: 700;
+}
+
+/* Stage Screen Containers */
+.cake-stage {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  animation: stage-fade-in 0.4s ease-out forwards;
+}
+
+.cake-stage.active {
+  display: flex;
+}
+
+@keyframes stage-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Stage Header */
+.stage-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin-bottom: 4px;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.stage-desc {
+  font-size: 0.8rem;
+  color: var(--color-primary-light);
+  text-align: center;
+  margin-bottom: 16px;
+  line-height: 1.4;
+}
+
+/* ==========================================================================
+   STAGE 1: BAHAN-BAHAN (INGREDIENTS)
+   ========================================================================== */
+.kitchen-workstation {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.mixing-bowl-scene {
+  position: relative;
+  width: 180px;
+  height: 140px;
+  margin: 10px 0 18px 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+
+.mixing-bowl {
+  width: 160px;
+  height: 90px;
+  background: linear-gradient(180deg, #FAD074 0%, #E67E22 100%);
+  border-radius: 10px 10px 80px 80px;
+  border: 4px solid #FFEAA7;
+  position: relative;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4), inset 0 6px 14px rgba(255, 255, 255, 0.4);
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+
+.bowl-inner-batter {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 0%;
+  background: linear-gradient(180deg, #FFF5D6, #FCE38A);
+  transition: height 0.4s cubic-bezier(0.2, 0.9, 0.3, 1);
+  border-radius: 0 0 76px 76px;
+}
+
+.bowl-inner-batter.has-ingredients {
+  height: 60%;
+}
+
+.bowl-inner-batter.fluffy-batter {
+  height: 75%;
+  background: linear-gradient(180deg, #FFFDF0, #F7E7A9);
+}
+
+.bowl-rim {
+  position: absolute;
+  top: -8px;
+  width: 166px;
+  height: 16px;
+  background: #FFEAA7;
+  border-radius: 50%;
+  border: 3px solid #D35400;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+.bowl-decor-heart {
+  position: absolute;
+  top: 36px;
+  font-size: 20px;
+  color: #FFFFFF;
+  opacity: 0.85;
+}
+
+/* Ingredients Grid */
+.ingredients-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+.ingredient-card {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1.5px solid rgba(255, 163, 190, 0.25);
+  border-radius: 14px;
+  padding: 10px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.2s, border-color 0.2s;
+  user-select: none;
+}
+
+.ingredient-card:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: #FFA3BE;
+  transform: translateY(-2px);
+}
+
+.ingredient-card:active {
+  transform: scale(0.94);
+}
+
+.ingredient-card.added {
+  opacity: 0.45;
+  pointer-events: none;
+  border-color: #2ECC71;
+  background: rgba(46, 204, 113, 0.12);
+  transform: scale(0.95);
+}
+
+.ingredient-icon {
+  font-size: 1.9rem;
+  margin-bottom: 4px;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.25));
+}
+
+.ingredient-name {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.ingredient-status {
+  font-size: 0.62rem;
+  margin-top: 3px;
+  color: #FFA3BE;
+  font-weight: 600;
+}
+
+.ingredient-card.added .ingredient-status {
+  color: #2ECC71;
+}
+
+/* ==========================================================================
+   STAGE 2: MENGADUK ADONAN (WHISKING)
+   ========================================================================== */
+.whisk-tool {
+  position: absolute;
+  top: 5px;
+  right: 20px;
+  width: 44px;
+  height: 90px;
+  transform-origin: top center;
+  transition: transform 0.15s ease-in-out;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.whisk-tool.stirring {
+  animation: whisk-stir 0.3s infinite alternate ease-in-out;
+}
+
+@keyframes whisk-stir {
+  0% { transform: rotate(-18deg) translateY(-2px); }
+  100% { transform: rotate(22deg) translateY(4px); }
+}
+
+.mixing-bowl.stir-shake {
+  animation: bowl-shake 0.25s infinite alternate ease-in-out;
+}
+
+@keyframes bowl-shake {
+  0% { transform: rotate(-2deg); }
+  100% { transform: rotate(2deg); }
+}
+
+.progress-meter-box {
+  width: 100%;
+  margin: 14px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.progress-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.76rem;
+  color: var(--color-primary-light);
+  font-weight: 600;
+}
+
+.progress-bar-track {
+  width: 100%;
+  height: 12px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 163, 190, 0.25);
+  border-radius: 10px;
+  overflow: hidden;
+  position: relative;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #FF5E8E, #FAD074);
+  border-radius: 10px;
+  transition: width 0.2s ease-out;
+  box-shadow: 0 0 10px rgba(255, 94, 142, 0.5);
+}
+
+.batter-foam {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 50%;
+  animation: foam-pop 0.6s ease-out forwards;
+}
+
+@keyframes foam-pop {
+  0% { transform: scale(0.2); opacity: 0.9; }
+  100% { transform: scale(1.6) translateY(-15px); opacity: 0; }
+}
+
+/* ==========================================================================
+   STAGE 3: OVEN MEMANGGANG 2 BOLU TINGKAT
+   ========================================================================== */
+.oven-box {
+  width: 220px;
+  height: 190px;
+  background: linear-gradient(145deg, #FF8DAF, #C73B69);
+  border-radius: 20px;
+  border: 4px solid #FFD4E2;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5), inset 0 4px 8px rgba(255, 255, 255, 0.4);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px;
+  margin: 10px 0 20px 0;
+}
+
+.oven-top-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+.oven-knob {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 2px solid #A01B45;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  position: relative;
+}
+
+.oven-knob::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 8px;
+  width: 2px;
+  height: 6px;
+  background: #A01B45;
+}
+
+.oven-display {
+  background: #1A0512;
+  border: 1.5px solid #FFA3BE;
+  border-radius: 6px;
+  padding: 2px 10px;
+  font-family: monospace;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #FAD074;
+}
+
+.oven-door {
+  width: 100%;
+  flex: 1;
+  background: #250918;
+  border-radius: 12px;
+  border: 3px solid #731233;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  overflow: hidden;
+  box-shadow: inset 0 0 16px rgba(0, 0, 0, 0.8);
+}
+
+.oven-glow-heat {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, rgba(255, 120, 40, 0.85) 0%, rgba(200, 30, 30, 0.4) 60%, transparent 100%);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.oven-glow-heat.baking {
+  opacity: 1;
+  animation: heat-pulsate 1.2s infinite alternate ease-in-out;
+}
+
+@keyframes heat-pulsate {
+  0% { opacity: 0.65; }
+  100% { opacity: 1; }
+}
+
+/* 2 Tier Pans Inside Oven */
+.oven-two-pans {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.oven-pan-upper {
+  width: 70px;
+  height: 28px;
+  background: #7F8C8D;
+  border-radius: 4px 4px 10px 10px;
+  border: 1.5px solid #BDC3C7;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+
+.oven-pan-lower {
+  width: 110px;
+  height: 34px;
+  background: #7F8C8D;
+  border-radius: 4px 4px 12px 12px;
+  border: 1.5px solid #BDC3C7;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+
+.sponge-rising-tier {
+  width: 90%;
+  height: 8px;
+  background: linear-gradient(180deg, #FDE3A7, #F39C12);
+  border-radius: 6px 6px 0 0;
+  transition: height 3s cubic-bezier(0.4, 0, 0.2, 1), background 3s ease;
+}
+
+.sponge-rising-tier.baked {
+  height: 85%;
+  background: linear-gradient(180deg, #E59866, #D35400);
+}
+
+.steam-puff {
+  position: absolute;
+  top: -24px;
+  font-size: 20px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.steam-puff.active {
+  animation: steam-rise 2s infinite ease-out;
+}
+
+@keyframes steam-rise {
+  0% { transform: translateY(0) scale(0.6); opacity: 0; }
+  40% { opacity: 0.8; }
+  100% { transform: translateY(-25px) scale(1.4); opacity: 0; }
+}
+
+/* ==========================================================================
+   STAGE 4: MENGHIAS KUE 2 TINGKAT (2-TIER STACKED CAKE)
+   ========================================================================== */
+.cake-2tier-display-box {
+  width: 100%;
+  max-width: 320px;
+  margin: 0 auto 16px auto;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.cake-2tier-svg-wrapper {
+  width: 100%;
+  aspect-ratio: 340 / 380;
+  filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.45));
+}
+
+.customizer-group {
+  width: 100%;
+  margin-bottom: 12px;
+}
+
+.customizer-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #FFA3BE;
+  margin-bottom: 6px;
+  text-align: left;
+}
+
+.options-pill-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  width: 100%;
+}
+
+.option-pill-btn {
+  flex: 1 1 calc(50% - 5px);
+  padding: 8px 10px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1.5px solid rgba(255, 163, 190, 0.25);
+  border-radius: 12px;
+  color: #FFFFFF;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+  user-select: none;
+}
+
+.option-pill-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: #FFA3BE;
+}
+
+.option-pill-btn.active {
+  background: linear-gradient(135deg, #FF5E8E, #D43869);
+  border-color: #FFA3BE;
+  box-shadow: 0 4px 14px rgba(255, 94, 142, 0.45);
+}
+
+/* ==========================================================================
+   STAGE 5: RUANGAN PESTA & NYALAKAN LILIN DENGAN DRAG KOREK API
+   ========================================================================== */
+.party-room-scene-box {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  aspect-ratio: 500 / 380;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+  border: 2px solid rgba(255, 163, 190, 0.35);
+  margin-bottom: 16px;
+}
+
+.party-room-svg-bg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* 2-Tier Cake Embedded on Party Room Table */
+.party-table-cake-overlay {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 108px;
+  aspect-ratio: 340 / 380;
+  z-index: 10;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.55));
+  pointer-events: auto;
+}
+
+/* Character Reactions & Speech Bubbles */
+.speech-bubble-pop {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.96);
+  color: #2D1121;
+  padding: 4px 6px;
+  border-radius: 10px;
+  font-size: 0.56rem;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+  max-width: 92px;
+  white-space: normal;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateX(-50%) translateY(10px) scale(0.8);
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  z-index: 25;
+}
+
+.speech-bubble-pop.active {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0) scale(1);
+}
+
+.speech-bubble-pop::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 5px 5px 0 5px;
+  border-style: solid;
+  border-color: rgba(255, 255, 255, 0.96) transparent transparent transparent;
+}
+
+#speech-bere  { top: 38%; left: 12%; }
+#speech-yuko  { top: 14%; left: 26%; }
+#speech-erika { top: 3%;  left: 50%; }
+#speech-locim { top: 14%; left: 74%; }
+#speech-jeems { top: 38%; left: 88%; }
+
+/* Keep characters in exact position during celebration */
+.party-member.cheering {
+  filter: drop-shadow(0 0 8px rgba(255, 224, 130, 0.45));
+}
+
+/* Erika Blowing Animation */
+.erika-character.blowing #erika-mouth-smile {
+  display: none;
+}
+.erika-character.blowing #erika-mouth-blow {
+  opacity: 1;
+}
+
+/* Candle Flame Animations */
+#candle-flame-element.lit {
+  opacity: 1 !important;
+  animation: candle-flame-flicker 0.15s infinite alternate ease-in-out;
+}
+
+@keyframes candle-flame-flicker {
+  0% { transform: translate(0, -18px) scale(1) rotate(-2deg); }
+  100% { transform: translate(0, -18px) scale(1.08, 0.95) rotate(2deg); }
+}
+
+#candle-smoke-element.puff {
+  opacity: 1 !important;
+  animation: smoke-drift-away 1.8s ease-out forwards;
+}
+
+@keyframes smoke-drift-away {
+  0% { opacity: 0.9; transform: translate(0, -16px) scale(0.7); }
+  100% { opacity: 0; transform: translate(0, -55px) scale(1.8); }
+}
+
+/* ==========================================================================
+   DRAG-AND-DROP MATCHSTICK INTERACTION
+   ========================================================================== */
+.match-interactive-deck {
+  width: 100%;
+  background: rgba(22, 10, 18, 0.75);
+  border: 1.5px dashed rgba(255, 163, 190, 0.35);
+  border-radius: 18px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.match-guide-banner {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #FAD074;
+  text-align: center;
+  line-height: 1.4;
+  transition: color 0.3s;
+}
+
+.match-track-field {
+  position: relative;
+  width: 100%;
+  height: 64px;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 163, 190, 0.2);
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  user-select: none;
+  touch-action: none;
+}
+
+.match-strike-runway {
+  position: absolute;
+  left: 65px;
+  right: 14px;
+  height: 38px;
+  background: repeating-linear-gradient(90deg, #4A2810, #4A2810 4px, #5D3516 4px, #5D3516 8px);
+  border-radius: 8px;
+  border: 1.5px solid #8D4925;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 12px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #FAD074;
+  letter-spacing: 1px;
+}
+
+/* The Draggable Matchstick */
+.draggable-matchstick {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 60px;
+  height: 28px;
+  cursor: grab;
+  z-index: 50;
+  user-select: none;
+  touch-action: none;
+  transition: transform 0.05s linear;
+}
+
+.draggable-matchstick:active {
+  cursor: grabbing;
+}
+
+.match-stick-body {
+  width: 48px;
+  height: 8px;
+  background: #E0BA88;
+  border-radius: 2px;
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+.match-stick-head {
+  position: absolute;
+  top: 6px;
+  left: 2px;
+  width: 14px;
+  height: 16px;
+  background: #C0392B;
+  border-radius: 50% 50% 40% 40%;
+  box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.3);
+}
+
+.match-stick-flame {
+  position: absolute;
+  top: -16px;
+  left: -2px;
+  width: 18px;
+  height: 26px;
+  background: radial-gradient(ellipse at bottom, #FFF 0%, #FFD700 40%, #E67E22 80%, transparent 100%);
+  border-radius: 50% 50% 35% 35%;
+  box-shadow: 0 0 16px #E67E22, 0 0 28px #FF5722;
+  display: none;
+  animation: candle-flame-flicker 0.12s infinite alternate;
+}
+
+.draggable-matchstick.lit .match-stick-flame {
+  display: block;
+}
+
+/* Sparks Particle Effect */
+.friction-spark {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: #FFE082;
+  border-radius: 50%;
+  box-shadow: 0 0 6px #FF9800;
+  pointer-events: none;
+  animation: spark-scatter 0.4s ease-out forwards;
+}
+
+@keyframes spark-scatter {
+  0% { transform: scale(1); opacity: 1; }
+  100% { transform: translate(var(--dx), var(--dy)) scale(0.2); opacity: 0; }
+}
+
+/* ==========================================================================
+   PARTY CELEBRATION CARD & FRIENDSHIP LETTER
+   ========================================================================== */
+.squad-greeting-card {
+  width: 100%;
+  background: linear-gradient(180deg, #FFFDF8 0%, #FFF5FA 100%);
+  border: 1.5px solid #FFA3BE;
+  border-radius: 18px;
+  padding: 18px 16px;
+  color: #2D1121;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+  text-align: left;
+  margin-top: 14px;
+  animation: stage-fade-in 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.squad-greeting-title {
+  font-family: var(--font-hand);
+  font-size: 1.45rem;
+  color: #D43869;
+  font-weight: 700;
+  margin-bottom: 8px;
+  border-bottom: 1.5px dashed rgba(212, 56, 105, 0.3);
+  padding-bottom: 4px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.squad-greeting-body {
+  font-size: 0.85rem;
+  line-height: 1.65;
+  color: #4A1E31;
+}
+
+.squad-signatures-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+  justify-content: flex-end;
+}
+
+.squad-pill {
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 14px;
+  color: #FFFFFF;
+}
+
+.pill-locim { background: #2E7D32; }
+.pill-jeems { background: #1565C0; }
+.pill-yuko  { background: #8E24AA; }
+.pill-squad { background: #E65100; }
+
+.game-btn-row {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  margin-top: 14px;
+}

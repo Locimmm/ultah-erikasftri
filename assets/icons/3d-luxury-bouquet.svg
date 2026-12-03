@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="100%" height="100%">
+  <defs>
+    <linearGradient id="wrapGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE4ED"/>
+      <stop offset="50%" stop-color="#FFB6C1"/>
+      <stop offset="100%" stop-color="#D43869"/>
+    </linearGradient>
+    <linearGradient id="roseGrad1" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FF759F"/>
+      <stop offset="100%" stop-color="#C2185B"/>
+    </linearGradient>
+    <linearGradient id="roseGrad2" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FF5252"/>
+      <stop offset="100%" stop-color="#B71C1C"/>
+    </linearGradient>
+    <linearGradient id="tulipGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFD54F"/>
+      <stop offset="100%" stop-color="#FF8F00"/>
+    </linearGradient>
+    <linearGradient id="ribbonGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFE082"/>
+      <stop offset="50%" stop-color="#FFCA28"/>
+      <stop offset="100%" stop-color="#FFA000"/>
+    </linearGradient>
+    <linearGradient id="leafGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#81C784"/>
+      <stop offset="100%" stop-color="#2E7D32"/>
+    </linearGradient>
+    <filter id="shadowBouquet" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#5C0D26" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+
+  <!-- Green Leaves -->
+  <path d="M30 46 C20 30 44 26 50 40 Z" fill="url(#leafGrad)"/>
+  <path d="M90 46 C100 30 76 26 70 40 Z" fill="url(#leafGrad)"/>
+  <path d="M60 30 C50 14 70 14 60 30 Z" fill="url(#leafGrad)"/>
+
+  <!-- Paper Wrapping -->
+  <path d="M36 60 L18 42 C18 42 60 36 102 42 L84 60 L68 116 L52 116 Z" fill="url(#wrapGrad)" filter="url(#shadowBouquet)"/>
+  <path d="M38 58 L60 84 L82 58 Z" fill="#FFA3BE" opacity="0.6"/>
+
+  <!-- Flowers Cluster -->
+  <!-- Flower 1: Rose Left -->
+  <circle cx="42" cy="44" r="14" fill="url(#roseGrad1)"/>
+  <path d="M36 40 Q42 34 48 40 Q42 48 36 40 Z" fill="#FF8DAF"/>
+  <circle cx="42" cy="43" r="4" fill="#880E4F"/>
+
+  <!-- Flower 2: Rose Right -->
+  <circle cx="78" cy="44" r="14" fill="url(#roseGrad1)"/>
+  <path d="M72 40 Q78 34 84 40 Q78 48 72 40 Z" fill="#FF8DAF"/>
+  <circle cx="78" cy="43" r="4" fill="#880E4F"/>
+
+  <!-- Flower 3: Center Big Rose -->
+  <circle cx="60" cy="40" r="17" fill="url(#roseGrad2)" filter="url(#shadowBouquet)"/>
+  <path d="M52 36 Q60 28 68 36 Q60 46 52 36 Z" fill="#FF8A80"/>
+  <circle cx="60" cy="38" r="5" fill="#B71C1C"/>
+
+  <!-- Flower 4: Tulip Left Top -->
+  <path d="M28 32 C26 22 36 20 36 30 C38 20 48 24 44 34 Z" fill="url(#tulipGrad)"/>
+
+  <!-- Flower 5: Tulip Right Top -->
+  <path d="M92 32 C94 22 84 20 84 30 C82 20 72 24 76 34 Z" fill="url(#tulipGrad)"/>
+
+  <!-- Baby Breath White Dots -->
+  <circle cx="26" cy="46" r="3" fill="#FFFFFF"/>
+  <circle cx="34" cy="28" r="2.5" fill="#FFFFFF"/>
+  <circle cx="60" cy="18" r="3" fill="#FFFFFF"/>
+  <circle cx="86" cy="28" r="2.5" fill="#FFFFFF"/>
+  <circle cx="94" cy="46" r="3" fill="#FFFFFF"/>
+
+  <!-- Golden Satin Ribbon Bow -->
+  <ellipse cx="60" cy="74" rx="6" ry="6" fill="url(#ribbonGrad)" filter="url(#shadowBouquet)"/>
+  <!-- Bow Wings -->
+  <path d="M60 74 C44 60 40 82 56 76 Z" fill="url(#ribbonGrad)"/>
+  <path d="M60 74 C76 60 80 82 64 76 Z" fill="url(#ribbonGrad)"/>
+  <!-- Ribbon Tails -->
+  <path d="M57 76 Q50 96 42 102 L48 103 Q58 92 60 78 Z" fill="url(#ribbonGrad)"/>
+  <path d="M63 76 Q70 96 78 102 L72 103 Q62 92 60 78 Z" fill="url(#ribbonGrad)"/>
+
+  <!-- Twinkles -->
+  <path d="M22 20 L24 24 L28 26 L24 28 L22 32 L20 28 L16 26 L20 24 Z" fill="#FFF275"/>
+  <path d="M98 16 L100 20 L104 22 L100 24 L98 28 L96 24 L92 22 L96 20 Z" fill="#FFF275"/>
+</svg>
